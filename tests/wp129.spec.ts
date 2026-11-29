@@ -326,6 +326,14 @@ test.describe('WP129 item 6: every dated page whose visible text changed carries
   // WP170 (owner answers of 2026-11-26): the five NU pages (the Application Deadline key fact) moved on to 2026-11-26.
   // WP172 (owner decision 2026-11-27: the trial figures are the published study's, Arman et al. 2026): the pages whose visible text changed moved on to 2026-11-27.
   // WP175 (owner decision Q5 of 2026-11-28: the crafted C6 statement) moved it to 2026-11-28: the ten pages whose statement changed
+  // WP176 (owner statement of November 30, 2026: NU-10 says some classes are held online, in the Delivery row of all five NU pages, and the overview answers nine FAQ questions) moved the five NU pages to 2026-11-30
+  const MOVED_1130 = new Set([
+    'programs/nu-postgraduate-diploma/index.html',
+    'programs/nu-postgraduate-diploma/cyber-security/index.html',
+    'programs/nu-postgraduate-diploma/data-analytics/index.html',
+    'programs/nu-postgraduate-diploma/digital-marketing/index.html',
+    'programs/nu-postgraduate-diploma/ict/index.html',
+  ]);
   const MOVED_1128 = new Set([
     'partner-with-us/governments/index.html', 'partner-with-us/development-partners/index.html', 'partner-with-us/foundations/index.html', 'partner-with-us/universities/index.html',
     'partner-with-us/employers/index.html', 'partner-with-us/local-partners/index.html', 'programs/youthwide/index.html', 'programs/jobready-campus/index.html', 'programs/jobready-work/index.html',
@@ -396,7 +404,7 @@ test.describe('WP129 item 6: every dated page whose visible text changed carries
     'impact/case-studies/wsdfm-women-freelancers/index.html',
   ]);
   for (const [route, cls] of STAMPED) {
-    const [day, long] = MOVED_1128.has(route) ? ['2026-11-28', 'November 28, 2026'] : MOVED_1127.has(route) ? ['2026-11-27', 'November 27, 2026'] : MOVED_1126.has(route) ? ['2026-11-26', 'November 26, 2026'] : MOVED_1124.has(route) ? ['2026-11-24', 'November 24, 2026'] : MOVED_1123.has(route) ? ['2026-11-23', 'November 23, 2026'] : MOVED_1121.has(route) ? ['2026-11-21', 'November 21, 2026'] : MOVED_1103.has(route) ? ['2026-11-03', 'November 3, 2026'] : MOVED_1102.has(route) ? ['2026-11-02', 'November 2, 2026'] : MOVED_1101.has(route) ? ['2026-11-01', 'November 1, 2026'] : ['2026-10-31', 'October 31, 2026'];
+    const [day, long] = MOVED_1130.has(route) ? ['2026-11-30', 'November 30, 2026'] : MOVED_1128.has(route) ? ['2026-11-28', 'November 28, 2026'] : MOVED_1127.has(route) ? ['2026-11-27', 'November 27, 2026'] : MOVED_1126.has(route) ? ['2026-11-26', 'November 26, 2026'] : MOVED_1124.has(route) ? ['2026-11-24', 'November 24, 2026'] : MOVED_1123.has(route) ? ['2026-11-23', 'November 23, 2026'] : MOVED_1121.has(route) ? ['2026-11-21', 'November 21, 2026'] : MOVED_1103.has(route) ? ['2026-11-03', 'November 3, 2026'] : MOVED_1102.has(route) ? ['2026-11-02', 'November 2, 2026'] : MOVED_1101.has(route) ? ['2026-11-01', 'November 1, 2026'] : ['2026-10-31', 'October 31, 2026'];
     test(`${route} reads "Last updated ${long}" and its JSON-LD dateModified is ${day}`, () => {
       const raw = html(route);
       const m = new RegExp(`<p class="${cls}[^"]*"[^>]*>([\\s\\S]*?)</p>`).exec(raw);

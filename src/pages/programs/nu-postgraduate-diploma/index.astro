@@ -31,7 +31,7 @@ import MechanismSection from '../../../components/pages/programs/MechanismSectio
 import FaqSection from '../../../components/pages/programs/FaqSection.astro';
 import { anchor, faqNode, type FaqSource } from '../../../components/pages/programs/faq';
 import { PAGE_UPDATED } from '../../../components/pages/programs/meta';
-import { NU_APPLY, NU_CALL, NU_CALL_NUMBER, NU_CALL_TEXT, NU_CAMPUS_DROP, NU_COURSE_COPY, NU_COURSE_SUBJECT, NU_INSTALLMENTS_DROP, NU_INTAKE_SWAP, NU_NAME, NU_PATH, nuAdmissionsFaqs, nuCourses, nuOverview } from '../../../components/pages/programs/nuPgd';
+import { NU_APPLY, NU_CALL, NU_CALL_NUMBER, NU_CALL_TEXT, NU_CAMPUS_DROP, NU_COURSE_COPY, NU_COURSE_SUBJECT, NU_INSTALLMENTS_DROP, NU_INTAKE_SWAP, NU_NAME, NU_PATH, nuAboutFaqs, nuAdmissionsFaqs, nuCourses, nuOverview } from '../../../components/pages/programs/nuPgd';
 import NuNoticeLinks from '../../../components/pages/programs/NuNoticeLinks.astro';
 import { C3_TRANSITION, EMPATHY, HEADLINE, METHOD, NU_ELIGIBILITY, ORIGIN_SHORT, TRIAL_LEAD, TRIAL_SCOPE, VALUE_PROPOSITION } from '../../../data/copy';
 import { COURSES_URL } from '../../../lib/site';
@@ -54,11 +54,16 @@ for (const c of courses) {
   if (!VALUE_PROPOSITION.nuPgd.includes(NU_COURSE_SUBJECT[c.slug])) throw new Error(`NU overview: the hero lead (VALUE_PROPOSITION.nuPgd) no longer names the course "${NU_COURSE_SUBJECT[c.slug]}"`);
 }
 
+// WP176 (owner statement of November 30, 2026, source OWNERNU30, which adopts the admissions FAQ at pgd.coderstrust.global/nu-pgd/): the overview answers nine questions in place, from the register (NU-02, NU-09, NU-12, NU-13, NU-01, NU-11, NU-04, NU-23, NU-03,
+// NU-16 to NU-20, NU-05, NU-21, NU-22, NU-15, NU-14, NU-10). They are the overview's only: the four course pages keep their two. The eligibility topic is the existing "Is the NU Post Graduate Diploma Right for Me?" (NU-01), which keeps its place after the first two.
+// No positioning or USP line is added (the S4-C2 exception stands until National University signs off), and no answer says CodersTrust awards or certifies the diploma: National University awards it, CodersTrust is the affiliated college.
 const faqSources: FaqSource[] = [
+  ...nuAboutFaqs(),
   // WP27: admissions' own eligibility sentence (NU-01), not "if you hold a degree". WP161 (A-35): "a shorter course" (JobReady.global also sells live-online and on-campus courses, not only self-paced ones).
   { q: 'Is the NU Post Graduate Diploma Right for Me?', html: `Eligibility: ${NU_ELIGIBILITY}. It is right for you if you meet that and want a digital career. Not right if you want a shorter course: see ${anchor(COURSES_URL, 'JobReady.global')}.`, evidence: ['NU-01'] },
   // WP166-B (marketing review R2-24): "Where Do I Find Eligibility, Schedule and Fees?" is gone: its answer pointed to Before You Apply and repeated the National University notices sentence that row already gives.
   // WP168-B (owner statement of 24 November 2026): the next intake, where classes are held and the fee in installments, each answered in place from the register (nuAdmissionsFaqs).
+  // WP176: "When Is the Next Intake?" became "When Do Classes Start?" (the start date and class times, then the application deadline); the fee answer adds the admission fee, the installments and the discount; the payment methods are their own question; who awards the diploma and the steps to apply are new.
   ...nuAdmissionsFaqs(),
 ];
 

@@ -202,7 +202,7 @@ test.describe('each page is noticeably shorter than the 2026-10-14 baseline (wor
     ['programs/jobready-campus/', 1300],
     ['programs/jobready-work/', 1100],
     ['programs/superkids/', 850],
-    ['programs/nu-postgraduate-diploma/', 850],
+    ['programs/nu-postgraduate-diploma/', 925], // WP176 (owner statement of November 30, 2026): the overview answers nine FAQ questions in place (901 words after tightening the answers; the owner-approved facts all stay); the cap was 850. The course pages' 750 stays.
     ['programs/nu-postgraduate-diploma/ict/', 750],
     ['programs/nu-postgraduate-diploma/digital-marketing/', 750],
     ['our-model/', 950],

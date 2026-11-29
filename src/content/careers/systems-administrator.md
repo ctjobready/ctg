@@ -1,6 +1,6 @@
 ---
 title: "Systems Administrator"
-category: "marketing-sales"
+category: "operations"
 type: "Full-Time"
 location: "Dhaka, Bangladesh"
 salary: "Negotiable"

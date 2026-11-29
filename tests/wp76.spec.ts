@@ -192,14 +192,16 @@ test.describe('WP76 item 1: the register says the NU Post Graduate Diploma has f
   });
 
   test('the facts the course pages state (duration, fee, instructor-led, credit hours, delivery) cite the two new pages too, and NU-01 (eligibility) is unchanged', () => {
-    for (const id of ['NU-02', 'NU-03', 'NU-06', 'NU-09', 'NU-10']) expect(fact(id).sourceIds, id).toEqual(['NUPGD26', 'NUCYBER26', 'NUDATA26']);
+    for (const id of ['NU-02', 'NU-03', 'NU-06', 'NU-09']) expect(fact(id).sourceIds, id).toEqual(['NUPGD26', 'NUCYBER26', 'NUDATA26']);
+    // WP176 (owner statement of November 30, 2026): NU-10 cites the owner statement alone; the three sources it cited said online delivery is not available, which is no longer so
+    expect(fact('NU-10').sourceIds).toEqual(['OWNERNU30']);
     expect(fact('NU-01').text).toBe(ELIGIBILITY);
     expect(fact('NU-01').sourceIds).toEqual(['NUPGD26']);
     // the wording of the facts the pages print did not move
     expect(fact('NU-02').text).toBe('1 Year (2 Semesters)');
     expect(fact('NU-03').text).toBe('BDT 50,000');
     expect(fact('NU-09').text).toBe('40 Credit Hours and 10 Subjects');
-    expect(fact('NU-10').text).toBe('On-Campus and Instructor-Led; online delivery is not available');
+    expect(fact('NU-10').text).toBe('On-Campus and Instructor-Led; some classes are held online'); // WP176 (owner statement of November 30, 2026): it read "...; online delivery is not available"
   });
 
   test('the two content files are courses with ten modules, the same duration, fee and mode as the other two, and the old "cybersecurity" file is gone', () => {
@@ -476,7 +478,7 @@ test.describe('WP76 item 1: the two new course pages follow the course template'
       expect(JSON.stringify(course?.provider)).toContain('National University, Bangladesh');
       const crumbs = nodes.find((n) => n['@type'] === 'BreadcrumbList');
       expect(((crumbs?.itemListElement as { name: string }[]) ?? []).map((i) => i.name)).toEqual(['Home', 'Programs', 'NU Post Graduate Diploma', c.title]);
-      expect(nodes.filter((n) => n['@type'] === 'WebPage').some((n) => n.dateModified === '2026-11-26')).toBe(true); // WP168-B (owner statement of 24 November 2026: campus, next intake, installments). Earlier: WP166-B (marketing review R2): the order, the short-form line and the single fit and caveat (2026-11-21; it was 2026-11-02). WP152: the "Ready to Apply?" lead is "Submit the application form." (2026-11-02). WP148: "Post Graduate Diploma" capitalised in the lead and the meta (it read 2026-10-31)
+      expect(nodes.filter((n) => n['@type'] === 'WebPage').some((n) => n.dateModified === '2026-11-30')).toBe(true); // WP176 (owner statement of November 30, 2026: NU-10's Delivery row says some classes are held online; it was 2026-11-26). Earlier: WP168-B (owner statement of 24 November 2026: campus, next intake, installments). Earlier: WP166-B (marketing review R2): the order, the short-form line and the single fit and caveat (2026-11-21; it was 2026-11-02). WP152: the "Ready to Apply?" lead is "Submit the application form." (2026-11-02). WP148: "Post Graduate Diploma" capitalised in the lead and the meta (it read 2026-10-31)
     });
 
     test(`${route}: the page is shorter than the 750-word cap the other course pages keep, shows its last-updated date, and does not scroll sideways at 1280 or 390`, async ({ page }) => {
@@ -487,7 +489,7 @@ test.describe('WP76 item 1: the two new course pages follow the course template'
         expect(await noOverflow(page), `${vp.width}px`).toBe(true);
       }
       expect(await wordsIn(page)).toBeLessThan(750);
-      expect(compact(await page.locator('.updated').textContent())).toBe('Last updated November 26, 2026'); // WP168-B: it was November 21, 2026. WP166-B: it was November 2, 2026. WP152 (moved with the lead). WP148: it read October 31, 2026; WP104: the course pages' wording last changed on 29 October (WP102)
+      expect(compact(await page.locator('.updated').textContent())).toBe('Last updated November 30, 2026'); // WP176 (NU-10's Delivery row; it was November 26, 2026). Earlier: WP168-B: it was November 21, 2026. WP166-B: it was November 2, 2026. WP152 (moved with the lead). WP148: it read October 31, 2026; WP104: the course pages' wording last changed on 29 October (WP102)
     });
   }
 });
@@ -611,13 +613,14 @@ test.describe('WP76 item 1: sitemap, banners and reachability', () => {
     });
   });
 
-  test('the overview and every course page stay within their word caps (850 and 750) and do not scroll sideways at 1280 or 390', async ({ page }) => {
+  test('the overview and every course page stay within their word caps (925 and 750; WP176: the overview’s was 850) and do not scroll sideways at 1280 or 390', async ({ page }) => {
     for (const vp of [DESKTOP, MOBILE]) {
       await page.setViewportSize(vp);
       await open(page, NU);
       await scrollThrough(page);
       expect(await noOverflow(page), `overview at ${vp.width}px`).toBe(true);
-      expect(await wordsIn(page)).toBeLessThan(850);
+      // WP176 (owner statement of November 30, 2026): the overview answers nine FAQ questions in place (901 words after the answers were tightened); the cap moves from 850 to 925 (the same cap as tests/wp30d.spec.ts). The course pages' 750 stays.
+      expect(await wordsIn(page)).toBeLessThan(925);
       for (const c of COURSES.slice(0, 2)) {
         await open(page, `${NU}${c.slug}/`);
         expect(await noOverflow(page), `${c.slug} at ${vp.width}px`).toBe(true);

@@ -14,7 +14,7 @@ import { cmfBandHtml, cmfBandText, cmfProblems, cmfSequence, cmfTags, inOrder, l
  */
 
 const ROUTE = '/programs/nu-postgraduate-diploma/';
-const TODAY = '2026-11-28';
+const TODAY = '2026-11-30'; // WP176 (owner statement of November 30, 2026): the overview's FAQ answers nine questions and its Delivery row says some classes are held online (NU-10); it was 2026-11-28 (WP175)
 /** The declared compression and exceptions, as doc 04 4.7 and doc 06 P15 record them (package Z writes them into ctg-planning). */
 const COMPRESSIONS = {
   'C2-C4':
@@ -120,7 +120,7 @@ test.describe('NU Post Graduate Diploma: CMF v3 order and coverage, C2 to C4 com
     expect(c13).toMatch(/href="tel:/);
   });
 
-  test('dated 2026-11-28: the Last updated line and the WebPage dateModified', () => {
+  test('dated 2026-11-30 (WP176; it was 2026-11-28, WP175): the Last updated line and the WebPage dateModified', () => {
     expect(html()).toContain(`Last updated <time datetime="${TODAY}"`);
     expect([...html().matchAll(/"dateModified":"([^"]+)"/g)].map((m) => m[1])).toContain(TODAY);
   });

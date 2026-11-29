@@ -3,9 +3,9 @@ title: "Sr. Manager, Business Development and Sales (CTG)"
 seoTitle: "Sr. Manager, Business Development (CTG)"
 category: "marketing-sales"
 type: "Full-Time"
-location: "Dhaka, Bangladesh"
+location: "Chattogram, Bangladesh"
 salary: "Negotiable"
-summary: "Provide strategic direction and leadership for the Ctg branch team."
+summary: "Provide strategic direction and leadership for the Chattogram branch team."
 posted: "2024-05-23"
 modified: "2024-05-23"
 legacyUrl: "https://coderstrust.global/jobs/sr-manager-business-development-and-sales-ctg/"
@@ -174,9 +174,9 @@ As the Sr. Manager, Business Development and Sales, you will be responsible for 
 - Develop and deliver customized proposals for B2B clients.
 - Foster long-term relationships with key decision-makers at client companies.
 
-### Overall Management of Ctg Branch
+### Overall Management of Chattogram Branch
 
-- Provide strategic direction and leadership for the Ctg branch team.
+- Provide strategic direction and leadership for the Chattogram branch team.
 - Oversee all aspects of branch operations, including sales, marketing, customer service, accounts and administration.
 - Set performance goals and objectives for the branch team.
 - Monitor and track branch performance against key metrics.

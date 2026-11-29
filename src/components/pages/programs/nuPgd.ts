@@ -22,7 +22,7 @@ export const NU_PATH = '/programs/nu-postgraduate-diploma/';
 /**
  * WP168-B (owner statement of 24 November 2026; confirm list #16 in part): where classes are held (NU-14), the next intake (NU-15) and installment payment of the fee (NU-16) are published on all five NU pages: the hero's key facts,
  * the Before You Apply rows ("Intake", "Campus", "Program Fee") and, on the overview, three FAQ answers (nuAdmissionsFaqs). They replace "Admissions confirms intake dates and schedule with each applicant." and "Admissions confirms the teaching
- * location with each applicant." (and NU_ADMISSIONS_NOTE, the FAQ form of both). The class schedule is not set, so no page states one. The short forms are the register's sentences shortened by <Fact>'s `drop` and `swap`, which stop the build
+ * location with each applicant." (and NU_ADMISSIONS_NOTE, the FAQ form of both). WP176 (owner statement of November 30, 2026): the overview's FAQ now states when classes start and the class days and times (NU-21, NU-22), on the overview only; no page states a "class schedule". The short forms are the register's sentences shortened by <Fact>'s `drop` and `swap`, which stop the build
  * if a sentence stops holding the phrase.
  */
 /** "Classes are held at CodersTrust Mirpur Campus" → "CodersTrust Mirpur Campus" (the hero's Campus key fact). */
@@ -52,16 +52,53 @@ export const NU_AFFILIATION: string = nuAffiliation();
 /**
  * WP168-B: the overview's admissions questions, answered from the register (NU-15, NU-14 with NU-10's online clause, NU-03 with NU-16 and NU-05's payment routes). Each answer carries its facts on data-fact.
  * WP166-B (R2-24) cut the question that pointed to Before You Apply; these answer in place.
+ * WP176 (owner statement of November 30, 2026, source OWNERNU30, which adopts the admissions FAQ at pgd.coderstrust.global/nu-pgd/): the overview answers nine questions in place, and only the overview does (NU-17 to NU-23 render nowhere else; the course pages keep their two
+ * questions). The list reads: what the diploma is and its courses (nuAboutFaqs), the page's own "Is the NU Post Graduate Diploma Right for Me?" (NU-01, index.astro), then who awards the diploma, the steps to apply, the fee, the payment methods, when classes start and where
+ * they are held (nuAdmissionsFaqs). Every answer is the register's sentences, so a figure changes in one place; the guards stop the build if a sentence stops holding the phrase an answer relies on.
  */
+const sentence = (id: string): string => `${fact(id).text}.`;
+export function nuAboutFaqs(): { q: string; html: string; evidence: string[] }[] {
+  return [
+    // WP176 rework: the program is never a "National University diploma" (tests/wp149.spec.ts: "National University Post Graduate Diploma"); the affiliated-college sentence (NU-04, with its College Code) stays in the Recognition row and the courses lead only (tests/wp105.spec.ts), and "Who Awards the Diploma?" says it without the code
+    { q: 'What Is the NU Post Graduate Diploma?', html: esc(`A National University Post Graduate Diploma of ${fact('NU-02').text}, with ${fact('NU-09').text} in each course.`), evidence: ['NU-02', 'NU-09', 'NU-11'] },
+    { q: 'Which Courses Can I Choose?', html: esc(sentence('NU-13')), evidence: ['NU-13'] },
+  ];
+}
 export function nuAdmissionsFaqs(): { q: string; html: string; evidence: string[] }[] {
-  const noOnline = 'online delivery is not available';
-  if (!fact('NU-10').text.endsWith(noOnline)) throw new Error(`nuAdmissionsFaqs: NU-10 no longer ends "${noOnline}"`);
+  // WP176: NU-10 says some classes are held online (it said online delivery is not available)
+  const someOnline = 'some classes are held online';
+  if (!fact('NU-10').text.endsWith(someOnline)) throw new Error(`nuAdmissionsFaqs: NU-10 no longer ends "${someOnline}"`);
   const installments = fact('NU-16').text;
   if (!installments.startsWith(NU_INSTALLMENTS_DROP)) throw new Error(`nuAdmissionsFaqs: NU-16 no longer starts "${NU_INSTALLMENTS_DROP}"`);
+  // WP176: "National University awards the Post Graduate Diploma" rests on NU-11 (the program awards the diploma) and NU-12 (offered by National University in affiliation with CodersTrust); CodersTrust is described as the affiliated college only (NU-04), never as the awarding body
+  if (!fact('NU-11').text.includes('awards a Post Graduate Diploma')) throw new Error('nuAdmissionsFaqs: NU-11 no longer says the program awards a Post Graduate Diploma');
+  const codeNote = ' (College Code: 6634)';
+  const affiliated = fact('NU-04').text;
+  if (!affiliated.includes(codeNote)) throw new Error(`nuAdmissionsFaqs: NU-04 no longer contains "${codeNote}"`);
+  // WP176 rework (the overview stays under its word cap, tests/wp30d.spec.ts): the fee answer says "BDT 50,000" once and "it" for the admission fee: NU-17 "A seat booking of BDT 2,000 counts toward the admission fee" -> "a seat booking of BDT 2,000 counts toward it";
+  // NU-19 "The rest of the BDT 50,000 fee is paid in six monthly installments ..." -> "The rest is paid in six monthly installments ...". Each guard stops the build if the register's sentence stops holding the phrase.
+  const seat = fact('NU-17').text;
+  if (!seat.startsWith('A seat booking') || !seat.endsWith('counts toward the admission fee')) throw new Error('nuAdmissionsFaqs: NU-17 no longer reads "A seat booking ... counts toward the admission fee"');
+  const seatBooking = `a${seat.slice(1).replace('the admission fee', 'it')}`;
+  const rest = fact('NU-19').text;
+  const restLead = 'The rest of the BDT 50,000 fee is paid';
+  if (!rest.startsWith(restLead)) throw new Error(`nuAdmissionsFaqs: NU-19 no longer starts "${restLead}"`);
+  const restOfFee = `The rest is paid${rest.slice(restLead.length)}`;
+  const deadline = fact('NU-15').text;
+  if (!deadline.startsWith(NU_INTAKE_SWAP[0])) throw new Error(`nuAdmissionsFaqs: NU-15 no longer starts "${NU_INTAKE_SWAP[0]}"`);
   return [
-    { q: 'When Is the Next Intake?', html: esc(`${fact('NU-15').text}.`), evidence: ['NU-15'] },
-    { q: 'Where Are Classes Held?', html: esc(`${fact('NU-14').text}; ${noOnline}.`), evidence: ['NU-14', 'NU-10'] },
-    { q: 'Can I Pay the Program Fee in Installments?', html: esc(`Yes. ${NU_INSTALLMENTS_DROP}${fact('NU-03').text}, ${installments.slice(NU_INSTALLMENTS_DROP.length)}. ${fact('NU-05').text}.`), evidence: ['NU-03', 'NU-16', 'NU-05'] },
+    { q: 'Who Awards the Diploma?', html: esc(`National University awards the Post Graduate Diploma. ${affiliated.replace(codeNote, '')}.`), evidence: ['NU-11', 'NU-12', 'NU-04'] },
+    { q: 'What Are the Steps to Apply?', html: esc(sentence('NU-23')), evidence: ['NU-23'] },
+    // WP176: the fee in full (NU-03 and NU-16, then the admission fee, the seat booking that counts toward it, the six installments and the discount for paying at once): NU-18 + 5 x NU-19's BDT 6,500 + its last BDT 6,000 = NU-03 (tests/wp176-nu.spec.ts adds it up)
+    {
+      q: 'Can I Pay the Program Fee in Installments?',
+      html: esc(`Yes. ${NU_INSTALLMENTS_DROP}${fact('NU-03').text}, ${installments.slice(NU_INSTALLMENTS_DROP.length)}. ${fact('NU-18').text}, and ${seatBooking}. ${restOfFee}. ${sentence('NU-20')}`),
+      evidence: ['NU-03', 'NU-16', 'NU-18', 'NU-17', 'NU-19', 'NU-20'],
+    },
+    { q: 'Which Payment Methods Can I Use?', html: esc(sentence('NU-05')), evidence: ['NU-05'] },
+    // WP176: the start date and the class days and times (NU-21, NU-22), then the application deadline (NU-15; it answered "When Is the Next Intake?" in WP168-B) as "Apply by December 10, 2026."
+    { q: 'When Do Classes Start?', html: esc(`${sentence('NU-21')} ${sentence('NU-22')} Apply by ${deadline.slice(NU_INTAKE_SWAP[0].length)}.`), evidence: ['NU-21', 'NU-22', 'NU-15'] },
+    { q: 'Where Are Classes Held?', html: esc(`${fact('NU-14').text}; ${someOnline}.`), evidence: ['NU-14', 'NU-10'] },
   ];
 }
 /** WP21: one name for each NU track on every surface (menu, footer, <title>, H1, cards, breadcrumbs). Official module titles are untouched. */

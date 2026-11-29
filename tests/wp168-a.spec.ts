@@ -18,7 +18,7 @@ import { open } from './support/browser';
  *   Redirects  every /jobs/<slug>/ of the old site: a kept role to its own page, a dropped or held one to /careers/ (stub, src/data/redirects.ts and the Bulk Redirects list).
  */
 
-const DAY = '2026-11-26'; // WP170: the garbled lines in seven role texts were cleaned // WP169: the careers pages moved on (role texts, the CRO role)
+const DAY = '2026-11-30'; // WP176 (owner decisions of 2026-11-29 and 2026-11-30): the Systems Administrator category and the CTG role's location and "Chattogram branch" text changed the careers pages // WP170: the garbled lines in seven role texts were cleaned // WP169: the careers pages moved on (role texts, the CRO role)
 const SITE = 'https://coderstrust.global';
 
 /** The 29 published roles (the old slugs). WP169 (owner answers of 2026-11-25): the Chief Revenue Officer post was published (28 before). */
@@ -68,9 +68,9 @@ const COUNTS: [string, string, number][] = [
   ['creative-media', 'Creative Media', 5],
   ['digital-marketing', 'Digital Marketing', 2],
   ['management', 'Management', 4], // WP169: the CRO role joined this category
-  ['marketing-sales', 'Marketing and Sales', 6],
+  ['marketing-sales', 'Marketing and Sales', 5], // WP176: Systems Administrator moved to Operations
   ['mentors', 'Mentors', 6],
-  ['operations', 'Operations', 2],
+  ['operations', 'Operations', 3], // WP176: Systems Administrator joined this category
   ['software-engineering', 'Software Engineering', 2],
   ['training-development', 'Training and Development', 1],
 ];
@@ -158,7 +158,7 @@ test.describe('The old site’s 33 job posts: 29 published, 4 redundant re-posts
       const d = fm(slug);
       expect(Object.keys(LABEL), slug).toContain(d.category);
       expect(['Full-Time', 'Internship'], slug).toContain(d.type);
-      expect(d.location, slug).toBe('Dhaka, Bangladesh');
+      expect(d.location, slug).toBe(slug === 'sr-manager-business-development-and-sales-ctg' ? 'Chattogram, Bangladesh' : 'Dhaka, Bangladesh'); // WP176: the CTG role is located in Chattogram
       expect(d.salary, slug).toBe('Negotiable');
       expect(d.summary.length, slug).toBeLessThanOrEqual(155);
     }

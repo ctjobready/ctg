@@ -27,11 +27,11 @@ const WP172_SHOWN = 'November 27, 2026';
 const WP168B_DAY = '2026-11-24';
 const WP168B_SHOWN = 'November 24, 2026';
 // WP170 (owner answers of 2026-11-26): the five NU pages changed again (the Application Deadline key fact) and are dated 2026-11-26.
-const NU_DAY = '2026-11-26';
+const NU_DAY = '2026-11-30'; // WP176 (owner statement of November 30, 2026: NU-10 says some classes are held online on all five NU pages; the overview answers nine FAQ questions): all five NU pages moved to 2026-11-30 (WP170 had them at 2026-11-26, the overview at 2026-11-28 from WP175)
 // WP175 (owner decision Q5 of 2026-11-28: the crafted C6 statement) moved it to 2026-11-28: YouthWIDE, JobReady@Campus, JobReady@Work, SuperKids and six partner pages changed visible text again
 const WP175_DAY = '2026-11-28';
 const WP175_SHOWN = 'November 28, 2026';
-const NU_SHOWN = 'November 26, 2026';
+const NU_SHOWN = 'November 30, 2026'; // WP176 (it read November 26, 2026)
 
 const html = (rel: string) => readFileSync(join(DIST_DIR, rel, 'index.html'), 'utf8');
 const decode = (s: string) =>
@@ -269,7 +269,8 @@ test.describe('WP166-B programs: NU Post Graduate Diploma', () => {
   });
   for (const rel of [NU, ...COURSES.map((c) => `${NU}/${c}`)]) {
     // WP175 (owner decisions of 2026-11-28): the overview's CMF v3 order and coverage moved it to 2026-11-28; the course pages did not change and stay at 2026-11-26
-    const [day, shown] = rel === NU ? [WP175_DAY, WP175_SHOWN] : [NU_DAY, NU_SHOWN];
+    // WP176: the overview and the course pages are all dated 2026-11-30 now
+    const [day, shown] = [NU_DAY, NU_SHOWN];
     test(`${rel}: the short-form line under the hero button; dated ${day} (WP175 for the overview; WP170; WP168-B dated it 2026-11-24, WP166-B 2026-11-21)`, () => {
       const hero = heroRaw(rel);
       expect(text(hero)).toContain(SHORT_FORM);

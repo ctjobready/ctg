@@ -20,7 +20,7 @@ import { open } from './support/browser';
  */
 
 const TODAY = '2026-11-24';
-const NU_DAY = '2026-11-26'; // WP170 (owner answer of 2026-11-26): the NU pages' Application Deadline key fact
+const NU_DAY_WP176 = '2026-11-30'; // WP176 (owner statement of November 30, 2026): NU-10 (some classes are held online) shows on all five NU pages, so each moved to 2026-11-30; the overview's FAQ answers nine questions
 const html = (rel: string) => readFileSync(join(DIST_DIR, rel), 'utf8');
 const decode = (s: string) =>
   s.replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n))).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
@@ -124,7 +124,7 @@ test.describe('The register mirror (src/data/facts.ts) for the owner decisions o
 
   test('no other fact changed id or status: the new rows are the five above', () => {
     for (const id of ['PA-12', 'PR-03c', 'NU-14', 'NU-15', 'NU-16']) expect(facts[id], id).toBeTruthy();
-    expect(facts['NU-17']).toBeUndefined();
+    expect(facts['NU-24']).toBeUndefined(); // WP176 (owner statement of November 30, 2026, OWNERNU30): NU-17 to NU-23 were added after these five (it asserted NU-17 was undefined); tests/wp176-nu.spec.ts pins them
   });
 });
 
@@ -159,8 +159,9 @@ test.describe('NU Post Graduate Diploma: campus, next intake and installments (o
       const link = /<a class="link" href="([^"]+)"[^>]*>See All Admissions Details<\/a>/.exec(hero);
       expect(link?.[1]).toBe('#before-you-apply');
       expect(html(rel)).toContain('id="before-you-apply"');
-      // WP175 (owner decisions of 2026-11-28): the overview's CMF v3 order and coverage moved it to 2026-11-28; the course pages stay at 2026-11-26
-      const day = rel === NU ? '2026-11-28' : NU_DAY;
+      // WP175 (owner decisions of 2026-11-28): the overview's CMF v3 order and coverage moved it to 2026-11-28; the course pages stayed at 2026-11-26.
+      // WP176 (owner statement of November 30, 2026): NU-10 reads "some classes are held online" in the Delivery row of all five NU pages, so all five are 2026-11-30.
+      const day = NU_DAY_WP176;
       expect(lastUpdated(rel)).toBe(day);
       expect(nodes(rel, 'WebPage')[0]?.dateModified).toBe(day);
     });
@@ -168,26 +169,42 @@ test.describe('NU Post Graduate Diploma: campus, next intake and installments (o
 
   // PAGE_UPDATED (src/components/pages/programs/meta.ts) cannot be imported in a spec (it reaches import.meta.env through src/lib/url.ts); its source is read instead.
   // WP175 (owner decision Q5 of 2026-11-28: the crafted C6 statement) moved it to 2026-11-28 (JobReady@Work); WP175 (package C: the CMF v3 order and coverage) moved the NU overview to 2026-11-28 too
-  test('PAGE_UPDATED: the NU course pages are dated 2026-11-26, the NU overview and JobReady@Work 2026-11-28', () => {
+  // WP176 (owner statement of November 30, 2026): the NU overview and the NU course pages are dated 2026-11-30 (it said the course pages 2026-11-26 and the overview 2026-11-28); JobReady@Work stays 2026-11-28.
+  test('PAGE_UPDATED: the NU overview and the NU course pages are dated 2026-11-30, JobReady@Work 2026-11-28', () => {
     const meta = readFileSync('src/components/pages/programs/meta.ts', 'utf8');
-    for (const key of ['work', 'nu']) expect(new RegExp(`\\n  ${key}: '2026-11-28',`).test(meta), key).toBe(true);
-    for (const key of ['nuCourse']) expect(new RegExp(`\\n  ${key}: '${NU_DAY}',`).test(meta), key).toBe(true); // WP170
+    for (const key of ['work']) expect(new RegExp(`\\n  ${key}: '2026-11-28',`).test(meta), key).toBe(true);
+    for (const key of ['nu', 'nuCourse']) expect(new RegExp(`\\n  ${key}: '${NU_DAY_WP176}',`).test(meta), key).toBe(true); // WP176 (it was 2026-11-28 for the overview and 2026-11-26 for the course pages, WP170)
   });
 
-  test('the overview answers the next intake, where classes are held and the installments in place (visible FAQ and FAQPage JSON-LD)', () => {
+  // WP176 (owner statement of November 30, 2026): the overview now answers nine questions (tests/wp176-nu.spec.ts pins the whole list and every answer). This test keeps the three WP168-B questions that remain, with their WP176 wording: "When Is the Next Intake?" became
+  // "When Do Classes Start?" (the start date and class times, then the application deadline NU-15); "Where Are Classes Held?" says some classes are held online (NU-10; it said online delivery is not available); the installments answer adds the admission fee, the seat booking,
+  // the six installments and the discount (NU-17 to NU-20), and the payment methods (NU-05) are their own question. The negative assertions stay: no class schedule, and the course pages keep their own two questions.
+  test('the overview answers the start of classes, where classes are held and the installments in place (visible FAQ and FAQPage JSON-LD)', () => {
     const want = [
-      ['When Is the Next Intake?', 'The application deadline for the next intake is December 10, 2026.', 'NU-15'],
-      ['Where Are Classes Held?', 'Classes are held at CodersTrust Mirpur Campus; online delivery is not available.', 'NU-14 NU-10'],
-      ['Can I Pay the Program Fee in Installments?', 'Yes. The program fee is BDT 50,000, payable in installments. Pay instantly online; transfer via mobile merchant accounts; visit a CodersTrust Bangladesh (CTBD) campus for cash or POS payments; or make a bank deposit.', 'NU-03 NU-16 NU-05'],
+      ['When Do Classes Start?', 'Classes start on December 20, 2026. Regular classes are held on Friday and Saturday, 6:00 PM–9:00 PM. Apply by December 10, 2026.', 'NU-21 NU-22 NU-15'],
+      ['Where Are Classes Held?', 'Classes are held at CodersTrust Mirpur Campus; some classes are held online.', 'NU-14 NU-10'],
+      ['Can I Pay the Program Fee in Installments?', 'Yes. The program fee is BDT 50,000, payable in installments. The admission fee is BDT 11,500, and a seat booking of BDT 2,000 counts toward it. The rest is paid in six monthly installments of BDT 6,500, the last one BDT 6,000. Paying the whole fee at once gets 10% off.', 'NU-03 NU-16 NU-18 NU-17 NU-19 NU-20'],
+      ['Which Payment Methods Can I Use?', 'Pay instantly online; transfer via mobile merchant accounts; visit a CodersTrust Bangladesh (CTBD) campus for cash or POS payments; or make a bank deposit.', 'NU-05'],
     ];
     const faq = nodes(NU, 'FAQPage')[0];
     const qs = (faq.mainEntity as Node[]).map((q) => [q.name, (q.acceptedAnswer as Node).text]);
-    expect(qs.map(([q]) => q)).toEqual(['Is the NU Post Graduate Diploma Right for Me?', ...want.map(([q]) => q)]);
+    expect(qs.map(([q]) => q)).toEqual([
+      'What Is the NU Post Graduate Diploma?',
+      'Which Courses Can I Choose?',
+      'Is the NU Post Graduate Diploma Right for Me?',
+      'Who Awards the Diploma?',
+      'What Are the Steps to Apply?',
+      'Can I Pay the Program Fee in Installments?',
+      'Which Payment Methods Can I Use?',
+      'When Do Classes Start?',
+      'Where Are Classes Held?',
+    ]);
     for (const [q, a, ev] of want) {
       expect(qs.find(([x]) => x === q)?.[1], q).toBe(a);
       expect(q, q).toBe(titleCase(q));
       expect(html(NU), q).toContain(`<p data-fact="${ev}">${a.replace(/&/g, '&amp;')}</p>`);
     }
+    expect(qs.map(([q]) => q)).not.toContain('When Is the Next Intake?'); // WP176: it became "When Do Classes Start?"
     // the course pages keep their own two questions (the diploma-wide answers are on the overview; the hero and Before You Apply state the facts on every course page)
     for (const rel of NU_COURSES) expect((nodes(rel, 'FAQPage')[0].mainEntity as Node[]).map((q) => q.name), rel).toEqual(['What Will I Be Able to Do After This Course?', 'Is This the Right Course for Me?']);
   });

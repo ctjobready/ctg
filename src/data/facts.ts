@@ -78,6 +78,8 @@ export const sources: Record<string, Source> = {
   NUPGD26: { id: 'NUPGD26', label: 'National University Post Graduate Diploma pages (current CodersTrust site)', citation: `CodersTrust, National University Post Graduate Diploma pages on coderstrust.global (overview, Digital Marketing and ICT course pages), checked October 2026.` },
   // WP168-B (owner statement of 24 November 2026): the National University Post Graduate Diploma's campus, next intake and fee installments (NU-14 to NU-16).
   OWNERNU26: { id: 'OWNERNU26', label: 'CodersTrust (owner statement, 24 November 2026)', citation: `CodersTrust, owner statement on the National University Post Graduate Diploma: classes at CodersTrust Mirpur Campus, the application deadline for the next intake of December 10, 2026, and the program fee payable in installments (24 and 26 November 2026).` },
+  // WP176 (owner statement of November 30, 2026): the admissions FAQ at pgd.coderstrust.global/nu-pgd/ (last updated November 24, 2026), adopted by the owner: delivery with some classes online (NU-10), the seat booking, admission fee and installments, the start date and class times, and the steps to apply (NU-17 to NU-23). The BDT 45,000 special price expired on November 30, 2026 and is never published.
+  OWNERNU30: { id: 'OWNERNU30', label: 'CodersTrust (owner statement, November 30, 2026)', citation: `CodersTrust, owner statement of November 30, 2026, on the National University Post Graduate Diploma, adopting the admissions FAQ at pgd.coderstrust.global/nu-pgd/ (last updated November 24, 2026): delivery with some classes online, the seat booking, admission fee and installments, the start date and class times, and the steps to apply.` },
   // WP76 (owner answer 2026-10-22: the NU Post Graduate Diploma has four courses): CodersTrust's own course pages for the two courses added to the diploma, read on 2026-10-22. Each lists 40 credit hours, 12 months, 10 subjects, instructor-led and on-campus delivery (online not available), and the ten subjects of its learning path.
   NUCYBER26: { id: 'NUCYBER26', label: 'CodersTrust, Post-Graduate Diploma in Cybersecurity course page', citation: `CodersTrust, “Post-Graduate Diploma in Cybersecurity”, course page on coderstrust.global (fetched 2026-10-22).`, url: 'https://coderstrust.global/course/post-graduate-diploma-in-cybersecurity/' },
   NUDATA26: { id: 'NUDATA26', label: 'CodersTrust, Post-Graduate Diploma in Data Analytics course page', citation: `CodersTrust, “Post-Graduate Diploma in Data Analytics”, course page on coderstrust.global (fetched 2026-10-22).`, url: 'https://coderstrust.global/course/post-graduate-diploma-in-data-analytics/' },
@@ -328,7 +330,7 @@ const rows: [string, Fact['group'], Row][] = [
   ['PX-14', 'context', { text: `Population estimates vary: the official estimate is 10,000; other published estimates cited in CodersTrust’s Impact Report range from 200,000 to 1.5 million`, sourceIds: ['IR26'] }],
   // K. National University Post Graduate Diploma admissions, as stated on the current site (owner decision, 2026-10-13); the source pages are recorded in NUPGD26.
   ['NU-01', 'admissions', { text: `Honors / Diploma holders with a minimum CGPA of 2.25`, sourceIds: ['NUPGD26'] }],
-  // WP76: NU-02, NU-03, NU-06, NU-09 and NU-10 are also stated by the two added courses' own pages (NUCYBER26, NUDATA26: 12 months, "On-Campus BDT 50,000", instructor-led, 40 credit hours, 10 subjects, online not available), so they cite them too.
+  // WP76: NU-02, NU-03, NU-06 and NU-09 are also stated by the two added courses' own pages (NUCYBER26, NUDATA26: 12 months, "On-Campus BDT 50,000", instructor-led, 40 credit hours, 10 subjects), so they cite them too. (WP176: NU-10 no longer cites them; it cites the owner statement OWNERNU30.)
   ['NU-02', 'admissions', { text: `1 Year (2 Semesters)`, sourceIds: ['NUPGD26', 'NUCYBER26', 'NUDATA26'] }],
   // NU-03: learner course fees are published (owner decision, 2026-10-14); partner and program pricing stays unpublished. Wording as on the current site ("Program Fee: BDT 50,000"); it states no installment terms (NU-16 does: WP168-B, owner statement of 2026-11-24).
   ['NU-03', 'admissions', { text: `BDT 50,000`, sourceIds: ['NUPGD26', 'NUCYBER26', 'NUDATA26'] }],
@@ -338,7 +340,8 @@ const rows: [string, Fact['group'], Row][] = [
   ['NU-07', 'admissions', { text: `The PGD in Digital Marketing is open to individuals with various educational backgrounds`, sourceIds: ['NUPGD26'] }],
   ['NU-08', 'admissions', { text: `To enroll in this program, students are required to have completed their honors degree or its equivalent`, sourceIds: ['NUPGD26'] }],
   ['NU-09', 'admissions', { text: `40 Credit Hours and 10 Subjects`, sourceIds: ['NUPGD26', 'NUCYBER26', 'NUDATA26'] }],
-  ['NU-10', 'admissions', { text: `On-Campus and Instructor-Led; online delivery is not available`, sourceIds: ['NUPGD26', 'NUCYBER26', 'NUDATA26'] }],
+  // WP176 (owner statement of November 30, 2026, OWNERNU30): some classes are held online (it read "online delivery is not available", from NUPGD26, NUCYBER26 and NUDATA26, whose pages said so).
+  ['NU-10', 'admissions', { text: `On-Campus and Instructor-Led; some classes are held online`, sourceIds: ['OWNERNU30'] }],
   ['NU-11', 'admissions', { text: `The program itself awards a Post Graduate Diploma in Information and Communication Technology (ICT)`, sourceIds: ['NUPGD26'] }],
   ['NU-12', 'admissions', { text: `Post Graduate Diploma Courses Offered by National University in Affiliation with CodersTrust Bangladesh`, sourceIds: ['NUPGD26'] }],
   // WP76 (owner answer 2026-10-22: the NU Post Graduate Diploma has four courses). The overview on the current site lists all four ("Available PG Diploma Programs": Cybersecurity, Data Analytics, Digital Marketing, Information & Communication Technology), and the two added courses have their own pages.
@@ -348,6 +351,15 @@ const rows: [string, Fact['group'], Row][] = [
   ['NU-14', 'admissions', { text: `Classes are held at CodersTrust Mirpur Campus`, sourceIds: ['OWNERNU26'] }],
   ['NU-15', 'admissions', { text: `The application deadline for the next intake is December 10, 2026`, sourceIds: ['OWNERNU26'] }],
   ['NU-16', 'admissions', { text: `The program fee is payable in installments`, sourceIds: ['OWNERNU26'] }],
+  // WP176 (owner statement of November 30, 2026, OWNERNU30, adopting the admissions FAQ at pgd.coderstrust.global/nu-pgd/): the seat booking and admission fee, the installments (11,500 + 5 x 6,500 + 6,000 = 50,000, NU-03), the discount for paying in full, the start date, the class days and times, and the steps to apply.
+  // These render on the NU overview only. The BDT 45,000 special price expired on November 30, 2026 and is never published; no sentence says "per seat" or "a seat" after an amount (content rule price.per-trainee).
+  ['NU-17', 'admissions', { text: `A seat booking of BDT 2,000 counts toward the admission fee`, sourceIds: ['OWNERNU30'] }],
+  ['NU-18', 'admissions', { text: `The admission fee is BDT 11,500`, sourceIds: ['OWNERNU30'] }],
+  ['NU-19', 'admissions', { text: `The rest of the BDT 50,000 fee is paid in six monthly installments of BDT 6,500, the last one BDT 6,000`, sourceIds: ['OWNERNU30'] }],
+  ['NU-20', 'admissions', { text: `Paying the whole fee at once gets 10% off`, sourceIds: ['OWNERNU30'] }],
+  ['NU-21', 'admissions', { text: `Classes start on December 20, 2026`, sourceIds: ['OWNERNU30'] }],
+  ['NU-22', 'admissions', { text: `Regular classes are held on Friday and Saturday, 6:00 PM–9:00 PM`, sourceIds: ['OWNERNU30'] }],
+  ['NU-23', 'admissions', { text: `To apply, register, pay the BDT 2,000 seat booking, then add your education details and upload your documents; an admissions advisor guides you through the National University formalities`, sourceIds: ['OWNERNU30'] }],
 ];
 
 export const facts: Record<string, Fact> = Object.fromEntries(
