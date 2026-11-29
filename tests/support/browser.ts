@@ -81,11 +81,19 @@ export async function scrollThrough(page: Page): Promise<void> {
 /**
  * Wait until every finite document-timeline animation/transition has finished (infinite ones such as the
  * marquee and the hero drift never finish and are ignored). Bounded so a stuck animation cannot hang a test.
+ * Style is re-resolved on every poll: Chromium skips style for off-screen `content-visibility: auto` sections
+ * (band--defer), so a reveal triggered there gets no animation, and its animation neither advances nor settles its
+ * `finished` promise, until something reads the element's style. Without this a later check (axe) would start or
+ * catch the fade at partial opacity.
  */
 export async function settleAnimations(page: Page, timeoutMs = 4000): Promise<void> {
   await page.evaluate(async (limit) => {
     const deadline = performance.now() + limit;
-    for (let round = 0; round < 4 && performance.now() < deadline; round++) {
+    const resolveStyles = () => {
+      for (const el of document.querySelectorAll('*')) void getComputedStyle(el).opacity;
+    };
+    while (performance.now() < deadline) {
+      resolveStyles();
       const pending = document.getAnimations().filter((a) => {
         const end = a.effect?.getComputedTiming().endTime;
         return a.timeline instanceof DocumentTimeline && typeof end === 'number' && Number.isFinite(end) && a.playState === 'running';
@@ -93,10 +101,11 @@ export async function settleAnimations(page: Page, timeoutMs = 4000): Promise<vo
       if (pending.length === 0) break;
       await Promise.race([
         Promise.allSettled(pending.map((a) => a.finished)),
-        new Promise((resolve) => setTimeout(resolve, Math.max(0, deadline - performance.now()))),
+        new Promise((resolve) => setTimeout(resolve, Math.min(50, Math.max(0, deadline - performance.now())))),
       ]);
     }
     await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    resolveStyles();
   }, timeoutMs);
 }
 
