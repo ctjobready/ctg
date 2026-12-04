@@ -138,20 +138,19 @@ collection('stories', 'stories', (file, fm) => {
 });
 
 // ---- team
-const GROUPS = ['founders', 'advisors', 'executive', 'management'];
+const GROUPS = ['founders', 'advisors', 'leadership'];
 const EXPECTED_ROLES = {
   'aziz-ahmad': 'Co-founder and Chairman',
   'ferdinand-kjaerulff': 'Co-founder',
   'shamsul-haque': 'CEO, CodersTrust Bangladesh',
   'faruque-hossain': 'Advisor; former Chairman, National Skills Development Authority',
+  'steven-rockefeller-iii': 'Advisor; Director of Portfolio Management, Pondmoon Capital',
   'abdul-karim': 'Advisor; former Principal Secretary, Government of Bangladesh',
   'mahdee-zaman': 'Chief Strategy Officer',
   'shafqat-ullah': 'Chief Technology Officer',
-  'asad-zaman': 'Chief Growth Officer',
   'rezaul-karim-khan': 'Chief Business Officer',
   'fahim-sheikh': 'Marketing, Project and Training Operations',
   'zahurul-islam': 'Finance and Accounts',
-  'mahzabin-akter': 'Service Delivery',
 };
 collection('team', 'team', (file, fm, body, slug) => {
   req(file, fm, ['name', 'slug', 'role', 'group', 'order', 'photo', 'photoAlt']);
@@ -213,8 +212,8 @@ for (const name of ['press', 'endorsements']) {
 }
 if (counts.endorsements !== 4) errors.push(`endorsements: expected 4, found ${counts.endorsements}`);
 if (counts.news !== 42 + ADDED_NEWS.length) errors.push(`news: expected 42 migrated posts plus ${ADDED_NEWS.length} added archive entries, found ${counts.news}`);
-if (counts.team !== 13) errors.push(`team: expected 13 profiles, found ${counts.team}`);
-if (counts.mentors !== 15) errors.push(`mentors: expected 15, found ${counts.mentors}`);
+if (counts.team !== 11) errors.push(`team: expected 11 profiles, found ${counts.team}`);
+if (counts.mentors !== 14) errors.push(`mentors: expected 14, found ${counts.mentors}`);
 
 // ---- image size totals
 function dirSize(d) {

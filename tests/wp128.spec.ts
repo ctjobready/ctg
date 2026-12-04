@@ -13,7 +13,7 @@ import { listPages } from './support/pages';
  *   2  The 70+ partner breakdown is written with semicolons wherever it appears (About, Local Partners, Careers, the register's tile detail)
  *   3  Governance, "How Outcome Records Are Used": "funders receive monthly reports and outcome data with personal details protected."
  *   4  Captions "2016–2017" (Kosovo case study, In the Field, YouthWIDE), never "2016–17"
- *   5  "U.K." in site-authored copy (outside quotations): Employers learner card, Hazrat Ali Nahid's bio
+ *   5  "U.K." in site-authored copy (outside quotations): Employers learner card (Hazrat Ali Nahid's bio, the other, left with him on 4 December 2026)
  *   6  YouthWIDE closing funders line: "... include two suitable times for a discovery session."
  *   7  Universities, "The National University Partnership": the lead keeps the disclaimer; the first card does not repeat it; no card body repeats its own label
  *   8  Every learner-story headline ends with a period (a verbatim quotation keeps its own punctuation)
@@ -172,9 +172,6 @@ test.describe('WP128 item 4: the Kosovo captions read 2016–2017', () => {
 test.describe('WP128 item 5: "U.K." in site-authored copy', () => {
   test('Employers learner card: "a U.K. company"', () => {
     expect(text('partner-with-us/employers/index.html')).toContain('Secured a remote bookkeeping job with a U.K. company after two months of Digital Accounting training.');
-  });
-  test('Hazrat Ali Nahid’s bio: "the U.S., U.K., Australia and Canada."', () => {
-    expect(text('about/team/hazrat-ali-nahid/index.html')).toContain('his expertise spans the U.S., U.K., Australia and Canada.');
   });
   test('no built page, meta description, JSON-LD block or llms.txt has "UK" outside a quotation', () => {
     const outsideQuotes = (s: string) => s.replace(/“[^”]*”|"[^"]*"/g, ' ');

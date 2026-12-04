@@ -2,8 +2,8 @@
 name: "Shafqat Ullah"
 slug: shafqat-ullah
 role: "Chief Technology Officer"
-group: executive
-order: 7
+group: leadership
+order: 8
 photo: ../../assets/images/team/shafqat-ullah.jpg
 photoAlt: "Portrait of Shafqat Ullah, Chief Technology Officer"
 expertise: ["AI and Cloud-Native Architecture", "SaaS and Mobile Apps Design", "Large-Scale Tech Skills Training", "EdTech Emerging Innovations", "Product Management"]

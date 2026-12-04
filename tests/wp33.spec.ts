@@ -186,7 +186,7 @@ test.describe('"skill and certification courses delivered" reads the same on eve
     expect(await mainText(page)).not.toContain('skill courses and certification courses');
     await open(page, 'about/mentors/');
     // WP166-A (marketing review R1-38): SC-09's words inside a sentence that says what the grid is
-    await expect(page.locator('#mentors .lead[data-fact="SC-09"]')).toHaveText('15 of CodersTrust’s 150+ instructors and mentors, by field.');
+    await expect(page.locator('#mentors .lead[data-fact="SC-09"]')).toHaveText('14 of CodersTrust’s 150+ instructors and mentors, by field.');
     expect(await mainText(page)).not.toContain('skill courses and certification courses');
   });
 });

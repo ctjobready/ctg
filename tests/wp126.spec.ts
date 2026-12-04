@@ -230,11 +230,6 @@ test.describe('WP126 B: the JobReady platform page’s grant link opens the dedi
 test.describe('WP126 C: no serial comma in the six team bios', () => {
   const BIOS: [string, string][] = [
     ['aziz-ahmad', 'the European Parliament, Vatican City and events during World Economic Forum week in Davos, on the Future of Work'], // WP157 (O3): the U.S. Senate is dropped
-    // WP166-A (marketing review R1-33): Asad Zaman's first paragraph leads with his UNDP years; the two lists it carried are now one, still without a serial comma
-    ['asad-zaman', 'skills development, technical and vocational education and training (TVET), labor markets and migration.'],
-    ['asad-zaman', 'education, migration, e-governance and South-South Cooperation, organized'],
-    ['hazrat-ali-nahid', 'bookkeeping, payroll, VAT, GST and tax filing'],
-    ['hazrat-ali-nahid', 'the U.S., U.K., Australia and Canada.'],
     ['rezaul-karim-khan', 'business analysis and project management.'],
     ['shafqat-ullah', 'software engineering, cloud and edge computing.'],
     ['ferdinand-kjaerulff', 'a former Danish Army captain, entrepreneur and businessman, founded CodersTrust'],

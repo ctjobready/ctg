@@ -269,7 +269,8 @@ test.describe('Item 17: polish', () => {
   test('"Co-Founder and Chairman." and the Ferdinand portrait alt', () => {
     expect(visible(pageHtml('about/recognition/'))).not.toContain('Co-Founder and Chairman.'); // WP126: the stray line under the honors heading is gone
     expect(visible(pageHtml('about/recognition/'))).not.toContain('Co-founder and Chairman.');
-    for (const route of ['about/', 'about/team/', 'about/team/ferdinand-kjaerulff/', 'about/team/abdul-karim/', 'about/team/faruque-hossain/']) {
+    // The Abdul Karim and Faruque Hossain profiles no longer show Ferdinand Kjærulff's card among their colleagues (the advisors and the Chairman fill it since 4 December 2026).
+    for (const route of ['about/', 'about/team/', 'about/team/ferdinand-kjaerulff/']) {
       const html = pageHtml(route);
       expect(html, route).toContain('alt="Portrait of Ferdinand Kjærulff, Co-Founder"');
       expect(html, route).not.toContain('Photo of Ferdinand Kjærulff');

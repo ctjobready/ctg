@@ -146,7 +146,7 @@ const team = defineCollection({
        * is shortened here, never invented; the displayed role stays `role`. Without it the title uses `role`, and falls back to the name alone when that is too long.
        */
       titleRole: z.string().max(40).optional(),
-      group: z.enum(['founders', 'advisors', 'executive', 'management']),
+      group: z.enum(['founders', 'advisors', 'leadership']),
       order: z.number(),
       photo: image().optional(),
       photoAlt: z.string(),

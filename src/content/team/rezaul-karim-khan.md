@@ -2,8 +2,8 @@
 name: "Rezaul Karim Khan"
 slug: rezaul-karim-khan
 role: "Chief Business Officer"
-group: executive
-order: 9
+group: leadership
+order: 10
 photo: ../../assets/images/team/rezaul-karim-khan.jpg
 photoAlt: "Portrait of Rezaul Karim Khan, Chief Business Officer"
 expertise: ["AI Applications and Tools", "Cloud Computing and Solution Architecture", "Business Analysis", "Project Management", "Strategic Marketing", "Digital Marketing"]

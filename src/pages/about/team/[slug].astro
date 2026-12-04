@@ -27,7 +27,7 @@ export async function getStaticPaths() {
 const { p, news, team } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
-const groupLabel = { founders: 'Founders and Chair', advisors: 'Advisor', executive: 'Executive Team', management: 'Management Team' }[d.group];
+const groupLabel = { founders: 'Founders and Chair', advisors: 'Advisor', leadership: 'Leadership Team' }[d.group];
 const path = `/about/team/${p.id}/`;
 const related = newsMentioning(news, d.name, 3);
 // A profile with no news about the person shows three colleagues instead (same group first, then by team order), so it is
@@ -41,7 +41,6 @@ const firstPara = (p.body ?? '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim()
 const DESCRIPTIONS: Record<string, string> = {
   'aziz-ahmad': 'Aziz Ahmad, a Bangladeshi-American business leader, is the Co-Founder and Chairman of CodersTrust, which he co-founded in 2014 with Ferdinand Kjærulff.',
   'ferdinand-kjaerulff': 'Ferdinand Kjærulff, a former Danish Army captain, founded CodersTrust in 2014 with Aziz Ahmad to build a financing system for online-workforce education.',
-  'asad-zaman': 'Asad Zaman is CodersTrust’s Chief Growth Officer, with 20+ years of experience across Asia and Africa, including 14 years at UNDP.',
   'mahdee-zaman': 'Mahdee Zaman is CodersTrust’s Chief Strategy Officer, a technology executive, generative AI strategist and former solutions architecture lead at AWS.',
   'shafqat-ullah': 'Shafqat Ullah is CodersTrust’s Chief Technology Officer, a software architect with 25+ years of experience building enterprise products and IT solutions.',
   'rezaul-karim-khan': 'Rezaul Karim Khan is CodersTrust’s Chief Business Officer and an AI mentor, with 20+ years in global ICT projects and startups.',
@@ -57,12 +56,15 @@ const title = titleFull.length + ' | CodersTrust'.length <= 60 ? titleFull : d.n
 // Aziz Ahmad's awards sentences, Md. Shamsul Haque's title (his profile now has its own date) and Ferdinand Kjaerulff's year of death.
 // WP166-A (marketing review, owner approval of 21 November 2026): the six leadership profiles gained the closing band (R1-32), and the Asad Zaman (R1-33), Md. Shamsul Haque (R1-34) and Ferdinand Kjaerulff (R1-53) biographies changed, so those seven read 2026-11-21
 // (Mahdee Zaman, Shafqat Ullah, Asad Zaman and Rezaul Karim Khan gain their own date here: their visible text changed).
-const MODIFIED: Record<string, string> = { 'abdul-karim': '2026-11-02', 'faruque-hossain': '2026-11-02', 'ferdinand-kjaerulff': '2026-11-21', 'fahim-sheikh': '2026-10-31', 'aziz-ahmad': '2026-11-21', 'shamsul-haque': '2026-11-21', 'mahdee-zaman': '2026-11-21', 'shafqat-ullah': '2026-11-21', 'asad-zaman': '2026-11-21', 'rezaul-karim-khan': '2026-11-21' }; // WP157: Aziz Ahmad's biography says "has spoken" (2026-11-02)
+// Owner decisions of 4 December 2026 (register IV-D50, IV-D51): Steven Rockefeller III joins the advisors (first), Md. Hazrat Ali Nahid has left, the executive and Bangladesh groups are one Leadership Team, and that team lists the investor deck's six (Asad Zaman and Mahzabin Akter are
+// no longer shown), so every profile
+// whose visible text changed (the group eyebrow, or the colleague cards) reads 2026-12-04; Aziz Ahmad's profile is unchanged.
+const MODIFIED: Record<string, string> = { 'aziz-ahmad': '2026-11-21', 'steven-rockefeller-iii': '2026-12-04', 'abdul-karim': '2026-12-04', 'faruque-hossain': '2026-12-04', 'ferdinand-kjaerulff': '2026-12-04', 'shamsul-haque': '2026-12-04', 'mahdee-zaman': '2026-12-04', 'shafqat-ullah': '2026-12-04', 'rezaul-karim-khan': '2026-12-04', 'zahurul-islam': '2026-12-04', 'fahim-sheikh': '2026-12-04' }; // WP157: Aziz Ahmad's biography says "has spoken" (2026-11-02)
 /**
  * WP166-A (marketing review R1-32): the Chairman's and the executives' profiles are where a funder or investor goes after a meeting or a search, so they close with the Team page's own band (heading, line and button verbatim),
  * not on two archive links. Not on the In Memoriam page, the advisors' or the staff profiles. The "two suitable times" request appears once on these pages (nowhere else on a profile).
  */
-const TALK_TO_TEAM = new Set(['aziz-ahmad', 'shamsul-haque', 'mahdee-zaman', 'shafqat-ullah', 'asad-zaman', 'rezaul-karim-khan']);
+const TALK_TO_TEAM = new Set(['aziz-ahmad', 'shamsul-haque', 'mahdee-zaman', 'shafqat-ullah', 'rezaul-karim-khan']);
 const discovery = cta('discovery');
 const img = d.photo ? await getImage({ src: d.photo, width: 800, height: 800, format: 'jpg' }) : undefined;
 const imgUrl = img ? PRODUCTION_ORIGIN + stripBase(img.src) : undefined;

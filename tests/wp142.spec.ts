@@ -152,6 +152,7 @@ test.describe('WP142 item 3: "&" labels', () => {
       [/^index\.html$/, /Demirci, Hannane and Zhu, 2025/],
       [/^about\/recognition\//, /Cybersecurity & Artificial Intelligence/],
       [/^about\/team\/aziz-ahmad\//, /NYNJMSDC|Minority/],
+      [/^about\/team\/steven-rockefeller-iii\//, /Cushman & Wakefield/], // a company's own name
       [/^programs\/nu-postgraduate-diploma\//, /.*/],
     ];
     const offenders: string[] = [];

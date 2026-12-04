@@ -2,11 +2,6 @@
   "_about": "Whitelist of the number guard in scripts/check-facts.mjs: figures that carry a claim marker (%, pp, +, M, K, B, $, BDT, x, \"about\", \"over\") but are not claims about CodersTrust's results, reach or finances. One entry per page (or per section prefix ending in /*) and per exact text as printed, each with a one-line reason. Never add a figure that a fact could carry: render it with <Fact>/factPart instead. The check fails on an entry that matches nothing (stale), so keep the list as small as the site needs.",
   "allow": [
     {
-      "page": "/about/team/asad-zaman/",
-      "text": "20+",
-      "reason": "A team member's own career length in his biography (\"20+ years of experience\"), not an organizational result."
-    },
-    {
       "page": "/about/team/rezaul-karim-khan/",
       "text": "20+",
       "reason": "A team member's own career length in his biography (\"20+ years in global ICT projects\"), not an organizational result."
@@ -19,7 +14,7 @@
     {
       "page": "/about/team/",
       "text": "20+",
-      "reason": "WP166-A (marketing review R1-31): the Asad Zaman and Rezaul Karim Khan cards' credential lines, each his own career length from his biography (\"20+ years of experience\", \"20+ years in global ICT projects\"), not an organizational result."
+      "reason": "WP166-A (marketing review R1-31): the Rezaul Karim Khan card's credential line, his own career length from his biography (\"20+ years in global ICT projects\"), not an organizational result."
     },
     {
       "page": "/about/team/",

@@ -271,7 +271,7 @@ test.describe('WP106 item 8: four team bios carry the role in the <title>', () =
 
   test('every team bio’s <title> now names a role (Name, Role | CodersTrust), all within 60 characters', async () => {
     const bios = listPages().filter((p) => /^\/about\/team\/[a-z-]+\/$/.test(p.route));
-    expect(bios.length).toBeGreaterThanOrEqual(12);
+    expect(bios.length).toBeGreaterThanOrEqual(11); // 12 until 4 December 2026: three profiles left and Steven Rockefeller III joined
     const bare = bios
       .map((p) => ({ route: p.route, title: /<title>([^<]*)<\/title>/.exec(readFileSync(p.file, 'utf8'))?.[1] ?? '' }))
       .filter((b) => b.route !== '/about/team/fahim-sheikh/' && (!/^[^,]+, .+ \| CodersTrust$/.test(b.title) || b.title.length > 60))

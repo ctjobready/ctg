@@ -226,11 +226,9 @@ const PAGE_TEXT: [string, string][] = [
   ['our-model/jobready-platform/index.html', 'Train. Youth learn through courses, including preparation for industry certification where a track offers one. Connect to Work. Learners reach local, remote and global work.'], // WP166-B (marketing review R2): the four-jobs sentence is now four labelled jobs (it read "train youth through courses, ...; connect learners to local, remote and global work; supply employers ...; and give institutions ...")
   ['accessibility/index.html', 'Please tell us the page, what you were trying to do and the device or assistive technology you use.'],
   ['accessibility/index.html', 'Pages are built with one main heading, a logical heading order and landmarks; a “Skip to Main Content” link comes first.'],
-  ['about/team/hazrat-ali-nahid/index.html', 'FreshBooks, QuickBooks Payroll and Gusto Payroll.'],
   ['about/team/mahdee-zaman/index.html', 'a global technology executive, generative AI strategist and cloud leader with over 30 years of experience'],
   ['about/team/mahdee-zaman/index.html', 'senior roles at Dell, Verizon and CenturyLink.'],
   ['about/team/rezaul-karim-khan/index.html', 'His certifications include AWS Certified AI Practitioner, AWS Certified Solutions Architect - Associate and Microsoft Certified Azure Fundamentals, as well as Google certifications in digital marketing and project management.'],
-  ['about/team/asad-zaman/index.html', 'organized high-level UN events, built global partnerships and authored research on future skills and training reforms.'],
   ['about/index.html', 'NGO workforce programs (including WSDFM) and 10,000 teachers trained to teach online during COVID-19.'],
   ['impact/index.html', 'At its core are SDG 4 (Quality Education), SDG 5 (Gender Equality) and SDG 8 (Decent Work and Economic Growth)'], // WP157 (F5): the SDG introduction names the three core goals
   ['partner-with-us/index.html', '70+ organizations since 2014: 13 government bodies; 20 universities and colleges; 13 development partners and NGOs; and 27 companies and industry bodies.'],

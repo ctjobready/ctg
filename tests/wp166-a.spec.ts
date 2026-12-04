@@ -462,9 +462,10 @@ test.describe('About, Governance, Mentors and Recognition (R1)', () => {
   test('Mentors: lead, count line, buttons, two credentials and the Title Case link (R1-37, R1-38, R1-56)', () => {
     const t = mainText(MENTORS);
     expect(t).toContain('Practitioners who mentor CodersTrust learners toward employment and freelance work: Q&A and handholding during training, then three months of milestone-based mentoring.');
-    expect(t).toContain('15 of CodersTrust’s 150+ instructors and mentors, by field.');
+    expect(t).toContain('14 of CodersTrust’s 150+ instructors and mentors, by field.');
     expect(count(t, 'Apply to Become a Mentor')).toBe(2);
-    expect(t).toContain('Registered tax preparer in the U.S., with over 15 years of experience');
+    // The second credential (Md. Hazrat Ali Nahid's) left with him on 4 December 2026.
+    expect(t).not.toContain('Registered tax preparer in the U.S.');
     expect(t).toContain('20+ years in global ICT projects and startups');
     expect(t).toContain('See How Mentoring Works');
     expect(t).not.toContain('Mentor Application');
@@ -492,13 +493,12 @@ test.describe('About, Governance, Mentors and Recognition (R1)', () => {
 test.describe('Team and the leadership profiles (R1-30 to R1-34, R1-53)', () => {
   test('the Team lead gives reasons to trust the team, and the executives’ cards show one credential each, no tags', () => {
     const t = mainText(TEAM);
-    expect(t).toContain('Leaders with careers at UNDP, Amazon Web Services and Bangladesh’s Ministry of Foreign Affairs, advised by a former Principal Secretary and a former Executive Chairman of the National Skills Development Authority.');
-    const exec = byId(TEAM, 'section', 'executive');
+    expect(t).toContain('Leaders with careers at Amazon Web Services and Bangladesh’s Ministry of Foreign Affairs, advised by Pondmoon Capital’s Director of Portfolio Management, a former Principal Secretary and a former Executive Chairman of the National Skills Development Authority.');
+    const exec = byId(TEAM, 'section', 'leadership');
     for (const cred of [
       'Former Additional Secretary, Ministry of Foreign Affairs of Bangladesh',
       'Led solutions architecture teams at Amazon Web Services',
       'Software architect with 25+ years of experience; computer science graduate of the Indian Institute of Technology (IIT)',
-      '20+ years of experience, including 14 years at UNDP',
       '20+ years in global ICT projects and startups; AWS Certified Solutions Architect - Associate',
     ])
       expect(visible(exec), cred).toContain(cred);
@@ -507,21 +507,21 @@ test.describe('Team and the leadership profiles (R1-30 to R1-34, R1-53)', () => 
 
   test('the six leadership profiles close with the Team page’s band; the In Memoriam, advisor and staff profiles do not', () => {
     const band = 'Talk to the Team Tell us your goals and two suitable times, and we will discuss the right partnership route. Request a Discovery Session';
-    for (const slug of ['aziz-ahmad', 'shamsul-haque', 'mahdee-zaman', 'shafqat-ullah', 'asad-zaman', 'rezaul-karim-khan']) {
+    for (const slug of ['aziz-ahmad', 'shamsul-haque', 'mahdee-zaman', 'shafqat-ullah', 'rezaul-karim-khan']) {
       expect(mainText(profile(slug)), slug).toContain(band);
       expect(count(mainText(profile(slug)), 'two suitable times'), slug).toBe(1);
-      expect(webPageModified(profile(slug)), slug).toBe(TODAY);
+      expect(webPageModified(profile(slug)), slug).toBe(slug === 'aziz-ahmad' ? TODAY : '2026-12-04'); // the team roster of 4 December 2026 changed the others' eyebrow and colleague cards
     }
-    for (const slug of ['ferdinand-kjaerulff', 'abdul-karim', 'faruque-hossain', 'fahim-sheikh', 'mahzabin-akter', 'zahurul-islam', 'hazrat-ali-nahid']) expect(mainText(profile(slug)), slug).not.toContain('Talk to the Team');
+    for (const slug of ['ferdinand-kjaerulff', 'abdul-karim', 'faruque-hossain', 'fahim-sheikh', 'zahurul-islam', 'steven-rockefeller-iii']) expect(mainText(profile(slug)), slug).not.toContain('Talk to the Team');
   });
 
-  test('the Asad Zaman, Md. Shamsul Haque and Ferdinand Kjærulff biographies', () => {
-    expect(mainText(profile('asad-zaman'))).toContain('He spent 14 years at UNDP and has 20+ years of experience across Asia and Africa in skills development, technical and vocational education and training (TVET), labor markets and migration.');
+  // Asad Zaman's profile left the site on 4 December 2026 (owner: the Leadership Team lists the investor deck's six).
+  test('the Md. Shamsul Haque and Ferdinand Kjærulff biographies', () => {
     const shamsul = mainText(profile('shamsul-haque'));
     expect(shamsul).toContain('A specialist in government relations and multilateral negotiations, he leads strategic communication at CodersTrust.');
     expect(shamsul).not.toContain('deep expertise');
     expect(mainText(profile('ferdinand-kjaerulff'))).toContain('with skill-based digital education and industry certification preparation.');
-    expect(webPageModified(profile('ferdinand-kjaerulff'))).toBe(TODAY);
+    expect(webPageModified(profile('ferdinand-kjaerulff'))).toBe('2026-12-04'); // TODAY until the team roster of 4 December 2026 (his colleague cards changed)
   });
 });
 
