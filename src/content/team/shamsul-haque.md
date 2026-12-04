@@ -2,8 +2,8 @@
 name: "Md. Shamsul Haque"
 slug: shamsul-haque
 role: "CEO, CodersTrust Bangladesh"
-group: executive
-order: 3
+group: leadership
+order: 6
 photo: ../../assets/images/team/shamsul-haque.jpg
 photoAlt: "Portrait of Md. Shamsul Haque, CEO, CodersTrust Bangladesh"
 expertise: ["Emerging Markets", "Government and NGOs", "Strategic Planning", "Business Development"]

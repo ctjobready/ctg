@@ -2,8 +2,8 @@
 name: "Mahdee Zaman"
 slug: mahdee-zaman
 role: "Chief Strategy Officer"
-group: executive
-order: 6
+group: leadership
+order: 7
 photo: ../../assets/images/team/mahdee-zaman.jpg
 photoAlt: "Portrait of Mahdee Zaman, Chief Strategy Officer"
 expertise: ["AI", "Cloud", "Strategic Planning", "Emerging Markets", "Youth Outreach", "Large-Scale Upskilling"]

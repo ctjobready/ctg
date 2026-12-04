@@ -53,23 +53,6 @@
     "legacyUrl": "https://coderstrust.global/mentor/md-abdur-rashid/"
   },
   {
-    "id": "md-hazrat-ali-nahid",
-    "name": "Md. Hazrat Ali Nahid",
-    "role": "Team Lead, Education",
-    "expertise": [
-      "QuickBooks",
-      "Xero",
-      "Zoho Books",
-      "Wave",
-      "FreshBooks",
-      "Sage 50",
-      "Payroll"
-    ],
-    "photo": "../assets/images/mentors/md-hazrat-ali-nahid.jpg",
-    "photoAlt": "Portrait of Md. Hazrat Ali Nahid, Team Lead, Education",
-    "legacyUrl": "https://coderstrust.global/mentor/md-hazrat-ali-nahid/"
-  },
-  {
     "id": "md-selim-sheikh",
     "name": "Md. Selim Sheikh",
     "role": "Mentor, Digital Accounting",

@@ -191,10 +191,10 @@ legacy_url,content_id,class,disposition,destination,query_handling,publication_h
 /team-member/adbul-karim/,18797,custom-post-type,MOVE,/about/team/abdul-karim/,none,none,stub+edge
 /team-member/aziz-ahmad/,18796,custom-post-type,MOVE,/about/team/aziz-ahmad/,none,none,stub+edge
 /team-member/faruque-hossain/,18799,custom-post-type,MOVE,/about/team/faruque-hossain/,none,none,stub+edge
-/team-member/h-m-asad-uz-zaman/,33435,custom-post-type,MOVE,/about/team/asad-zaman/,none,none,stub+edge
-/team-member/mahzabin-akter/,18806,custom-post-type,MOVE,/about/team/mahzabin-akter/,none,none,stub+edge
+/team-member/h-m-asad-uz-zaman/,33435,custom-post-type,MERGE,/about/team/,none,none,stub+edge
+/team-member/mahzabin-akter/,18806,custom-post-type,MERGE,/about/team/,none,none,stub+edge
 /team-member/md-fahim-sheikh/,31755,custom-post-type,MOVE,/about/team/fahim-sheikh/,none,none,stub+edge
-/team-member/md-hazrat-ali-nahid/,32102,custom-post-type,MOVE,/about/team/hazrat-ali-nahid/,none,none,stub+edge
+/team-member/md-hazrat-ali-nahid/,32102,custom-post-type,MERGE,/about/team/,none,none,stub+edge
 /team-member/md-zahurul-islam/,33436,custom-post-type,MOVE,/about/team/zahurul-islam/,none,none,stub+edge
 /team-member/mohammad-mahdee-uz-zaman/,33427,custom-post-type,MOVE,/about/team/mahdee-zaman/,none,none,stub+edge
 /team-member/rezaul-karim-khan/,31793,custom-post-type,MOVE,/about/team/rezaul-karim-khan/,none,none,stub+edge
@@ -713,7 +713,7 @@ legacy_url,content_id,class,disposition,destination,query_handling,publication_h
 /?attachment_id=31563,31563,attachment,MERGE,/news/coderstrust-chairman-mr-aziz-ahmad-receives-sdg-life-achievement-award-from-the-unsgii/,ID map,none,edge
 /?attachment_id=31778,31778,attachment,MERGE,/about/team/fahim-sheikh/,ID map,none,edge
 /?attachment_id=31810,31810,attachment,MERGE,/about/team/rezaul-karim-khan/,ID map,none,edge
-/?attachment_id=32103,32103,attachment,MERGE,/about/team/hazrat-ali-nahid/,ID map,none,edge
+/?attachment_id=32103,32103,attachment,MERGE,/about/team/,ID map,none,edge
 /?attachment_id=32155,32155,attachment,MERGE,/about/mentors/,ID map,none,edge
 /?attachment_id=32354,32354,attachment,MERGE,/careers/,ID map,none,edge
 /?attachment_id=32408,32408,attachment,MERGE,/about/team/,ID map,none,edge
@@ -818,7 +818,7 @@ legacy_url,content_id,class,disposition,destination,query_handling,publication_h
 /?p=18797,18797,query-string,MOVE,/about/team/abdul-karim/,ID map,none,edge
 /?p=18799,18799,query-string,MOVE,/about/team/faruque-hossain/,ID map,none,edge
 /?p=18800,18800,query-string,MOVE,/about/team/shamsul-haque/,ID map,none,edge
-/?p=18806,18806,query-string,MOVE,/about/team/mahzabin-akter/,ID map,none,edge
+/?p=18806,18806,query-string,MERGE,/about/team/,ID map,none,edge
 /?p=18853,18853,query-string,MERGE,/careers/,ID map,none,edge
 /?p=18869,18869,query-string,MERGE,/careers/,ID map,none,edge
 /?p=18877,18877,query-string,MERGE,/careers/,ID map,none,edge
@@ -909,7 +909,7 @@ legacy_url,content_id,class,disposition,destination,query_handling,publication_h
 /?p=31559,31559,query-string,MOVE,/news/coderstrust-chairman-mr-aziz-ahmad-receives-sdg-life-achievement-award-from-the-unsgii/,ID map,none,edge
 /?p=31755,31755,query-string,MOVE,/about/team/fahim-sheikh/,ID map,none,edge
 /?p=31793,31793,query-string,MOVE,/about/team/rezaul-karim-khan/,ID map,none,edge
-/?p=32102,32102,query-string,MOVE,/about/team/hazrat-ali-nahid/,ID map,none,edge
+/?p=32102,32102,query-string,MERGE,/about/team/,ID map,none,edge
 /?p=32114,32114,query-string,JR,https://jobready.global/course/mastering-ai-with-prompt-engineering-live-online/,ID map,none,edge
 /?p=32153,32153,query-string,MERGE,/about/mentors/,ID map,none,edge
 /?p=32396,32396,query-string,JR,https://jobready.global/courses/,ID map,none,edge
@@ -944,7 +944,7 @@ legacy_url,content_id,class,disposition,destination,query_handling,publication_h
 /?p=33381,33381,query-string,MOVE,/news/coderstrust-chairman-aziz-ahmad-visits-city-college-downtown-to-explore-global-partnership/,ID map,none,edge
 /?p=33389,33389,query-string,MERGE,/about/mentors/,ID map,none,edge
 /?p=33427,33427,query-string,MOVE,/about/team/mahdee-zaman/,ID map,none,edge
-/?p=33435,33435,query-string,MOVE,/about/team/asad-zaman/,ID map,none,edge
+/?p=33435,33435,query-string,MERGE,/about/team/,ID map,none,edge
 /?p=33436,33436,query-string,MOVE,/about/team/zahurul-islam/,ID map,none,edge
 /?p=7298,7298,query-string,MOVE,/news/25000-trainees-her-power-empowerment-of-women-through-ict-frontier-initiative/,ID map,none,edge
 /?p=7307,7307,query-string,MOVE,/news/1000-trainees-enhancing-digital-government-economy-edge/,ID map,none,edge

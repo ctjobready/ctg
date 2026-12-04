@@ -94,11 +94,6 @@ test.describe('WP122, name consistency', () => {
     expect(t).toContain('Mr. Md. Shamsul Arefin, Secretary of the Information and Communication Technology Division');
     expect(t).not.toContain('Md Shamsul Arefin');
   });
-  test('Hazrat Ali Nahid’s bio says "a registered tax preparer in the U.S."', () => {
-    const t = text('about/team/hazrat-ali-nahid/index.html');
-    expect(t).toContain('a registered tax preparer in the U.S. with a Preparer Tax Identification Number (PTIN)');
-    expect(t).not.toContain('tax preparer in the USA');
-  });
   test('Aziz Ahmad’s Nasdaq photo caption and alt text say "Co-Founder and Chairman of CodersTrust"; the 2019 award photo uses the owner’s caption (WP161-B)', () => {
     const h = html('about/team/aziz-ahmad/index.html');
     const t = text('about/team/aziz-ahmad/index.html');

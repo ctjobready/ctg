@@ -334,6 +334,8 @@ test.describe('WP129 item 6: every dated page whose visible text changed carries
     'programs/nu-postgraduate-diploma/digital-marketing/index.html',
     'programs/nu-postgraduate-diploma/ict/index.html',
   ]);
+  // Team roster of 4 December 2026 (owner; register IV-D50, IV-D51): the group eyebrow and the colleague cards changed on these profiles (tests/team-261204.spec.ts).
+  const MOVED_1204 = new Set(['about/team/fahim-sheikh/index.html', 'about/team/ferdinand-kjaerulff/index.html']);
   const MOVED_1128 = new Set([
     'partner-with-us/governments/index.html', 'partner-with-us/development-partners/index.html', 'partner-with-us/foundations/index.html', 'partner-with-us/universities/index.html',
     'partner-with-us/employers/index.html', 'partner-with-us/local-partners/index.html', 'programs/youthwide/index.html', 'programs/jobready-campus/index.html', 'programs/jobready-work/index.html',
@@ -435,7 +437,7 @@ test.describe('WP129 item 6: every dated page whose visible text changed carries
     'programs/index.html',
   ];
   for (const route of JSONLD_ONLY) {
-    const day = route === 'impact/case-studies/undp-yes-korail/index.html' ? '2026-11-25' /* WP169: the 97.5% tile lost its base note */ : MOVED_1128.has(route) ? '2026-11-28' : MOVED_1127.has(route) ? '2026-11-27' : MOVED_1124.has(route) ? '2026-11-24' : MOVED_1123.has(route) ? '2026-11-23' : MOVED_1121.has(route) ? '2026-11-21' : MOVED_1103.has(route) ? '2026-11-03' : MOVED_1102.has(route) ? '2026-11-02' : MOVED_1101.has(route) ? '2026-11-01' : '2026-10-31'; // WP166-B: MOVED_1121 first
+    const day = route === 'impact/case-studies/undp-yes-korail/index.html' ? '2026-11-25' /* WP169: the 97.5% tile lost its base note */ : MOVED_1204.has(route) ? '2026-12-04' : MOVED_1128.has(route) ? '2026-11-28' : MOVED_1127.has(route) ? '2026-11-27' : MOVED_1124.has(route) ? '2026-11-24' : MOVED_1123.has(route) ? '2026-11-23' : MOVED_1121.has(route) ? '2026-11-21' : MOVED_1103.has(route) ? '2026-11-03' : MOVED_1102.has(route) ? '2026-11-02' : MOVED_1101.has(route) ? '2026-11-01' : '2026-10-31'; // WP166-B: MOVED_1121 first
     test(`${route} pins its own JSON-LD dateModified to ${day}`, () => {
       expect(dateModified(html(route))).toContain(day);
     });

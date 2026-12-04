@@ -149,12 +149,12 @@ test.describe('Instructors and Mentors (/about/mentors/)', () => {
   // WP25s: the single IELTS mentor joined content writing, so no category is a band of one card.
   const categories = ['Digital Marketing, Content and Language', 'Design and Video', 'Web Development and AI', 'Accounting and Spreadsheets'];
 
-  test('each category is an H2 and each person an H3, with Md. Hazrat Ali Nahid under accounting', async ({ page }) => {
+  test('each category is an H2 and each person an H3', async ({ page }) => {
     await open(page, 'about/mentors/');
     for (const c of categories) await expect(page.getByRole('heading', { level: 2, name: c })).toBeVisible();
     const group = (name: string) => page.locator('.mn-group', { has: page.getByRole('heading', { level: 2, name }) });
-    await expect(group('Accounting and Spreadsheets').getByRole('heading', { level: 3, name: 'Md. Hazrat Ali Nahid' })).toHaveCount(1);
-    await expect(group('Digital Marketing, Content and Language').getByRole('heading', { level: 3, name: 'Md. Hazrat Ali Nahid' })).toHaveCount(0);
+    // Md. Hazrat Ali Nahid, the one card placed by GROUP_OVERRIDE, left on 4 December 2026; the accounting group keeps its own mentors.
+    await expect(group('Accounting and Spreadsheets').getByRole('heading', { level: 3 })).not.toHaveCount(0);
     // people are H3 only; no category is an H3
     const h3s = await page.locator('#mentors h3').allInnerTexts();
     for (const c of categories) expect(h3s).not.toContain(c);
@@ -250,11 +250,9 @@ test.describe('About, Governance, Recognition, Careers and Contact', () => {
     const text = await page.locator('main').innerText();
     expect(text).not.toMatch(/Co-Founder & Chairman|Project & Training|Finance & Accounts/);
     expect(text).toContain('Co-Founder and Chairman');
-    // WP166-A (marketing review R1-31): an executive's card shows one credential in place of the skill tags, so the spelled-out TVET tag is on Asad Zaman's profile, not the Team page
-    expect(text).toContain('20+ years of experience, including 14 years at UNDP');
+    // WP166-A (marketing review R1-31): an executive's card shows one credential in place of the skill tags. (The spelled-out TVET tag was Asad Zaman's, whose profile left on 4 December 2026.)
+    expect(text).toContain('20+ years in global ICT projects and startups');
     await expect(page.getByRole('link', { name: 'Explore Careers' })).toHaveCount(1);
-    await open(page, 'about/team/asad-zaman/');
-    expect(await page.locator('main').innerText()).toContain('Technical and Vocational Education and Training (TVET)');
   });
 });
 

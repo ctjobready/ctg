@@ -17,23 +17,23 @@ const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.
 const groups = [
   { key: 'founders', title: 'Founders and Chair', lead: undefined },
   { key: 'advisors', title: 'Advisors', lead: undefined },
-  { key: 'executive', title: 'Executive Team', lead: undefined },
-  { key: 'management', title: 'Bangladesh Leadership', lead: undefined },
+  // Owner decision of 4 December 2026 (register IV-D50): one Leadership Team, as on the investor deck's team slide; no separate Bangladesh group.
+  { key: 'leadership', title: 'Leadership Team', lead: undefined },
 ] as const;
 /**
  * WP166-A (marketing review R1-31, owner approval of 21 November 2026): an executive's card shows the one credential that persuades, in place of three skill tags (the tags stay on the profile). Each line is the person's
- * own profile (src/content/team), word for word or shortened: Md. Shamsul Haque's post, Mahdee Zaman's AWS role, Shafqat Ullah's experience and degree, Asad Zaman's UNDP years, Rezaul Karim Khan's experience and AWS certification.
+ * own profile (src/content/team), word for word or shortened: Md. Shamsul Haque's post, Mahdee Zaman's AWS role, Shafqat Ullah's experience and degree, Rezaul Karim Khan's experience and AWS certification.
  */
 const CREDENTIALS: Record<string, string> = {
   'shamsul-haque': 'Former Additional Secretary, Ministry of Foreign Affairs of Bangladesh',
   'mahdee-zaman': 'Led solutions architecture teams at Amazon Web Services',
   'shafqat-ullah': 'Software architect with 25+ years of experience; computer science graduate of the Indian Institute of Technology (IIT)',
-  'asad-zaman': '20+ years of experience, including 14 years at UNDP',
   'rezaul-karim-khan': '20+ years in global ICT projects and startups; AWS Certified Solutions Architect - Associate',
 };
+// Owner decisions of 4 December 2026 (register IV-D51, and the deck's team slide): UNDP left the lead with Asad Zaman's card, and the advisors gained Steven Rockefeller III's post.
 // WP166-A (R1-30): the lead gives the reasons to trust the team (the careers and posts its leaders and advisors held, from their profiles), where it listed the page's sections.
-const lead = 'Leaders with careers at UNDP, Amazon Web Services and Bangladesh’s Ministry of Foreign Affairs, advised by a former Principal Secretary and a former Executive Chairman of the National Skills Development Authority.';
-const description = 'Meet the founders, advisors, executive team and Bangladesh leadership of CodersTrust, the workforce-development organization behind the JobReady platform.';
+const lead = 'Leaders with careers at Amazon Web Services and Bangladesh’s Ministry of Foreign Affairs, advised by Pondmoon Capital’s Director of Portfolio Management, a former Principal Secretary and a former Executive Chairman of the National Skills Development Authority.';
+const description = 'Meet the founders, advisors and leadership team of CodersTrust, the workforce-development organization behind the JobReady platform.';
 const jsonLd = [
   {
     ...webPage({ path: '/about/team/', name: 'Leadership and Team', description, type: 'CollectionPage', breadcrumb: [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }, { name: 'Team', path: '/about/team/' }] }),

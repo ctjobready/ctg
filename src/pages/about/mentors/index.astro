@@ -39,9 +39,9 @@ const DISCIPLINE_GROUPS = [
   { title: 'Accounting and Spreadsheets', disciplines: ['Digital Accounting', 'Advanced Excel'] },
 ];
 const disciplineOf = (role: string) => role.slice(role.lastIndexOf(',') + 1).trim();
-// WP24c: a person's role title and their field can differ. Md. Hazrat Ali Nahid is "Team Lead, Education", but his listed expertise is
-// accounting software (QuickBooks, Xero, Zoho Books, Wave, FreshBooks, Sage 50, Payroll), so he sits under the accounting group.
-const GROUP_OVERRIDE: Record<string, string> = { 'md-hazrat-ali-nahid': 'Accounting and Spreadsheets' };
+// WP24c: a person's role title and their field can differ; an entry here puts a mentor under a group their role's discipline does not name.
+// (Its one entry, Md. Hazrat Ali Nahid, left with his departure from CodersTrust: owner, 4 December 2026.)
+const GROUP_OVERRIDE: Record<string, string> = {};
 const groupOf = (m: { id: string; role: string }) => GROUP_OVERRIDE[m.id] ?? DISCIPLINE_GROUPS.find((g) => g.disciplines.includes(disciplineOf(m.role)))?.title;
 const slugOf = (t: string) => `mentors-${t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 const groups = DISCIPLINE_GROUPS.map((g) => ({ ...g, id: slugOf(g.title), mentors: mentors.filter((m) => groupOf(m) === g.title) })).filter((g) => g.mentors.length > 0);
@@ -53,9 +53,8 @@ if (!coursesPart || !mentorsPart || !/^150\+ skill and certification courses del
 // WP166-A (marketing review R1-38, owner approval of 21 November 2026): the line says what the grid is, around SC-09's own words ("150+ instructors and mentors", unchanged): "15 of CodersTrust’s 150+ instructors and mentors, by field."
 // The 15 is the number of cards below, counted, never typed.
 const scLine = `${mentors.length} of CodersTrust’s ${mentorsPart}, by field.`;
-// WP166-A (R1-38): one practice credential on the two mentor cards whose credential is already on the site (each person's own team profile); the others wait for the owner (one credential per mentor).
+// WP166-A (R1-38): one practice credential on the mentor card whose credential is already on the site (the person's own team profile; Md. Hazrat Ali Nahid's card left with him, owner, 4 December 2026); the others wait for the owner (one credential per mentor).
 const CREDENTIALS: Record<string, string> = {
-  'md-hazrat-ali-nahid': 'Registered tax preparer in the U.S., with over 15 years of experience',
   'rezaul-karim-khan': '20+ years in global ICT projects and startups',
 };
 const apply = cta('mentor');

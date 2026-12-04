@@ -2,8 +2,8 @@
 name: "Md. Fahim Sheikh"
 slug: fahim-sheikh
 role: "Marketing, Project and Training Operations"
-group: management
-order: 11
+group: leadership
+order: 12
 photo: ../../assets/images/team/fahim-sheikh.jpg
 photoAlt: "Portrait of Md. Fahim Sheikh, Marketing, Project and Training Operations"
 expertise: []
