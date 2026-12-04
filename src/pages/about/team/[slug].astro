@@ -27,7 +27,7 @@ export async function getStaticPaths() {
 const { p, news, team } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
-const groupLabel = { founders: 'Founders and Chair', advisors: 'Advisor', executive: 'Executive Team', management: 'Bangladesh Leadership' }[d.group];
+const groupLabel = { founders: 'Founders and Chair', advisors: 'Advisor', executive: 'Executive Team', management: 'Management Team' }[d.group];
 const path = `/about/team/${p.id}/`;
 const related = newsMentioning(news, d.name, 3);
 // A profile with no news about the person shows three colleagues instead (same group first, then by team order), so it is
@@ -46,7 +46,6 @@ const DESCRIPTIONS: Record<string, string> = {
   'shafqat-ullah': 'Shafqat Ullah is CodersTrust’s Chief Technology Officer, a software architect with 25+ years of experience building enterprise products and IT solutions.',
   'rezaul-karim-khan': 'Rezaul Karim Khan is CodersTrust’s Chief Business Officer and an AI mentor, with 20+ years in global ICT projects and startups.',
   'shamsul-haque': 'Md. Shamsul Haque is CEO of CodersTrust Bangladesh, with 38 years of experience across banking, advertising and diplomacy.',
-  'hazrat-ali-nahid': 'Md. Hazrat Ali Nahid is Team Lead of the Education Department at CodersTrust Bangladesh, a cloud accounting expert and tax consultant.',
 };
 const description = DESCRIPTIONS[p.id] ?? firstPara;
 if (description.length > 155) throw new Error(`Team profile ${p.id}: the meta description is ${description.length} characters (limit 155). Add a complete sentence to DESCRIPTIONS in this file.`);

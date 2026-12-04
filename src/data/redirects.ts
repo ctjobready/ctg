@@ -485,7 +485,7 @@ export const REDIRECTS: { from: string; to: string; kind: 'internal' | 'external
   { from: '/team-member/h-m-asad-uz-zaman/', to: '/about/team/asad-zaman/', kind: 'internal' },
   { from: '/team-member/mahzabin-akter/', to: '/about/team/mahzabin-akter/', kind: 'internal' },
   { from: '/team-member/md-fahim-sheikh/', to: '/about/team/fahim-sheikh/', kind: 'internal' },
-  { from: '/team-member/md-hazrat-ali-nahid/', to: '/about/team/hazrat-ali-nahid/', kind: 'internal' },
+  { from: '/team-member/md-hazrat-ali-nahid/', to: '/about/team/', kind: 'internal' },
   { from: '/team-member/md-zahurul-islam/', to: '/about/team/zahurul-islam/', kind: 'internal' },
   { from: '/team-member/mohammad-mahdee-uz-zaman/', to: '/about/team/mahdee-zaman/', kind: 'internal' },
   { from: '/team-member/rezaul-karim-khan/', to: '/about/team/rezaul-karim-khan/', kind: 'internal' },

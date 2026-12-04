@@ -149,7 +149,6 @@ const EXPECTED_ROLES = {
   'shafqat-ullah': 'Chief Technology Officer',
   'asad-zaman': 'Chief Growth Officer',
   'rezaul-karim-khan': 'Chief Business Officer',
-  'hazrat-ali-nahid': 'Team Lead, Education',
   'fahim-sheikh': 'Marketing, Project and Training Operations',
   'zahurul-islam': 'Finance and Accounts',
   'mahzabin-akter': 'Service Delivery',
