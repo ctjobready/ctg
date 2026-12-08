@@ -102,10 +102,13 @@ test.describe('figures say what they measure', () => {
     expect(await mainText(page)).not.toContain('official skills partner');
   });
 
-  test('the NHRDF contract cell reads the scope first, then the first batch inside it', async ({ page }) => {
+  // WP177 (owner, 9 Dec 2026, facts register v1.36 GV-04): the 1,000+ scope is not yet signed, so the cell leads with the signed first batch
+  // and says the wider scope is unsigned; it no longer reads "Contract scope: 1,000+ trainees" (WP31's scope-first order assumed it was signed).
+  test('the NHRDF contract cell reads the signed first batch, then says the wider 1,000+ scope is not yet signed', async ({ page }) => {
     await open(page, 'partner-with-us/governments/');
     const row = page.locator('#contracts tbody tr', { hasText: 'NHRDF' });
-    await expect(row).toContainText('Contract scope: 1,000+ trainees, 200 in the first batch');
+    await expect(row).toContainText('Contract scope: 200 trainees in the first batch; a wider 1,000+ scope is not yet signed');
+    expect(compact(await row.textContent())).not.toContain('1,000+ trainees');
     expect(await mainText(page)).not.toContain('200 trainees initially');
   });
 
