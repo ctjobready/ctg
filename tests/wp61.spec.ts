@@ -8,7 +8,7 @@ import { listPages } from './support/pages';
 /**
  * WP61 behaviors (cycle-33 whole-site reviews: GPT-6.1 Sol G1 to G6 and P1; Kimi K1, K2 and P1; GLM L4, L5, L6 and P1). Retrospective coverage (the owner exempted this project from test-first work);
  * each test states one observable behavior of the built site (run `npm run build` first, then `PORT=<port> npx playwright test tests/wp61.spec.ts --project=chromium`):
- *   - G1: Home slide 2 is three sentences (the contract scope; "Her Power, one of the six, trained 25,125 women nationally; CodersTrust trained 2,500 directly."; one National University sentence that ends with the qualifier), within the carousel’s height budget;
+ *   - G1: Home slide 2 is three sentences (the contract scope; "Her Power, one of the five, trained 25,125 women nationally; CodersTrust trained 2,500 directly."; one National University sentence that ends with the qualifier), within the carousel’s height budget;
  *   - G2 (= Kimi K1): Employers and JobReady@Work have no empathy line ("You have roles to fill and teams that need AI skills for their daily work."); the bands open with the origin line / the credentials list;
  *   - G3: JobReady@Work’s "Our Approach" is one sentence, declared whole in scripts/check-facts.mjs, above the four cards;
  *   - G4: Local Partners’ first pain is "Curriculum and Certification Take Time to Build" (the C8 map to its card is intact);
@@ -75,7 +75,7 @@ const CONTACT = 'contact/';
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 test.describe('G1 (GPT-6.1 Sol): Home slide 2 is three sentences with the same facts', () => {
   const LEAD =
-    'Six government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.';
+    'Five government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.';
 
   test('the lead reads as above: the owner words "work scoped for" (WP47) and "onboarding 1.5M+ learners" (GV-12) stay, and the lead rests on GV-12, GV-01, GV-11 and SC-04', async ({ page }) => {
     await open(page, HOME);
@@ -88,12 +88,12 @@ test.describe('G1 (GPT-6.1 Sol): Home slide 2 is three sentences with the same f
     expect(text).toContain('onboarding 1.5M+ of the university’s own learners');
     expect(text.endsWith('who are not learners trained by CodersTrust.')).toBe(true);
     expect(await lead.getAttribute('data-fact')).toBe('GV-12 GV-01 GV-11 SC-04');
-    await expect(slide(page, 2).locator('h3')).toHaveText('Six Government Contracts and a National University Partnership');
+    await expect(slide(page, 2).locator('h3')).toHaveText('Five Government Contracts and a National University Partnership');
   });
 
   test('the two Her Power counts are the register’s (GV-01 and GV-11 with GV-13) and each is on the slide once; the register’s GV-12 text is unchanged', async ({ page }) => {
     expect(CONTRACT_FIGURES).toEqual({ national: '25,125', direct: '2,400' });
-    expect(fact('GV-12').text).toBe('Six government contracts with training and curriculum work scoped for 30,000+ people; official training partner of Bangladesh’s National University for digital career skills and credentials, onboarding 1.5M+ learners');
+    expect(fact('GV-12').text).toBe('Five government contracts with training and curriculum work scoped for 30,000+ people; official training partner of Bangladesh’s National University for digital career skills and credentials, onboarding 1.5M+ learners');
     await open(page, HOME);
     const text = compact(await slide(page, 2).textContent());
     expect((text.match(/25,125/g) ?? []).length).toBe(1);
@@ -424,7 +424,7 @@ test.describe('L5 (GLM): Governments’ glance runs trial, Her Power, Kosovo, th
     await expect(page.locator('#glance h2')).toHaveText('Proof at a Glance');
     // the contract-scope tile keeps its label, note and facts
     const tile = page.locator('#glance a[data-fact~="GV-12"]');
-    await expect(tile.locator('.pg__desc')).toHaveText('people in the training and curriculum scopes of six government contracts');
+    await expect(tile.locator('.pg__desc')).toHaveText('people in the training and curriculum scopes of five government contracts');
     expect(compact(await tile.locator('.pg__note').textContent())).toBe('The total is contract scope, not a count of completers; it includes Her Power’s national program, which trained 25,125 women (CodersTrust trained 2,400 directly).');
     expect((await tile.getAttribute('data-fact'))!.split(' ')).toEqual(expect.arrayContaining(['GV-12', 'SC-06', 'GV-01', 'GV-11']));
   });

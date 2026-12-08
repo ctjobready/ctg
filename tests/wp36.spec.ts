@@ -146,12 +146,12 @@ test.describe('Development Partners and Governments: each figure once', () => {
     await expect(page.locator('#glance li', { hasText: '30,000+' })).toHaveCount(1);
     await expect(page.locator('#guide .fs, #guide [data-fact="SC-06"], #guide .stat')).toHaveCount(0);
     await expect(page.locator('#guide')).toContainText('National University’s official training partner');
-    await expect(page.locator('#contracts tbody tr')).toHaveCount(6);
+    await expect(page.locator('#contracts tbody tr')).toHaveCount(5);
   });
 
-  test('Governments: the glance tile reads "people in the training and curriculum scopes of six government contracts"; "What Your Agency Gets" speaks of outcomes and the agreed scorecard', async ({ page }) => {
+  test('Governments: the glance tile reads "people in the training and curriculum scopes of five government contracts"; "What Your Agency Gets" speaks of outcomes and the agreed scorecard', async ({ page }) => {
     await open(page, 'partner-with-us/governments/');
-    await expect(page.locator('#glance li', { hasText: '30,000+' }).locator('.pg__desc')).toHaveText('people in the training and curriculum scopes of six government contracts');
+    await expect(page.locator('#glance li', { hasText: '30,000+' }).locator('.pg__desc')).toHaveText('people in the training and curriculum scopes of five government contracts');
     // WP39 (cycle-16 review): the features band is three short cards; the second one keeps "Spending Measured Against Outcomes" and the budget "assessed against the agreed scorecard"
     const card = page.locator('#features li.card', { has: page.locator('h3', { hasText: 'Spending Measured Against Outcomes' }) });
     await expect(card).toHaveCount(1);

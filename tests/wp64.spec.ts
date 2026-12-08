@@ -9,7 +9,7 @@ import { listPages } from './support/pages';
 /**
  * WP64 behaviors (cycle-36 whole-site reviews, Perplexity models; the accepted triage items 1 to 7; item 3 was skipped because Home has no Digital Jobs Albania card). Retrospective coverage (the owner exempted this project from
  * test-first work); each test states one observable behavior of the built site (run `npm run build` first, then `PORT=<port> npx playwright test tests/wp64.spec.ts --project=chromium`):
- *   - 1: Home slide 2 is "Six Government Contracts and a National University Partnership" (the body still names the National University);
+ *   - 1: Home slide 2 is "Five Government Contracts and a National University Partnership" (the body still names the National University);
  *   - 2: Home slide 4 leads "Results from the records of four programs.", above its four program lines;
  *   - 3 (skipped): Home's Proof in Practice has the WSDFM, Kosovo and Her Power cards and no Digital Jobs Albania card; Albania's only appearance on Home is a strip tile that describes the initiative and states no outcome;
  *   - 4: the Cost of Waiting card reads "A 2017 World Bank review of nine randomized vocational-training trials found only three with significant employment impacts." (RC-06, source MCKENZIE17 kept);
@@ -76,13 +76,13 @@ const UNIVERSITIES = 'partner-with-us/universities/';
 const EMPLOYERS = 'partner-with-us/employers/';
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test.describe('Item 1 (GLM, GPT-6.1 Sol, Grok, Kimi): Home slide 2 is "Six Government Contracts and a National University Partnership"', () => {
-  const HEADING = 'Six Government Contracts and a National University Partnership';
+test.describe('Item 1 (GLM, GPT-6.1 Sol, Grok, Kimi): Home slide 2 is "Five Government Contracts and a National University Partnership"', () => {
+  const HEADING = 'Five Government Contracts and a National University Partnership';
   const OLD = 'Six Government Contracts and Bangladesh’s National University';
 
-  test('the heading (Title Case, "Six" read from GV-12), its slide label and its data-fact; the body still names the National University and is unchanged', async ({ page }) => {
+  test('the heading (Title Case, "Five" read from GV-12), its slide label and its data-fact; the body still names the National University and is unchanged', async ({ page }) => {
     expect(HEADING).toBe(titleCase(HEADING));
-    expect(fact('GV-12').text.startsWith('Six government contracts')).toBe(true);
+    expect(fact('GV-12').text.startsWith('Five government contracts')).toBe(true);
     await open(page, HOME);
     const gov = slide(page, 2);
     await expect(gov.locator('h3')).toHaveText(HEADING);
@@ -90,7 +90,7 @@ test.describe('Item 1 (GLM, GPT-6.1 Sol, Grok, Kimi): Home slide 2 is "Six Gover
     await expect(gov).toHaveAttribute('aria-label', `4 of 4: ${HEADING}`); // WP166-A (marketing review R1-11): the government slide is the last of four, after the three results slides
     await expect(gov.locator('.hs__eyebrow')).toHaveText('Government and University Partners');
     await expect(gov.locator('.hs__lead')).toHaveText(
-      'Six government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.',
+      'Five government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.',
     );
     // WP166-A (marketing review R1-11): the three results slides come first and the government slide closes the carousel
     expect(await texts(page, '#results [data-hs-slide] h3')).toEqual([

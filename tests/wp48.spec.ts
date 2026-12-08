@@ -65,21 +65,21 @@ const answerOf = async (page: Page, question: string) => compact(await itemOf(pa
 const GV12_NOTE = 'The figure is contract scope, not a count of completers. It includes Her Power’s national program, which trained 25,125 women and met its target; CodersTrust trained 2,400 women directly.';
 // WP57 (cycle-29 review, Grok R2 with Gemini GM1): the second sentence is the note's WP35 wording again (it said "This is contract scope, not a count of completers.")
 const SLIDE2_LEAD =
-  'Six government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.';
+  'Five government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.';
 
 test.describe('Home slide 2 and the GV-12 note (items 1 and 12)', () => {
   // WP60 (cycle-32 review, GPT-6.1 Sol G1): the body was four plain sentences (the contract scope with its clause; "This includes Her Power’s national program: 25,125 women trained nationally, 2,500 directly by CodersTrust."; the National University sentence; "They are National University’s own learners, ...")
-  // WP61 (cycle-33 review, GPT-6.1 Sol G1): it is three: the contract scope with its clause; "Her Power, one of the six, trained 25,125 women nationally; CodersTrust trained 2,500 directly."; and one National University sentence that ends with the qualifier
+  // WP61 (cycle-33 review, GPT-6.1 Sol G1): it is three: the contract scope with its clause; "Her Power, one of the five, trained 25,125 women nationally; CodersTrust trained 2,500 directly."; and one National University sentence that ends with the qualifier
   test('slide 2 body is the contract scope with its clause, Her Power (trained 25,125 women nationally, its full target; 2,400 trained directly by CodersTrust), then the National University sentence; the 2,400 once; the lead rests on GV-12, GV-01, GV-11 and SC-04; the links stay', async ({ page }) => {
     await open(page, '');
     const s = slide(page, 2);
     const lead = s.locator('.hs__lead');
     expect(compact(await lead.textContent())).toBe(SLIDE2_LEAD);
     expect(await lead.getAttribute('data-fact')).toBe('GV-12 GV-01 GV-11 SC-04');
-    expect(compact(await s.textContent())).toContain('Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly.');
+    expect(compact(await s.textContent())).toContain('Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly.');
     // WP58 (cycle-30 review, Gemini GM1): the note says "CodersTrust trained 2,500 directly", so the 2,500 is on the slide once, in the note
     expect((compact(await s.textContent()).match(/2,400/g) ?? []).length, 'the 2,400 is in the note alone').toBe(1);
-    await expect(s.locator('h3')).toHaveText('Six Government Contracts and a National University Partnership');
+    await expect(s.locator('h3')).toHaveText('Five Government Contracts and a National University Partnership');
     expect(await s.locator('.hs__actions a').evaluateAll((els) => els.map((a) => ({ text: (a.textContent ?? '').trim(), href: a.getAttribute('href') ?? '' })))).toEqual([
       { text: 'For Governments', href: expect.stringMatching(/\/partner-with-us\/governments\/$/) },
       { text: 'For Universities', href: expect.stringMatching(/\/partner-with-us\/universities\/$/) },
@@ -251,7 +251,7 @@ test.describe('Governments: the contracts column and the glance heading (items 6
     await open(page, 'partner-with-us/governments/');
     expect(await texts(page, '#contracts thead th')).toEqual(['Contract', 'CodersTrust Scope', 'Scale and Outputs']);
     expect('Scale and Outputs').toBe(titleCase('Scale and Outputs'));
-    expect(await page.locator('#contracts td.ct__num').evaluateAll((els) => els.map((e) => e.getAttribute('data-label')))).toEqual(Array(6).fill('Scale and Outputs'));
+    expect(await page.locator('#contracts td.ct__num').evaluateAll((els) => els.map((e) => e.getAttribute('data-label')))).toEqual(Array(5).fill('Scale and Outputs'));
     // WP50 (cycle-25 review, item 15): each line is a full sentence (tests/wp50.spec.ts)
     expect(await texts(page, '#contracts tbody tr:first-child td.ct__num li')).toEqual([
       'CodersTrust trained 2,400 women directly.',

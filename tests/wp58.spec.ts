@@ -31,7 +31,7 @@ import { listPages } from './support/pages';
  *   - GM1: the contract-total note says "(25,125 women trained; CodersTrust trained 2,500 directly)" on Home's government slide and the Governments tile;
  *   - R1 (Grok): the Denmark row's target-group and skills cells are "—";
  *   - R3 (Grok): Home slide 4's Her Power line is "Her Power: 372 of 800 tracked in work (47%); 2,500 trained directly." (built from PR-05, on one row at 1280 px);
- *   - K3 (owner decision 2026-10-19): the six-contract total is 30,000+ (SC-06 and GV-12), on every page that shows it.
+ *   - K3 (owner decision 2026-10-19): the five-contract total is 30,000+ (SC-06 and GV-12), on every page that shows it.
  */
 
 const compact = (t: string | null | undefined) => (t ?? '').replace(/\s+/g, ' ').trim();
@@ -485,11 +485,11 @@ test.describe('GM1: the contract-total note says who trained how many', () => {
     expect(fact('GV-12').stat?.glance?.note).toBe('The figure is contract scope, not a count of completers. It includes Her Power’s national program, which trained 25,125 women and met its target; CodersTrust trained 2,400 women directly.');
   });
 
-  // WP60 (cycle-32 review, GPT-6.1 Sol G1): Home's government slide says the same facts in plainer sentences (WP61, cycle-33 review: "Her Power, one of the six, trained 25,125 women nationally; CodersTrust trained 2,500 directly.") and no longer prints the note itself
+  // WP60 (cycle-32 review, GPT-6.1 Sol G1): Home's government slide says the same facts in plainer sentences (WP61, cycle-33 review: "Her Power, one of the five, trained 25,125 women nationally; CodersTrust trained 2,500 directly.") and no longer prints the note itself
   test('Home’s government slide is tied to GV-12, GV-01 and GV-11 (its plainer sentences state the note’s facts); the Governments tile, with the Investors and JobReady Platform tiles (WP59, GPT-6.1 Sol G1), prints the note, and none prints the bare "(25,125 women trained)" or the older "national program (25,125 women trained; ..."', async ({ page }) => {
     await open(page, HOME);
     const lead = slide(page, 2).locator('.hs__lead');
-    expect(compact(await lead.textContent())).toBe(`Six government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.`);
+    expect(compact(await lead.textContent())).toBe(`Five government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.`);
     expect(await lead.getAttribute('data-fact')).toBe('GV-12 GV-01 GV-11 SC-04');
     await open(page, GOVERNMENTS);
     const tile = page.locator('#glance li', { hasText: '30,000+' });
@@ -620,7 +620,7 @@ test.describe('R3 (Grok): Home slide 4 states Her Power’s count and base', () 
 });
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test.describe('K3 (owner decision 2026-10-19): the six-contract total is 30,000+', () => {
+test.describe('K3 (owner decision 2026-10-19): the five-contract total is 30,000+', () => {
   const walk = (dir: string, out: string[] = []): string[] => {
     for (const name of readdirSync(dir)) {
       const full = join(dir, name);
@@ -639,10 +639,10 @@ test.describe('K3 (owner decision 2026-10-19): the six-contract total is 30,000+
 
   test('the register: SC-06 and GV-12 carry 30,000+ (text, value and numeric value); the "contract scope, not a count of completers" note and the Her Power clause are unchanged', () => {
     const sc06 = fact('SC-06');
-    expect([sc06.stat?.value, sc06.stat?.numeric, sc06.text]).toEqual(['30,000+', 30000, '30,000+ people in the training and curriculum scopes of six government contracts']);
+    expect([sc06.stat?.value, sc06.stat?.numeric, sc06.text]).toEqual(['30,000+', 30000, '30,000+ people in the training and curriculum scopes of five government contracts']);
     const gv12 = fact('GV-12');
     expect([gv12.stat?.value, gv12.stat?.numeric]).toEqual(['30,000+', 30000]);
-    expect(gv12.text).toBe('Six government contracts with training and curriculum work scoped for 30,000+ people; official training partner of Bangladesh’s National University for digital career skills and credentials, onboarding 1.5M+ learners');
+    expect(gv12.text).toBe('Five government contracts with training and curriculum work scoped for 30,000+ people; official training partner of Bangladesh’s National University for digital career skills and credentials, onboarding 1.5M+ learners');
     expect(gv12.stat?.glance?.note).toBe('The figure is contract scope, not a count of completers. It includes Her Power’s national program, which trained 25,125 women and met its target; CodersTrust trained 2,400 women directly.');
     expect(CONTRACT_TOTAL_NOTE.text).toContain('The total is contract scope, not a count of completers; it includes Her Power’s national program, which trained 25,125 women (CodersTrust trained');
   });
@@ -665,7 +665,7 @@ test.describe('K3 (owner decision 2026-10-19): the six-contract total is 30,000+
   // WP166-B (marketing review R2-39): the JobReady Platform's tile is gone (it was checked with the Investors tile below), so the Investors tile is the one checked there.
   test('Home’s government slide, the Governments tile, Impact’s tile and the Investors tile show 30,000+ with the Contract Scope tag', async ({ page }) => {
     await open(page, HOME);
-    expect(compact(await slide(page, 2).locator('.hs__lead').textContent())).toMatch(/^Six government contracts with training and curriculum work scoped for 30,000\+ people, not a count of completers\. Her Power, one of the six, trained 25,125 women nationally, its full target;/);
+    expect(compact(await slide(page, 2).locator('.hs__lead').textContent())).toMatch(/^Five government contracts with training and curriculum work scoped for 30,000\+ people, not a count of completers\. Her Power, one of the five, trained 25,125 women nationally, its full target;/);
     await open(page, GOVERNMENTS);
     const tile = page.locator('#glance li', { hasText: '30,000+' });
     await expect(tile).toHaveCount(1);

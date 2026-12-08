@@ -181,7 +181,7 @@ const TITLES = [
   'Women Offered a Place Earned an Estimated 38% More per Month',
   'Surveyed Completers Report Higher Income',
   'Results by Program',
-  'Six Government Contracts and a National University Partnership',
+  'Five Government Contracts and a National University Partnership',
 ];
 
 /** Every heading of the document, in order, with its level, text and whether it sits in the Results band (the band's h2 and the carousel). */

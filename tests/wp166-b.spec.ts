@@ -386,7 +386,7 @@ test.describe('WP166-B model: Our Model, TalentLEAP and the JobReady Platform', 
     const why = bandText(P, 'why');
     expect(why).toContain('JobReady builds on CodersTrust’s delivery record and its role with National University.');
     expect(why).not.toContain('Contracted Scope');
-    expect(why).not.toContain('people in the training and curriculum scopes of six government contracts');
+    expect(why).not.toContain('people in the training and curriculum scopes of five government contracts');
     expect(bandText(P, 'faq')).toContain('Will Lessons Work Where Connectivity Is Limited? Lessons work over a 1.5 Mbps connection, and 720p lessons can be downloaded for offline viewing.');
     const cta = bandText(P, 'cta');
     expect(cta).toContain('See How JobReady Would Fit Your Program');

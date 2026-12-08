@@ -195,7 +195,7 @@ test.describe('Home: twelve bands, the offer at band 9 (R1-08, owner approval it
       '1 of 4: Women Offered a Place Earned an Estimated 38% More per Month', // WP172 (owner decision 2026-11-27): the published study's figures (it was the 2022 report's 41%)
       '2 of 4: Surveyed Completers Report Higher Income',
       '3 of 4: Results by Program',
-      '4 of 4: Six Government Contracts and a National University Partnership',
+      '4 of 4: Five Government Contracts and a National University Partnership',
     ]);
     const proof = /<div class="hs__proof" data-fact="RC-15"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/.exec(html(HOME));
     expect(proof, 'the first slide’s callout is tagged RC-15').toBeTruthy();

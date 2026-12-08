@@ -212,9 +212,9 @@ test.describe('G1: the Investors and JobReady Platform "Contracted Scope" tiles 
     await expect(page.locator('#why [data-fact~="SC-06"]')).toHaveCount(0);
   });
 
-  test('wherever a built page shows the six-contract total (a SC-06 or GV-12 tile), it also says it is contract scope, not a count of completers, and names Her Power’s 25,125 and the 2,400 trained directly', () => {
+  test('wherever a built page shows the five-contract total (a SC-06 or GV-12 tile), it also says it is contract scope, not a count of completers, and names Her Power’s 25,125 and the 2,400 trained directly', () => {
     const TOTAL_PAGES = sitePages().filter((p) => p.route !== '/styleguide/' && /data-fact="[^"]*\b(?:SC-06|GV-12)\b[^"]*"/.test(p.html));
-    // WP166-B (marketing review R2-39): the JobReady Platform no longer shows the six-contract total, so it left this list.
+    // WP166-B (marketing review R2-39): the JobReady Platform no longer shows the five-contract total, so it left this list.
     expect(TOTAL_PAGES.map((p) => p.route)).toEqual(expect.arrayContaining(['/', '/impact/', '/partner-with-us/governments/', '/partner-with-us/investors/']));
     for (const p of TOTAL_PAGES) {
       const text = mainOf(p.html);
