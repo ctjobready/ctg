@@ -67,7 +67,7 @@ test.describe('Impact overview: Results at a Glance and the jump list', () => {
     await open(page, '');
     const card = page.locator('.hh__card[data-fact="OC-01"]');
     await expect(card.locator('.hh__eyebrow')).toHaveText('Impact Survey 2026');
-    await expect(card.locator('.stat__label')).toHaveText('employed, up from 48.0% before training, among surveyed completers at the October 2026 survey');
+    await expect(card.locator('.stat__label')).toHaveText('employed, up from 49.2% before training, among surveyed completers at the December 2026 survey');
     for (const width of [390, 768, 820, 900, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       const tops = await page.locator('.hh__card').evaluateAll((cards) => cards.map((c) => Math.round((c.querySelector('.hh__figvalue, .stat__value') as HTMLElement).getBoundingClientRect().top - c.getBoundingClientRect().top)));
@@ -92,7 +92,7 @@ test.describe('Impact overview: Results at a Glance and the jump list', () => {
 test.describe('survey figures say what completers report, not an effect', () => {
   const PAGES = ['impact/', 'partner-with-us/', 'partner-with-us/development-partners/', 'partner-with-us/governments/', 'partner-with-us/foundations/', 'partner-with-us/universities/', 'partner-with-us/local-partners/', 'our-model/talentleap/'];
   for (const route of PAGES) {
-    test(`${route}: no "+30.2 percentage points", no "2.5×" and no "Difference" row on a survey chart`, async ({ page }) => {
+    test(`${route}: no "+29.1 percentage points", no "2.5×" and no "Difference" row on a survey chart`, async ({ page }) => {
       await open(page, route);
       expect(await mainText(page)).not.toMatch(/\+30\.2|2\.5×|percentage-point change/);
       await expect(page.locator('.ba__data th', { hasText: 'Difference' })).toHaveCount(0);
@@ -100,11 +100,11 @@ test.describe('survey figures say what completers report, not an effect', () => 
     });
   }
 
-  test('the survey employment tile reads "Up from 48.0% before training." on Impact and on the hub', async ({ page }) => {
+  test('the survey employment tile reads "Up from 49.2% before training." on Impact and on the hub', async ({ page }) => {
     await open(page, 'impact/');
-    await expect(page.locator('#glance a[data-fact~="OC-01"] .glance__note')).toHaveText('Up from 48.0% before training.');
+    await expect(page.locator('#glance a[data-fact~="OC-01"] .glance__note')).toHaveText('Up from 49.2% before training.');
     await open(page, 'partner-with-us/');
-    await expect(page.locator('#why-partner li[data-fact="OC-01"] .wp__note')).toHaveText('Up from 48.0% before training.');
+    await expect(page.locator('#why-partner li[data-fact="OC-01"] .wp__note')).toHaveText('Up from 49.2% before training.');
   });
 
   // WP38 (cycle-15 review): Universities' evidence band was two lines; the median income and the chart left it, and the survey line kept the two-readings form ("was 77.9% ... up from 47.4% before training").
@@ -114,7 +114,7 @@ test.describe('survey figures say what completers report, not an effect', () => 
   test('Universities states the survey in one sentence (the compact trial band), and has no "rose", no multiplier, no chart and no median income', async ({ page }) => {
     await open(page, 'partner-with-us/universities/');
     await expect(page.locator('#proof-band')).toHaveCount(1);
-    expect((await mainText(page)).split('employment was 78.2% at the October 2026 survey, against 48.0% before training').length - 1).toBe(1);
+    expect((await mainText(page)).split('employment was 78.3% at the December 2026 survey, against 49.2% before training').length - 1).toBe(1);
     expect(await mainText(page)).not.toMatch(/rose from|2\.5×|median monthly income/);
     await expect(page.locator('main .ba__data, main .ev')).toHaveCount(0);
   });
@@ -123,7 +123,7 @@ test.describe('survey figures say what completers report, not an effect', () => 
     await open(page, 'impact/outcomes-2026/');
     await expect(page.locator('.ba__data th', { hasText: 'Change' })).toHaveCount(1);
     const text = await mainText(page);
-    expect(text).toContain('+30.2 percentage points');
+    expect(text).toContain('+29.1 percentage points');
     expect(text).toContain('does not show that training caused the change');
     expect(text).not.toMatch(/LimeSurvey|112268/);
   });

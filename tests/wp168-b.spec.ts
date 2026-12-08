@@ -117,9 +117,9 @@ test.describe('The register mirror (src/data/facts.ts) for the owner decisions o
 
   test('OC-05’s glance tile has a short label and a separate note (R4-18); its text and tile label are unchanged', () => {
     const oc05 = fact('OC-05');
-    expect(oc05.stat?.glance).toEqual({ label: 'of the 172 surveyed new earners had started earning by six months after finishing the course', note: 'New earners are completers who first earned during or after training; 23.3% first earned during the course.' });
-    expect(oc05.stat?.label).toBe('of the 172 surveyed new earners had started earning by six months after finishing the course (October 2026 survey)');
-    expect(oc05.text).toContain('surveyed completers who first earned during or after training: 23.3% first earned during the course');
+    expect(oc05.stat?.glance).toEqual({ label: 'of the 222 surveyed new earners had started earning by six months after finishing the course', note: 'New earners are completers who first earned during or after training; 22.5% first earned during the course.' });
+    expect(oc05.stat?.label).toBe('of the 222 surveyed new earners had started earning by six months after finishing the course (December 2026 survey)');
+    expect(oc05.text).toContain('surveyed completers who first earned during or after training: 22.5% first earned during the course');
   });
 
   test('no other fact changed id or status: the new rows are the five above', () => {
@@ -290,11 +290,11 @@ test.describe('Impact pages: R4-30, R4-18 and R4-09 (owner approval of 24 Novemb
     expect(modified(KORAIL)).toEqual(['2026-11-25']); // WP169: the base note came off the tile on 2026-11-25
   });
 
-  test('Impact hub: the 58.7% tile reads the register’s short label and its note, as its neighbors do', () => {
+  test('Impact hub: the 55.9% tile reads the register’s short label and its note, as its neighbors do', () => {
     const tile = /<a class="glance__tile"[^>]*data-fact="OC-05"[\s\S]*?<\/a>/.exec(html(IMPACT))?.[0] ?? '';
-    expect(visible(/<span class="glance__value"[^>]*>([\s\S]*?)<\/span>\s*<span class="glance__desc"/.exec(tile)?.[1] ?? '')).toBe('58.7%');
-    expect(visible(/<span class="glance__desc"[^>]*>[\s\S]*?<\/span>/.exec(tile)?.[0] ?? '')).toBe('of the 172 surveyed new earners had started earning by six months after finishing the course');
-    expect(visible(/<span class="glance__note"[^>]*>[\s\S]*?<\/span>/.exec(tile)?.[0] ?? '')).toBe('New earners are completers who first earned during or after training; 23.3% first earned during the course.');
+    expect(visible(/<span class="glance__value"[^>]*>([\s\S]*?)<\/span>\s*<span class="glance__desc"/.exec(tile)?.[1] ?? '')).toBe('55.9%');
+    expect(visible(/<span class="glance__desc"[^>]*>[\s\S]*?<\/span>/.exec(tile)?.[0] ?? '')).toBe('of the 222 surveyed new earners had started earning by six months after finishing the course');
+    expect(visible(/<span class="glance__note"[^>]*>[\s\S]*?<\/span>/.exec(tile)?.[0] ?? '')).toBe('New earners are completers who first earned during or after training; 22.5% first earned during the course.');
     // the neighbors in the survey group render label and note the same way
     for (const id of ['OC-03', 'OC-01', 'OC-04']) {
       const t = new RegExp(`<a class="glance__tile"[^>]*data-fact="${id}"[\\s\\S]*?</a>`).exec(html(IMPACT))?.[0] ?? '';
@@ -322,11 +322,11 @@ test.describe('Impact pages: R4-30, R4-18 and R4-09 (owner approval of 24 Novemb
   });
 
   // R4-21 was not applied in WP168-B ("within six months" is retired by WP48 item 32). WP170 (owner answer of 2026-11-26): the heading is "Most Surveyed New Earners Started Earning in Six Months or Less" ("or Less", not "within").
-  test('Outcomes 2026: the speed heading is "Most Surveyed New Earners Started Earning in Six Months or Less" and the page is dated 2026-11-26 (R4-21, WP170)', () => {
+  test('Outcomes 2026: the speed heading is "Most Surveyed New Earners Started Earning in Six Months or Less" and the page is dated 2026-12-08 (R4-21, WP170; Impact Report 261206C moved the date)', () => {
     const raw = html(OUTCOMES);
     expect(visible(/<h2[^>]*id="speed-h"[^>]*>([\s\S]*?)<\/h2>/.exec(raw)?.[1] ?? '')).toBe('Most Surveyed New Earners Started Earning in Six Months or Less');
     expect(visible(raw)).not.toMatch(/within six months/i);
     expect(visible(raw)).not.toContain('How Fast Earnings Started');
-    expect(lastUpdated(OUTCOMES) ?? /Last updated <time datetime="([^"]+)"/.exec(raw)?.[1]).toBe('2026-11-26');
+    expect(lastUpdated(OUTCOMES) ?? /Last updated <time datetime="([^"]+)"/.exec(raw)?.[1]).toBe('2026-12-08');
   });
 });

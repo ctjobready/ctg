@@ -398,12 +398,12 @@ test.describe('P1 (Kimi): the badge on the 16-countries tiles says "Where We Hav
 test.describe('L4 (GLM): Outcomes 2026 "How to Read This Survey" names the respondents’ gender as well as their education', () => {
   // WP166-C (R4-20, owner approval of 21 November 2026, item 5): the "Who the respondents are" item is cut; the respondent profile (OC-09: education, 19.6% women) is stated once, in "Who Responded", directly above this disclosure
   test('the respondents’ education and gender are stated once, in OC-09’s profile directly above the disclosure', async ({ page }) => {
-    expect(fact('OC-09').stat?.value).toBe('85.0%');
-    expect(fact('OC-09').text).toContain('19.6% women');
+    expect(fact('OC-09').stat?.value).toBe('85.7%');
+    expect(fact('OC-09').text).toContain('19.3% women');
     await open(page, 'impact/outcomes-2026/');
     await expect(page.locator('#methodology li', { hasText: 'Who the respondents are.' })).toHaveCount(0);
     const profile = page.locator('#respondents [data-fact="OC-09"]').first();
-    expect(compact(await profile.textContent())).toContain('85.0% hold a bachelor’s degree or higher; 68.2% aged 15–35; 19.6% women;');
+    expect(compact(await profile.textContent())).toContain('85.7% hold a bachelor’s degree or higher; 66.5% aged 15–35; 19.3% women;');
     expect(await page.evaluate(() => (document.getElementById('respondents')?.nextElementSibling?.id ?? ''))).toBe('methodology');
     expect(pagesWith('so results describe a mostly graduate group')).toEqual([]);
   });

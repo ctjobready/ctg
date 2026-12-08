@@ -356,7 +356,7 @@ test.describe('Impact hub (R4-01, R4-04, R4-13 to R4-17)', () => {
     const hero = /<section class="hero[\s\S]*?<\/section>/.exec(html(IMPACT))?.[0] ?? '';
     expect(hero).toMatch(/<p class="hero__lead"[^>]*data-fact="RC-02 OC-01"/);
     // WP172 (owner decision 2026-11-27): the published study's figures (it was the 2022 report's 10.3)
-    expect(visible(hero)).toContain('A randomized trial of CodersTrust’s WSDFM program found that women offered a place were 10 percentage points more likely to be employed. Among surveyed completers, employment was 48.0% before training and 78.2% at the October 2026 survey. Each figure names its kind of evidence.');
+    expect(visible(hero)).toContain('A randomized trial of CodersTrust’s WSDFM program found that women offered a place were 10 percentage points more likely to be employed. Among surveyed completers, employment was 49.2% before training and 78.3% at the December 2026 survey. Each figure names its kind of evidence.');
     const t = text(IMPACT);
     expect(t).not.toContain('In Short');
     expect(t).not.toContain('Program records from Kosovo and Bangladesh, an independent trial in Dhaka and a 2026 survey of completers.');
@@ -442,9 +442,9 @@ test.describe('Independent Evaluation (R4-02, R4-03, R4-08, R4-10, R4-14, R4-32)
 test.describe('Impact Survey 2026 (R4-13, R4-14, R4-19, R4-20, R4-21)', () => {
   test('the lead keeps the non-causal limit in fewer words; the hero links to the closing band', () => {
     const head = visible(/<header class="lf-head"[\s\S]*?<\/header>/.exec(html(SURVEY))?.[0] ?? '');
-    expect(head).toContain('Among surveyed completers, employment rose from 48.0% before training to 78.2% at the October 2026 survey, and median monthly income rose from $98 to $245. Respondents report these outcomes, and the survey does not show that training caused the change.');
+    expect(head).toContain('Among surveyed completers, employment rose from 49.2% before training to 78.3% at the December 2026 survey, and median monthly income rose from $82 to $245. Respondents report these outcomes, and the survey does not show that training caused the change.');
     expect(head).toContain('Talk to Us About a First Cohort');
-    expect(head).toContain('Source snapshot: October 2026 · Last updated November 26, 2026');
+    expect(head).toContain('Source snapshot: December 2026 · Last updated December 8, 2026'); // Impact Report 261206C (2026-12-08)
   });
   test('Who Responded follows the results, directly above How to Read This Survey; the duplicate profile lines are cut', () => {
     const order = ids(main(SURVEY), 'section').filter((id) => ['summary', 'employment', 'speed', 'experience', 'respondents', 'methodology', 'cta'].includes(id));
@@ -572,7 +572,7 @@ test.describe('Dates (constraint 12): every page whose visible text changed is d
   test('the Impact pages and the pages that print the changed news headlines', () => {
     expect(nodes(IMPACT, 'Article')[0]?.dateModified).toBe('2026-11-27'); // WP172 (2026-11-27): the trial figures. Earlier: WP168-B (R4-18)
     expect(nodes(TRIAL, 'Article')[0]?.dateModified).toBe('2026-11-27'); // WP172 (2026-11-27): the trial figures. Earlier: WP168-B (R4-09)
-    expect(nodes(SURVEY, 'Article')[0]?.dateModified).toBe('2026-11-26'); // WP170 (the speed heading)
+    expect(nodes(SURVEY, 'Article')[0]?.dateModified).toBe('2026-12-08'); // Impact Report 261206C; WP170 (the speed heading): 2026-11-26
     expect(nodes(PHOTOS, 'Article')[0]?.dateModified).toBe(TODAY);
     expect(nodes('about/recognition/index.html', 'WebPage')[0]?.dateModified).toBe('2026-11-23'); // WP167 (2026-11-23): the two honors read from PA-11 moved it on
     expect(ld('about/team/aziz-ahmad/index.html').find((n) => [n['@type']].flat().includes('ProfilePage'))?.dateModified).toBe(TODAY);

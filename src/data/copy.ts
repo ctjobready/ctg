@@ -450,7 +450,7 @@ export const withSourceNote = (id: string, text: string): string => {
 // WP51 (cycle-26 reviews, Kimi P2 and Grok m1): ORIGIN_LAUNCH ("Launched in Copenhagen in 2014.", the line for a band that shows SC-03's tile) is gone: Development Partners and Investors print ORIGIN_SHORT like Governments and Foundations.
 
 // WP52 (cycle-27 review) defined "surveyed new earners" inside the Impact tile's label (defineNewEarners). WP168-B (marketing review R4-18, owner approval of 24 November 2026): the definition is OC-05's glance note now
-// ("New earners are completers who first earned during or after training; 23.3% first earned during the course."), so the helper, whose one reader was that tile, is gone.
+// ("New earners are completers who first earned during or after training; 22.5% first earned during the course."), so the helper, whose one reader was that tile, is gone.
 
 /**
  * WP64 (cycle-36 review, Grok; the WP62 treatment of Home's reach card and the hub's "Why Partner" tile, now shared): a tile that sits under a heading or beside a label that already says "since 2014" ("Reach Since 2014" on the Programs hub, "Since 2014" on Investors,
@@ -845,19 +845,19 @@ export const SPEED_UNIVERSITIES: CopyBlock = {
 
 export const SURVEY_EMPLOYMENT: CopyBlock = {
   // WP25s: two readings, not a rise (a rise reads as the training's effect, which a survey of completers does not show).
-  text: 'Among surveyed completers, employment was 48.0% before training and 78.2% at the October 2026 survey.',
+  text: 'Among surveyed completers, employment was 49.2% before training and 78.3% at the December 2026 survey.',
   facts: ['OC-01'],
 };
 
 /**
- * The median-income survey result as two readings (WP35, cycle-12 review). OC-03's register sentence ("median monthly income rose from $98 before training to $245 at the October 2026
+ * The median-income survey result as two readings (WP35, cycle-12 review). OC-03's register sentence ("median monthly income rose from $82 before training to $245 at the December 2026
  * survey (2.5×)") reads as an effect and a multiple, so a page that states the result prints this display sentence instead; the register sentence itself is unchanged (it backs
  * the published aggregates). Both medians are read from OC-03's stat, so no figure is typed here.
  */
 function surveyIncome(): CopyBlock {
   const s = fact('OC-03').stat;
   if (!s?.from) throw new Error('SURVEY_INCOME: OC-03 no longer has a stat with a before-training median');
-  return { text: `Among surveyed completers, median monthly income was ${s.value} at the October 2026 survey, against ${s.from} before training.`, facts: ['OC-03'] };
+  return { text: `Among surveyed completers, median monthly income was ${s.value} at the December 2026 survey, against ${s.from} before training.`, facts: ['OC-03'] };
 }
 export const SURVEY_INCOME: CopyBlock = surveyIncome();
 
@@ -881,7 +881,7 @@ function impactAnswer(): CopyBlock {
   if (!rc || !/^\+[\d.]+ pp$/.test(rc.value) || !oc?.from) throw new Error('IMPACT_ANSWER: RC-02 or OC-01 no longer has the expected stat');
   const points = rc.value.replace(/^\+/, '').replace(/ pp$/, ' percentage points');
   return {
-    text: `A randomized trial of CodersTrust’s WSDFM program found that women offered a place were ${points} more likely to be employed. Among surveyed completers, employment was ${oc.from} before training and ${oc.value} at the October 2026 survey.`,
+    text: `A randomized trial of CodersTrust’s WSDFM program found that women offered a place were ${points} more likely to be employed. Among surveyed completers, employment was ${oc.from} before training and ${oc.value} at the December 2026 survey.`,
     facts: ['RC-02', 'OC-01'],
   };
 }
@@ -1134,13 +1134,13 @@ const wsdfmTrialLine = (points: string): CopyBlock => ({
 /**
  * The Independent Evidence body on Investors (WP36, cycle-13 review): the trial and the survey in three sentences, the last saying that youth-program outcomes are not platform outcomes. It replaces the
  * band that restated the trial's plain-language reading, the income headline, the +10.3 pp tile, the trial chart and the survey sentence. The figures are read from RC-02 and OC-01, so the sentences
- * cannot drift from the register, and the builder throws if either stat changes shape. The survey sentence reads "was 78.2% at the October 2026 survey, up from 48.0% before training", as Home's survey card and
+ * cannot drift from the register, and the builder throws if either stat changes shape. The survey sentence reads "was 78.3% at the December 2026 survey, up from 49.2% before training", as Home's survey card and
  * the Impact tile word it: a report by surveyed completers, with the base named and no multiplier.
  */
 function investorEvidence(): CopyBlock {
   const { points, employment, before } = trialAndSurveyReadings('INVESTOR_EVIDENCE');
   return {
-    text: `A randomized trial of CodersTrust’s WSDFM program found women offered a place were ${points} more likely to be employed. Among surveyed completers, employment was ${employment} at the October 2026 survey, up from ${before} before training. Youth-program outcomes are not platform outcomes.`,
+    text: `A randomized trial of CodersTrust’s WSDFM program found women offered a place were ${points} more likely to be employed. Among surveyed completers, employment was ${employment} at the December 2026 survey, up from ${before} before training. Youth-program outcomes are not platform outcomes.`,
     facts: ['RC-02', 'OC-01'],
   };
 }
@@ -1181,13 +1181,13 @@ export const INVESTOR_PARTNERS: CopyBlock = investorPartners();
 
 /**
  * The two lines of Local Partners' evidence strip (WP42, cycle-19 review), in place of the full trial-and-survey band (the +41% and +54% income results, the 52.8% / 63.1% employment chart and its table, the survey chart and the
- * median income): the trial result and the survey's employment readings, worded as the survey tile words them ("was 78.2% at the October 2026 survey, up from 48.0% before training"; the survey line names its base, "Among
+ * median income): the trial result and the survey's employment readings, worded as the survey tile words them ("was 78.3% at the December 2026 survey, up from 49.2% before training"; the survey line names its base, "Among
  * surveyed completers"). The program-result cards and the two evidence links stay on the page. Figures are read from RC-02 and OC-01, so the lines cannot drift from the register.
  * (WP38 had a strip like it on Universities, with the degree share; WP43, cycle-20 review, removed that strip, so Local Partners' is the one page that states the trial and the survey as two lines.)
  */
 function localPartnerEvidence(): CopyBlock[] {
   const { points, employment, before } = trialAndSurveyReadings('LOCAL_PARTNER_EVIDENCE');
-  return [wsdfmTrialLine(points), { text: `Among surveyed completers, employment was ${employment} at the October 2026 survey, up from ${before} before training.`, facts: ['OC-01'] }];
+  return [wsdfmTrialLine(points), { text: `Among surveyed completers, employment was ${employment} at the December 2026 survey, up from ${before} before training.`, facts: ['OC-01'] }];
 }
 export const LOCAL_PARTNER_EVIDENCE: CopyBlock[] = localPartnerEvidence();
 
@@ -1235,16 +1235,16 @@ export interface Usp {
   facts: string[];
 }
 /**
- * USP 2, read from OC-05 (doc 04 §6 still says 58.8% of 170; the register says 58.7% of 172): the heading is the claim in the words check-facts asks for ("had started earning by six months after
+ * USP 2, read from OC-05 (doc 04 §6 still says 58.8% of 170; the register now says 55.9% of 222): the heading is the claim in the words check-facts asks for ("had started earning by six months after
  * finishing the course"; never "within six months", tests/wp48.spec.ts), and the line gives its base and the survey qualifier. The builder throws if OC-05 stops reading that way.
  */
 function earnersUsp(): Usp {
   const s = fact('OC-05').stat;
-  const base = /^of the (\d+) surveyed new earners had started earning by six months after finishing the course \(October 2026 survey\)$/.exec(s?.label ?? '')?.[1];
+  const base = /^of the (\d+) surveyed new earners had started earning by six months after finishing the course \(December 2026 survey\)$/.exec(s?.label ?? '')?.[1];
   if (!s || !base || !fact('OC-05').text.includes(`${s.value} had started earning by six months after finishing it`)) throw new Error('USPS: OC-05 no longer reads "<P> had started earning by six months after finishing it" with the label "of the <N> surveyed new earners ..."');
   return {
     title: 'Most Surveyed New Earners Started Earning by Six Months After the Course',
-    text: `${s.value} of the ${base} surveyed completers who first earned during or after training, at the October 2026 survey.`,
+    text: `${s.value} of the ${base} surveyed completers who first earned during or after training, at the December 2026 survey.`,
     facts: ['OC-05'],
   };
 }

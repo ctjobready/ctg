@@ -53,7 +53,7 @@ test.describe('Home evidence band (#proof-band): gone (WP48); the trial and surv
 });
 
 test.describe('the OC-03 tile note says the survey once, without repeating $245', () => {
-  const NOTE = 'The median before training was $98 (October 2026 survey).'; // WP67 (cycle-38 review): it was "Up from $98 before training (October 2026 survey)."
+  const NOTE = 'The median before training was $82 (December 2026 survey).'; // WP67 (cycle-38 review): it was "Up from $98 before training (October 2026 survey)."; $98 became $82 with Impact Report 261206C (2026-12-08)
 
   test('the register carries the shortened glance note', () => {
     const oc03 = fact('OC-03').stat!;
@@ -111,12 +111,12 @@ test.describe('the Governments "How Fast Can We Start?" answer does not count th
 });
 
 test.describe('Outcomes 2026: "Results in Brief" has no bare 5.7% line', () => {
-  test('the OC-01 tile keeps its 78.2% and its label, without the "no longer employed" note, which stays with its context in "Employment Before and After Training"', async ({ page }) => {
+  test('the OC-01 tile keeps its 78.3% and its label, without the "no longer employed" note, which stays with its context in "Employment Before and After Training"', async ({ page }) => {
     await open(page, 'impact/outcomes-2026/');
     const summary = page.locator('#summary');
     const tile = summary.locator('[data-fact="OC-01"]');
     await expect(tile).toHaveCount(1);
-    expect(compact(await tile.textContent())).toContain('78.2%');
+    expect(compact(await tile.textContent())).toContain('78.3%');
     const brief = compact(await summary.textContent());
     expect(brief).not.toMatch(/5\.7%|no longer employed/);
     const employment = compact(await page.locator('#employment').textContent());

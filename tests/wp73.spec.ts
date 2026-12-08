@@ -35,15 +35,15 @@ test.describe('Item 1: RC-10 reports the follow-up study as under way', () => {
 });
 
 test.describe('Item 2: JobReady@Campus FAQ reads the bachelor’s share from OC-09', () => {
-  test('the answer names the alumni who answered the October 2026 survey and carries OC-09’s share', async ({ page }) => {
+  test('the answer names the alumni who answered the December 2026 survey and carries OC-09’s share', async ({ page }) => {
     const share = /(\d+\.\d+)% hold a bachelor/.exec(fact('OC-09').text)?.[1];
-    expect(share).toBe('85.0');
+    expect(share).toBe('85.7'); // 261206C: 85.7 (it was 85.0)
     await open(page, 'programs/jobready-campus/');
     // WP166-B (marketing review R2): the question is "Has CodersTrust Worked with Degree Holders Before?" and the answer opens "Yes." (it was "Who Is JobReady@Campus For?", opening "Students and degree holders at universities and colleges.")
     await expect(page.locator('#faq details', { hasText: 'Who Is JobReady@Campus For?' })).toHaveCount(0);
     const answer = page.locator('#faq details', { hasText: 'Has CodersTrust Worked with Degree Holders Before?' }).locator('p');
     await expect(answer).toHaveCount(1);
-    expect(compact(await answer.textContent())).toBe('Yes. Among alumni of CodersTrust’s programs who answered the October 2026 survey, 85.0% hold a bachelor’s degree or higher.');
+    expect(compact(await answer.textContent())).toBe('Yes. Among alumni of CodersTrust’s programs who answered the December 2026 survey, 85.7% hold a bachelor’s degree or higher.');
     await expect(answer).toHaveAttribute('data-fact', 'OC-09');
   });
 });

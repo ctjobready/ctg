@@ -7,7 +7,7 @@ author: "Aziz Ahmad"
 seoTitle: "The Clock Is Running on Bangladesh’s Dividend"
 tags: ["demographic dividend", "Bangladesh", "jobs", "youth", "AI"]
 repost: false
-updated: 2026-11-27
+updated: 2026-12-08
 ---
 
 For years, I have heard Bangladesh described as a country blessed by its young. It is true, and it is also a countdown that most of us have never bothered to read. The clock is running, and the World Bank has just told us how much time is left.
@@ -52,7 +52,7 @@ These are the same entry-level jobs we have encouraged a generation of Banglades
 
 I am not a demographer. I have spent four decades in technology, and for the past twelve years I have led CodersTrust, which trains and mentors educated but unemployed and underemployed young people for digital work and connects them to local, remote and global work. So I read the report as a practitioner. Here is what the work has shown so far, and why I do not think we can wait.
 
-CodersTrust has trained more than 130,000 learners since 2014. Among completers we surveyed in October 2026, 78.2 percent were employed, up from 48.0 percent before training. Median monthly income was $245; the median before training was $98. Those are before-and-after figures from survey respondents with no comparison group, so I do not offer them as proof. The evidence I trust more is a randomized controlled trial of our Women's Skill Development for Freelancing Marketplace program, run by the BRAC Institute of Governance and Development (BIGD): women offered a place were 10 percentage points more likely to be employed than the control group, and had an estimated 38 percent higher monthly income.
+CodersTrust has trained more than 130,000 learners since 2014. Among completers we surveyed in December 2026, 78.3 percent were employed, up from 49.2 percent before training. Median monthly income was $245; the median before training was $82. Those are before-and-after figures from survey respondents with no comparison group, so I do not offer them as proof. The evidence I trust more is a randomized controlled trial of our Women's Skill Development for Freelancing Marketplace program, run by the BRAC Institute of Governance and Development (BIGD): women offered a place were 10 percentage points more likely to be employed than the control group, and had an estimated 38 percent higher monthly income.
 
 Three things follow, and none of them can wait for the next budget cycle.
 
@@ -68,4 +68,4 @@ The report says that for South Asia as a whole, less than a decade remains to de
 
 Twenty years is one generation, and a generation is not a plan. Every cohort that leaves school for an economy without jobs for it is a piece of the dividend we do not get back. We can spend the next five years building skills, mentoring and routes to work at scale, or we can spend them waiting. Bangladesh will age either way. The only choice is whether it ages with a workforce that is skilled, employed and earning or with one that was young once and never got its chance.
 
-*Source: Elina Pradhan and others, [Demographic Change in South Asia: From Tailwinds to Headwinds for Development](https://doi.org/10.1596/978-1-4648-0959-0), South Asia Development Matters, World Bank, 2026. The figures about South Asia and Bangladesh are from the report. The CodersTrust figures are from our learner records, our October 2026 completer survey and the BIGD randomized trial. The interpretation and the opinions are my own.*
+*Source: Elina Pradhan and others, [Demographic Change in South Asia: From Tailwinds to Headwinds for Development](https://doi.org/10.1596/978-1-4648-0959-0), South Asia Development Matters, World Bank, 2026. The figures about South Asia and Bangladesh are from the report. The CodersTrust figures are from our learner records, our December 2026 completer survey and the BIGD randomized trial. The interpretation and the opinions are my own.*

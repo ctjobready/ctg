@@ -117,7 +117,7 @@ test.describe('Programs hub: the trial is one line (item 4)', () => {
     // WP60 (cycle-32 review, Gemini GM1): the band is "Evidence from Youth-Employment Programs" and opens "These results are from youth-employment programs, not evidence for every program listed above." (it was "Trial and Survey Evidence")
     await expect(band.locator('h2')).toHaveText('Evidence from Youth-Employment Programs');
     await expect(band.locator('.eb__head .lead').first()).toHaveText('These results are from youth-employment programs, not evidence for every program listed above.');
-    expect(await texts(page, '#proof-band h3')).toEqual(['An Independent Randomized Trial', 'From the October 2026 Survey']);
+    expect(await texts(page, '#proof-band h3')).toEqual(['An Independent Randomized Trial', 'From the December 2026 Survey']);
     await expect(band.locator('.eb__headline')).toHaveCount(1);
     await expect(band.locator('.eb__headline')).toHaveText(LINE);
     expect(await band.locator('.eb__headline').getAttribute('data-fact')).toBe('RC-01 RC-02');
@@ -128,12 +128,12 @@ test.describe('Programs hub: the trial is one line (item 4)', () => {
     expect(text).not.toMatch(/\+10\.3|\+10 percentage|For every 100 women|Trial figures are for a predecessor program|Chart data/);
   });
 
-  test('the survey tile stays (78.2%, without its detail line) and the two links stay; the band is one column', async ({ page }) => {
+  test('the survey tile stays (78.3%, without its detail line) and the two links stay; the band is one column', async ({ page }) => {
     await open(page, 'programs/');
     const tiles = page.locator('#proof-band .eb__stat');
     await expect(tiles).toHaveCount(1);
     expect(await tiles.first().getAttribute('data-fact')).toBe('OC-01');
-    expect(compact(await tiles.first().textContent())).toContain('78.2%');
+    expect(compact(await tiles.first().textContent())).toContain('78.3%');
     expect(compact(await tiles.first().textContent())).not.toContain('no longer employed');
     expect(await texts(page, '#proof-band .eb__links a')).toEqual(['See the Evidence', 'The Randomized Trial']);
     expect((await hrefs(page, '#proof-band .eb__links a')).map(sitePath)).toEqual(['/impact/', '/impact/independent-evaluation/']);
@@ -230,7 +230,7 @@ test.describe('American English: "resume", not "CV" (item 7)', () => {
 test.describe('Home: slide headings, tile and meta description (items 8, 13 and 16)', () => {
   // WP42 (cycle-19 review): the government slide moved to second, so the speed slide was the fifth. WP43 to WP51 shaped its heading ("Most Surveyed New Earners Were Earning by Six Months After the Course": the finding, no percentage, no lead, the 58.8% in a tile).
   // WP53 (owner decision 2026-10-16): that slide is gone; its finding is the survey slide's one body line (slide 3), so the heading carries no percentage and the 58.7% keeps its surveyed-completer base in that line
-  test('the survey slide (slide 3) keeps the income heading without a percentage, and its one body line states the 58.7% with its surveyed-completer base', async ({ page }) => {
+  test('the survey slide (slide 3) keeps the income heading without a percentage, and its one body line states the 55.9% with its surveyed-completer base', async ({ page }) => {
     await open(page, '');
     // WP166-A (marketing review R1-11): the slides run evidence, survey outcomes, program results, government (old slide 2 is now 4, 3 is 2, 4 is 3)
     const slide = page.locator('[data-hs-slide]').nth(1);
@@ -240,9 +240,9 @@ test.describe('Home: slide headings, tile and meta description (items 8, 13 and 
     await expect(slide.locator('.hs__eyebrow')).toHaveText('Impact Survey 2026');
     await expect(slide.locator('.hs__lead')).toHaveCount(1);
     const line = compact(await slide.locator('.hs__lead').textContent());
-    expect(line).toContain('58.7%');
+    expect(line).toContain('55.9%');
     // WP49 (cycle-24 review): "surveyed new earners", the register's term (the Outcomes page defines it; tests/wp49.spec.ts). WP54 (cycle-28 reviews, Claude S23 and GLM L1): the line leads with its base and needs no term (tests/wp54.spec.ts)
-    expect(line).toContain('Of the 172 surveyed completers who first earned during or after training, 58.7% had started earning by six months after finishing the course');
+    expect(line).toContain('Of the 222 surveyed completers who first earned during or after training, 55.9% had started earning by six months after finishing the course');
     expect(compact(await page.locator('#results').textContent())).not.toContain('Most Surveyed New Earners Were Earning');
   });
 
@@ -413,7 +413,7 @@ test.describe('Outcomes 2026: the heading is the finding; the survey’s name is
       return out;
     });
     expect(headlines).toContain('Surveyed Completers Report More Work and Higher Income');
-    expect(compact(await page.locator('.lf-updated').textContent())).toBe('Source snapshot: October 2026 · Last updated November 26, 2026'); // WP104; WP135: October 31; WP147: November 1; WP161-A: November 3
+    expect(compact(await page.locator('.lf-updated').textContent())).toBe('Source snapshot: December 2026 · Last updated December 8, 2026'); // Impact Report 261206C (2026-12-08); WP104; WP135: October 31; WP147: November 1; WP161-A: November 3
   });
 });
 

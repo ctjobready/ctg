@@ -251,12 +251,12 @@ test.describe('JobReady@Campus FAQ: who the program is for', () => {
     await expect(item).toHaveCount(1);
     expect(compact(await item.locator('summary').textContent())).toBe(Q);
     const answer = item.locator('p');
-    expect(compact(await answer.textContent())).toBe('Yes. Among alumni of CodersTrust’s programs who answered the October 2026 survey, 85.0% hold a bachelor’s degree or higher.');
+    expect(compact(await answer.textContent())).toBe('Yes. Among alumni of CodersTrust’s programs who answered the December 2026 survey, 85.7% hold a bachelor’s degree or higher.');
     expect(await answer.getAttribute('data-fact')).toBe('OC-09');
     expect(await mainText(page)).not.toMatch(/Typical Learners|Mostly university graduates from across Bangladesh/);
     const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
     expect(ld).toContain(Q);
-    expect(ld).toContain('Yes. Among alumni of CodersTrust’s programs who answered the October 2026 survey, 85.0% hold a bachelor’s degree or higher.');
+    expect(ld).toContain('Yes. Among alumni of CodersTrust’s programs who answered the December 2026 survey, 85.7% hold a bachelor’s degree or higher.');
     expect(ld).not.toContain('Who Is JobReady@Campus For?');
     expect(ld).not.toContain('Typical Learners');
   });
@@ -317,7 +317,7 @@ test.describe('NU Post Graduate Diploma: the wider programs’ evidence, with th
     expect(await links.first().getAttribute('href')).toMatch(/\/impact\/$/);
     const text = await mainText(page);
     expect(text).toContain('A randomized trial of CodersTrust’s WSDFM program found women offered a place were 10 percentage points more likely to be employed.');
-    expect(text.split('78.2%').length - 1).toBe(1);
+    expect(text.split('78.3%').length - 1).toBe(1);
     expect(text).not.toMatch(/10\.3|\+41%|\+38%|Not This Diploma|not from the National University Post Graduate Diploma/);
   });
 

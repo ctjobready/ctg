@@ -25,7 +25,7 @@ const SC02_DETAIL =
   'Of 150,000+ enrollments, 112,926 were direct. Another 40,152 came through CodersTrust curriculum and courseware: 25,125 in Her Power’s national program, which used CodersTrust’s curriculum, and 15,027 enrollments in six CodersTrust-designed courses on UNDP’s FutureNation platform. Her Power’s 2,400 directly trained women are in both the 112,926 and the 25,125. Counted once, the total is 150,678 enrollments.';
 const EVIDENCE_HEADING = 'Evidence from the Youth Programs';
 const ROUTE_2_EVIDENCE = 'Youth-program outcomes are not platform outcomes. The discovery session covers JobReady’s staged rollout.';
-const SURVEY_NOT = 'Cause: respondents are not a random sample and may over-represent successful learners. 19.6% are women.';
+const SURVEY_NOT = 'Cause: respondents are not a random sample and may over-represent successful learners. 19.3% are women.';
 const YOUTHWIDE_STATEMENT =
   'Funders and agencies want a program they can start in one country and grow on its results. YouthWIDE combines training, mentoring and placement support in one delivery model, with monthly reports to partners and an independent randomized trial of an earlier CodersTrust program behind it.'; // WP155 (Polish 1): was "... placement support in existing labs and colleges. ..."
 const NATIONAL_ANSWER =
@@ -75,12 +75,12 @@ test.describe('WP93 A2: Foundations Route 2 evidence cell', () => {
 });
 
 test.describe('WP93 A3: the Impact ladder survey row reads OC-09’s share of women', () => {
-  test('the survey "What It Does Not Show" cell ends "19.6% are women." and the figure is OC-09’s', async ({ page }) => {
+  test('the survey "What It Does Not Show" cell ends "19.3% are women." and the figure is OC-09’s', async ({ page }) => {
     await open(page, 'impact/');
     const cells = await page.locator('#evidence-ladder td:nth-child(3)').allTextContents();
     expect(cells.map(compact)).toContain(SURVEY_NOT);
     const share = /(\d+(?:\.\d+)?)% women/.exec(fact('OC-09').text)?.[1];
-    expect(share).toBe('19.6');
+    expect(share).toBe('19.3'); // 261206C: 19.3 (it was 19.6)
   });
 });
 

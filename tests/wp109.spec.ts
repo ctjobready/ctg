@@ -62,12 +62,12 @@ test.describe('WP109 item 5: the 2014 recognition line says co-founder of Coders
 
 // --------------------------------------------------------------------------------------------------------------------------------
 test.describe('WP109 item 6: employment table row labels', () => {
-  test('the rows read "Before Training" and "October 2026 Survey", with no repeated parenthesis', () => {
+  test('the rows read "Before Training" and "December 2026 Survey", with no repeated parenthesis', () => {
     const html = distHtml('impact/outcomes-2026/index.html');
     expect(html).toMatch(/<th scope="row"[^>]*>Before Training<\/th>/);
-    expect(html).toMatch(/<th scope="row"[^>]*>October 2026 Survey<\/th>/);
+    expect(html).toMatch(/<th scope="row"[^>]*>December 2026 Survey<\/th>/);
     expect(html).not.toContain('Before (Before Training)');
-    expect(html).not.toContain('October 2026 Survey (Surveyed Completers)');
+    expect(html).not.toContain('December 2026 Survey (Surveyed Completers)');
   });
 });
 
@@ -122,6 +122,6 @@ test.describe('WP109 item 9: dates on the changed pages', () => {
   test('Recognition (2026-11-02 since WP161-B; 2026-11-01 since WP141), Fahim Sheikh and the outcomes page are dated', () => {
     expect(distHtml('about/recognition/index.html')).toMatch(/"dateModified":"2026-11-23"/); // WP167 (2026-11-23): the two honors read from PA-11. // WP161-B: the Morten Lund note and the World Bank pages heading changed; WP166-A (2026-11-21): the lead, the section order and the press band WP166-C: three forum headlines read from News (2026-11-21)
     expect(distHtml('about/team/fahim-sheikh/index.html')).toMatch(/"dateModified":"2026-12-04"/); // 2026-10-31 until the team roster of 4 December 2026 (one Leadership Team)
-    expect(distHtml('impact/outcomes-2026/index.html')).toContain('2026-11-26'); // WP166-C: 2026-11-21. WP161-A: 2026-11-03 (the rounding sentence, A-06). WP135: re-dated from 2026-10-29 (the closing line and "On This Page" changed); WP147: 2026-11-01 (the method line and the Speed to Earning tile changed)
+    expect(distHtml('impact/outcomes-2026/index.html')).toContain('2026-12-08'); // 261206C: 2026-12-08 (WP170: 2026-11-26). WP166-C: 2026-11-21. WP161-A: 2026-11-03 (the rounding sentence, A-06). WP135: re-dated from 2026-10-29 (the closing line and "On This Page" changed); WP147: 2026-11-01 (the method line and the Speed to Earning tile changed)
   });
 });

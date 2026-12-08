@@ -65,7 +65,7 @@ const PERSON_START = /^(?:Professor|Prof\.|Dr\.|Mr\.|Mrs\.|Ms\.|Md\.|Aziz Ahmad|
 /** Sentences the pattern flags although they are not a series of three or more. `has` is a fragment of the flagged sentence; each entry says why it is kept. */
 const ALLOWED: { has: string; why: string }[] = [
   { has: 'with a play button, and no request will go to YouTube', why: 'two clauses joined after an introductory clause (WP161-A, Privacy Policy Video section)' },
-  { has: '78.2% at the October 2026 survey, and median monthly income rose', why: 'two clauses joined' },
+  { has: '78.3% at the December 2026 survey, and median monthly income rose', why: 'two clauses joined' },
   // WP166-A (marketing review R1-19): Home's pointer sentence "Early press coverage, 2014–2016, and the World Bank pages ..." is gone, so its entry is gone (a stale entry fails)
   { has: 'spoke at a start-up event at In5, Dubai Internet City, and met investors', why: 'one subject, two verbs; the place name carries its own comma' },
   { has: 'STEM students must continually reskill themselves, and CodersTrust plays', why: 'two clauses joined' },

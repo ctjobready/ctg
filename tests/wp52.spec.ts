@@ -206,7 +206,7 @@ test.describe('About: the 2025–2026 timeline entry is sentences, not a semicol
     expect(fact('IN-04').text.startsWith('JobReady is CodersTrust’s digital learning and earning platform')).toBe(true);
     expect(fact('IN-01').text).toContain('aims to train 1 million educated youth (Higher Secondary Certificate or above)');
     expect(fact('IN-01').text).toContain('by 2030');
-    expect(fact('OC-01').text).toContain('October 2026 survey');
+    expect(fact('OC-01').text).toContain('December 2026 survey');
   });
 
   test('the earlier chain, and its fragment "; Impact Survey 2026.", are on no built page', () => {
@@ -215,17 +215,17 @@ test.describe('About: the 2025–2026 timeline entry is sentences, not a semicol
 });
 
 // WP54 (cycle-28 reviews, Claude S23 and GLM L1): Home's survey slide no longer uses the term; its body line leads with the base in the words of OC-05's own text (tests/wp54.spec.ts). The Impact tile still defines the term where it uses it.
-test.describe('"Surveyed new earners" is defined where the 58.7% appears: the Impact tile (item 8); Home’s survey slide names the subgroup in OC-05’s own words (WP54)', () => {
+test.describe('"Surveyed new earners" is defined where the 55.9% appears: the Impact tile (item 8); Home’s survey slide names the subgroup in OC-05’s own words (WP54)', () => {
   const DEFINITION = '(completers who first earned during or after training)';
   // WP53 (owner decision 2026-10-16): the speed slide's tile caption became the survey slide's body line; WP54 (cycle-28 reviews, Claude S23 and GLM L1): the line leads with its base, in the words of OC-05's text
-  const SLIDE_LINE = 'Of the 172 surveyed completers who first earned during or after training, 58.7% had started earning by six months after finishing the course.';
+  const SLIDE_LINE = 'Of the 222 surveyed completers who first earned during or after training, 55.9% had started earning by six months after finishing the course.';
   // WP168-B (marketing review R4-18, owner approval of 24 November 2026): the Impact tile splits its label and note; the definition is in the note (it was inserted into the label by defineNewEarners)
-  const TILE_LABEL = 'of the 172 surveyed new earners had started earning by six months after finishing the course';
-  const TILE_NOTE = 'New earners are completers who first earned during or after training; 23.3% first earned during the course.';
+  const TILE_LABEL = 'of the 222 surveyed new earners had started earning by six months after finishing the course';
+  const TILE_NOTE = 'New earners are completers who first earned during or after training; 22.5% first earned during the course.';
 
   test('the survey slide’s body line names the subgroup in OC-05’s own words, so it needs no definition of the term', async ({ page }) => {
-    expect(fact('OC-05').text.startsWith('Among the 172 surveyed completers who first earned during or after training: ')).toBe(true);
-    expect(fact('OC-05').stat?.value).toBe('58.7%');
+    expect(fact('OC-05').text.startsWith('Among the 222 surveyed completers who first earned during or after training: ')).toBe(true);
+    expect(fact('OC-05').stat?.value).toBe('55.9%');
     await open(page, HOME);
     const s = slide(page, 3);
     await expect(s.locator('h3')).toHaveText('Surveyed Completers Report Higher Income');
@@ -248,8 +248,8 @@ test.describe('"Surveyed new earners" is defined where the 58.7% appears: the Im
   test('the definition is the words of OC-05’s own text, the register’s labels are unchanged, and the Outcomes page keeps its short label beside its one definition', async ({ page }) => {
     const oc05 = fact('OC-05');
     expect(oc05.text).toContain('surveyed completers who first earned during or after training');
-    expect(oc05.stat?.label).toBe('of the 172 surveyed new earners had started earning by six months after finishing the course (October 2026 survey)');
-    expect(oc05.stat?.glance?.label).toBe('of the 172 surveyed new earners had started earning by six months after finishing the course'); // WP168-B (R4-18): the 23.3% is in the glance note
+    expect(oc05.stat?.label).toBe('of the 222 surveyed new earners had started earning by six months after finishing the course (December 2026 survey)');
+    expect(oc05.stat?.glance?.label).toBe('of the 222 surveyed new earners had started earning by six months after finishing the course'); // WP168-B (R4-18): the 23.3% is in the glance note
     await open(page, 'impact/outcomes-2026/');
     expect(compact(await page.locator('#summary [data-fact="OC-05"]').textContent())).toContain(oc05.stat!.label.replace('surveyed new earners', 'surveyed completers who first earned during or after training')); // WP147: the tile (which comes before the one definition) says the group in plain words; the register's label is unchanged
     expect(count(await everything(page), 'Surveyed new earners are the completers who first earned during or after training.')).toBe(1);
