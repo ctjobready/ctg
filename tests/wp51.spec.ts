@@ -427,11 +427,11 @@ test.describe('The shared origin line on Development Partners and Investors (ite
 test.describe('Home: the government slide and the program-results slide (items 25 and 26)', () => {
   const slide = (page: Page, n: number) => page.locator('[data-hs-slide]').nth([0, 3, 1, 2][n - 1]); // WP166-A (R1-11): n is the slide's position before the reorder (1 trial, 2 government, 3 survey, 4 program results); the carousel now runs trial, survey, program results, government
 
-  // WP64 (cycle-36 review; GLM, GPT-6.1 Sol, Grok and Kimi): the heading is "Six Government Contracts and a National University Partnership" (it named "Bangladesh’s National University" after GV-12, the register's own name for the partner, which is unchanged);
+  // WP64 (cycle-36 review; GLM, GPT-6.1 Sol, Grok and Kimi): the heading is "Five Government Contracts and a National University Partnership" (it named "Bangladesh’s National University" after GV-12, the register's own name for the partner, which is unchanged);
   // "Six" is still read from GV-12 (tests/wp64.spec.ts)
   // WP166-A (marketing review R1-11): the government slide is the last of four, after the three results slides
-  test('slide 2 (WP166-A: now slide 4) is "Six Government Contracts and a National University Partnership" (Title Case, tied to GV-12)', async ({ page }) => {
-    const HEADING = 'Six Government Contracts and a National University Partnership';
+  test('slide 2 (WP166-A: now slide 4) is "Five Government Contracts and a National University Partnership" (Title Case, tied to GV-12)', async ({ page }) => {
+    const HEADING = 'Five Government Contracts and a National University Partnership';
     expect(HEADING).toBe(titleCase(HEADING));
     expect(fact('GV-12').text).toContain('official training partner of Bangladesh’s National University');
     await open(page, '');

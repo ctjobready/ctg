@@ -63,7 +63,7 @@ const WSDFM = 'impact/case-studies/wsdfm-women-freelancers/';
 const FIELD = 'impact/in-the-field/';
 const GLOBAL_REACH = 'impact/global-reach/';
 
-test.describe('Governments: the third pain says capacity takes time to build; the NHRDF contract says "implemented by" (items G2 and S20)', () => {
+test.describe('Governments: the third pain says capacity takes time to build; the NHRDF contract is not listed (items G2 and S20; WP178)', () => {
   const HEADING = 'Trainer and Curriculum Capacity Takes Time to Build';
 
   test('the pain heading is Title Case, its line is unchanged, and the page no longer says the capacity "Is Thin"', async ({ page }) => {
@@ -78,13 +78,9 @@ test.describe('Governments: the third pain says capacity takes time to build; th
     expect(await everything(page)).not.toMatch(/capacity is thin/i);
   });
 
-  test('the NHRDF contract name reads "..., implemented by the National Skills Development Authority, NSDA" (no capital I), as the register words GV-04', async ({ page }) => {
-    await open(page, GOV);
-    const row = page.locator('#contracts tbody tr', { hasText: 'NHRDF' });
-    await expect(row).toHaveCount(1);
-    expect(compact(await row.locator('th').textContent())).toBe('NHRDF (National Human Resource Development Fund, implemented by the National Skills Development Authority, NSDA)');
-    expect(fact('GV-04').text).toContain('implemented by NSDA');
-    expect(sitePages().filter((p) => visible(p.html).includes('Implemented by the National Skills')).map((p) => p.route)).toEqual([]);
+  // WP178 (owner, 9 Dec 2026, facts register v1.39): NHRDF is not one of the five government contracts, so its row is gone (S20's wording with it).
+  test('no built page names the NHRDF contract', () => {
+    expect(sitePages().filter((p) => visible(p.html).includes('NHRDF')).map((p) => p.route)).toEqual([]);
   });
 });
 

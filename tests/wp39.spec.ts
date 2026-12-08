@@ -410,7 +410,7 @@ test.describe('Governments: the contracts table’s last column (item 6; WP48: "
   test('the last column header is "Scale and Outputs"; the other cells and the note are unchanged', async ({ page }) => {
     await open(page, 'partner-with-us/governments/');
     expect(await texts(page, '#contracts thead th')).toEqual(['Contract', 'CodersTrust Scope', 'Scale and Outputs']);
-    expect(await page.locator('#contracts td.ct__num').evaluateAll((els) => els.map((e) => e.getAttribute('data-label')))).toEqual(Array(6).fill('Scale and Outputs'));
+    expect(await page.locator('#contracts td.ct__num').evaluateAll((els) => els.map((e) => e.getAttribute('data-label')))).toEqual(Array(5).fill('Scale and Outputs'));
     const cells = await texts(page, '#contracts td.ct__num');
     // WP41 (cycle-18 review): Her Power's cell lists its three figures, one per line (tests/wp41.spec.ts): the first is still the women CodersTrust trained directly
     // WP50 (cycle-25 review, item 15): each line is a full sentence (tests/wp50.spec.ts)

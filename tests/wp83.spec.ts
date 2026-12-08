@@ -157,11 +157,11 @@ test.describe('WP83 (WP85 wording): no built page words the 25,125 as a target s
 test.describe('WP83 (WP85 wording): the pages that state the 25,125', () => {
   test.use({ viewport: DESKTOP });
 
-  test('Home slide 2: "Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly."; the 30,000+ and the NU sentence stay', async ({ page }) => {
+  test('Home slide 2: "Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly."; the 30,000+ and the NU sentence stay', async ({ page }) => {
     await open(page, '');
     const lead = slide(page, 2).locator('.hs__lead');
     expect(compact(await lead.textContent())).toBe(
-      'Six government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.',
+      'Five government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.',
     );
     expect(await lead.getAttribute('data-fact')).toBe('GV-12 GV-01 GV-11 SC-04');
   });

@@ -78,9 +78,9 @@ test.describe('home hero slider', () => {
     expect(titles.slice(1), 'survey, program-result and government headlines').toEqual([
       'Surveyed Completers Report Higher Income',
       'Results by Program',
-      'Six Government Contracts and a National University Partnership',
+      'Five Government Contracts and a National University Partnership',
     ]);
-    expect(titles[3], 'the government contracts close the carousel').toBe('Six Government Contracts and a National University Partnership');
+    expect(titles[3], 'the government contracts close the carousel').toBe('Five Government Contracts and a National University Partnership');
     for (const t of titles) expect(t, 'slide titles carry no trailing period').not.toMatch(/\.$/);
     // WP31: the first slide states the offered-place results only; the attenders' income is on the trial page it links. WP45 (cycle-21 review): the income result (the employment result is the hero card's), still the offered-place women's
     const lead = (await slides.nth(0).locator('.hs__lead').textContent()) ?? '';

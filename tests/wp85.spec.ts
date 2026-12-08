@@ -55,7 +55,7 @@ const GOVERNMENT_BAND_POSTS = [
   'the-future-building-a-digital-factory-for-bangladesh',
   'why-we-call-it-a-digital-factory',
 ];
-const SLIDE_2 = 'Six government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.';
+const SLIDE_2 = 'Five government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.';
 
 /** Wordings that put the 25,125 as a target still to be met (WP83); none may stand. */
 const TARGET_WORDING = [/to train 25,125/i, /national target/i, /targeted for training/i, /target of 25,125/i, /target is (?:to train|separate|a separate)/i, /National Target: A Different Measure/, /national program to train/i];
@@ -159,7 +159,7 @@ test.describe('WP85: every 25,125 on a built page is said as trained', () => {
 test.describe('WP85: the pages that state the 25,125', () => {
   test.use({ viewport: DESKTOP });
 
-  test('Home slide 2: "Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly."', async ({ page }) => {
+  test('Home slide 2: "Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly."', async ({ page }) => {
     await open(page, '');
     const lead = slide(page, 2).locator('.hs__lead');
     expect(compact(await lead.textContent())).toBe(SLIDE_2);

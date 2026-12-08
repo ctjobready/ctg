@@ -250,10 +250,10 @@ test.describe('Home: slide headings, tile and meta description (items 8, 13 and 
     await open(page, '');
     // WP166-A (marketing review R1-11): the slides run evidence, survey outcomes, program results, government (old slide 2 is now 4, 3 is 2, 4 is 3)
     const slide = page.locator('[data-hs-slide]').nth(3);
-    await expect(slide.locator('h3')).toHaveText('Six Government Contracts and a National University Partnership');
-    expect('Six Government Contracts and a National University Partnership').toBe(titleCase('Six Government Contracts and a National University Partnership'));
+    await expect(slide.locator('h3')).toHaveText('Five Government Contracts and a National University Partnership');
+    expect('Five Government Contracts and a National University Partnership').toBe(titleCase('Five Government Contracts and a National University Partnership'));
     expect(await slide.locator('h3').getAttribute('data-fact')).toBe('GV-12');
-    expect(fact('GV-12').text.startsWith('Six government contracts')).toBe(true);
+    expect(fact('GV-12').text.startsWith('Five government contracts')).toBe(true);
   });
 
   test('the carousel keeps one height: no slide is taller than the track after the heading changes', async ({ page }) => {
@@ -282,7 +282,7 @@ test.describe('Governments: the contracts table has short scope phrases and ever
   test('no scope cell carries a number or a sentence; Her Power’s three figures are in its last-column cell, each saying whose it is', async ({ page }) => {
     await open(page, 'partner-with-us/governments/');
     const scopes = await texts(page, '#contracts tbody td:nth-child(2)');
-    expect(scopes).toHaveLength(6);
+    expect(scopes).toHaveLength(5);
     for (const s of scopes) {
       expect(s, 'a scope is a short phrase').not.toMatch(/\d|;|\.$/);
       expect(s.split(' ').length, s).toBeLessThanOrEqual(10);

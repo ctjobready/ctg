@@ -177,12 +177,13 @@ if (!herPowerTracked || !/^[\d,]+ of [\d,]+$/.test(herPowerTracked) || !herPower
 const herPowerDirect = /^tracked women, from the ([\d,]+) trained directly by CodersTrust, in work: \d+%$/.exec(fact('PR-05').stat?.label ?? '')?.[1];
 if (!herPowerDirect) throw new Error('heroSlides: PR-05 label no longer reads "tracked women, from the N trained directly by CodersTrust, in work: P%"');
 /**
- * GV-12 reads "Six government contracts with training and curriculum work scoped for 31,200+ people; official training partner of Bangladesh’s National University for
+ * GV-12 reads "Five government contracts with training and curriculum work scoped for 30,000+ people; official training partner of Bangladesh’s National University for
  * digital career skills and credentials, onboarding 1.5M+ learners" (WP31: the National University relationship is worded as SC-04 words it, on every page).
  * WP47 (cycle-22 review): "work scoped for" where it read "scopes covering", which could be read as people served.
+ * WP178 (owner, 9 Dec 2026): five contracts, not six (NHRDF is signed for its first batch only and is not counted); the slide's heading and body say "Five" and "one of the five".
  */
-const governmentScope = /^(Six government contracts with training and curriculum work scoped) for ([\d,]+\+ people); official training partner of Bangladesh’s National University (for digital career skills and credentials), (onboarding [\d.]+M\+ learners)$/.exec(fact('GV-12').text);
-if (!governmentScope) throw new Error('heroSlides: GV-12 no longer reads "Six government contracts ... work scoped for N+ people; official training partner of Bangladesh’s National University for digital career skills and credentials, onboarding N+ learners"');
+const governmentScope = /^(Five government contracts with training and curriculum work scoped) for ([\d,]+\+ people); official training partner of Bangladesh’s National University (for digital career skills and credentials), (onboarding [\d.]+M\+ learners)$/.exec(fact('GV-12').text);
+if (!governmentScope) throw new Error('heroSlides: GV-12 no longer reads "Five government contracts ... work scoped for N+ people; official training partner of Bangladesh’s National University for digital career skills and credentials, onboarding N+ learners"');
 // WP91 (triage A2): the count of the National University's learners, read from GV-12's "onboarding 1.5M+ learners" (governmentScope[4]); the lead never retypes it.
 const nuLearners = /^onboarding ([\d.]+M\+) learners$/.exec(governmentScope[4])?.[1];
 if (!nuLearners) throw new Error('heroSlides: GV-12 no longer reads "onboarding N learners" for the National University count');
@@ -382,7 +383,7 @@ const SLIDES: HeroSlide[] = [
     // WP84 (owner answer 2026-10-24): the shared note's overlap sentence cites SC-02 (the 150,000+ enrollments), which this slide does not print, so SC-02 was left off the lead's data-fact (it was GV-12 GV-01 GV-11 SC-04).
     // WP166-A (marketing review R1-12) asked for the three sentences as three lines with bold lead-ins. Not done: measured at 1280 px, the three-line form makes this the tallest slide and leaves the other three
     // with 76, 59 and 50 px unused below their content (the limit is 48, tests/hero-slider.spec.ts); the paragraph stays as it was.
-    lead: `${governmentScope[1]} for ${governmentScope[2]}, not a count of completers. Her Power, one of the six, trained ${CONTRACT_FIGURES.national} women nationally, its full target; CodersTrust trained ${CONTRACT_FIGURES.direct} directly. As the official training partner of Bangladesh’s National University ${governmentScope[3]}, CodersTrust is onboarding ${nuLearners} of the university’s own learners, who are not learners trained by CodersTrust.`,
+    lead: `${governmentScope[1]} for ${governmentScope[2]}, not a count of completers. Her Power, one of the five, trained ${CONTRACT_FIGURES.national} women nationally, its full target; CodersTrust trained ${CONTRACT_FIGURES.direct} directly. As the official training partner of Bangladesh’s National University ${governmentScope[3]}, CodersTrust is onboarding ${nuLearners} of the university’s own learners, who are not learners trained by CodersTrust.`,
     leadFacts: [...CONTRACT_TOTAL_NOTE.facts.filter((f) => f !== 'SC-02'), 'SC-04'],
     // WP32 (cycle-9 review): the slide covers the contracts and the National University partnership, so it links both audience pages (the carousel renders every link as a text link, side by side).
     links: [

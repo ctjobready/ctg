@@ -414,7 +414,7 @@ test.describe('Governments: Her Power’s row is three full sentences (item 15)'
     const raw = (await page.locator('#contracts tbody tr').first().locator('td.ct__num').evaluate((el) => el.textContent ?? '')).replace(/\s+/g, ' ').trim();
     expect(raw).toBe(SENTENCES.join(' '));
     const cells = await texts(page, '#contracts td.ct__num');
-    expect(cells).toHaveLength(6);
+    expect(cells).toHaveLength(5);
     for (const c of cells.slice(1)) expect(c.startsWith('Contract scope:'), c).toBe(true);
   });
 });

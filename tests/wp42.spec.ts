@@ -356,17 +356,17 @@ test.describe('Home: the government slide is second (item 10; last since WP166-A
       'Women Offered a Place Earned an Estimated 38% More per Month',
       'Surveyed Completers Report Higher Income',
       'Results by Program',
-      'Six Government Contracts and a National University Partnership',
+      'Five Government Contracts and a National University Partnership',
     ]);
     const slides = page.locator('#results [data-hs-slide]');
     // WP166-A (marketing review R1-11): the slides run evidence, survey outcomes, program results, government (old slide 2 is now 4, 3 is 2, 4 is 3)
-    await expect(slides.nth(3)).toHaveAttribute('aria-label', '4 of 4: Six Government Contracts and a National University Partnership');
+    await expect(slides.nth(3)).toHaveAttribute('aria-label', '4 of 4: Five Government Contracts and a National University Partnership');
     await expect(slides.nth(2)).toHaveAttribute('aria-label', /^3 of 4: Results by Program/);
     const gov = slides.nth(3);
     await expect(gov.locator('.hs__eyebrow')).toHaveText('Government and University Partners');
     // WP46 (cycle-22 review): the note says who trained whom, and the last sentence names its subject ("CodersTrust is the official training partner of ...")
     // WP48 (cycle-23 review): the body was two sentences with the clause "contract scope, not a count of completers"; WP57 (cycle-29 review, Grok R2): the clause is the note's WP35 wording, which names Her Power's national program (25,125 women trained; CodersTrust trained 2,500 directly)
-    await expect(gov.locator('.hs__lead')).toHaveText('Six government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.');
+    await expect(gov.locator('.hs__lead')).toHaveText('Five government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.');
     expect(await gov.locator('h3').getAttribute('data-fact')).toBe('GV-12');
     expect(await gov.locator('.hs__actions a').evaluateAll((els) => els.map((a) => ({ text: (a.textContent ?? '').trim(), href: a.getAttribute('href') ?? '' })))).toEqual([
       { text: 'For Governments', href: expect.stringMatching(/\/partner-with-us\/governments\/$/) },
@@ -385,7 +385,7 @@ test.describe('Home: the government slide is second (item 10; last since WP166-A
       for (const h of scroll) expect(h, `${vp.width}px`).toBeLessThanOrEqual(track + 1);
       // WP166-A (marketing review R1-11): the slides run evidence, survey outcomes, program results, government (old slide 2 is now 4, 3 is 2, 4 is 3)
       await page.locator('[data-hs-dot]').nth(3).click();
-      await expect(page.locator('#results [data-hs-slide].is-active h3')).toHaveText('Six Government Contracts and a National University Partnership');
+      await expect(page.locator('#results [data-hs-slide].is-active h3')).toHaveText('Five Government Contracts and a National University Partnership');
       expect(await noOverflow(page), `${vp.width}px`).toBe(true);
     }
   });

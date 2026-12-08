@@ -39,7 +39,7 @@ const TITLES = [
   'Women Offered a Place Earned an Estimated 38% More per Month',
   'Surveyed Completers Report Higher Income',
   'Results by Program',
-  'Six Government Contracts and a National University Partnership',
+  'Five Government Contracts and a National University Partnership',
 ];
 // WP54 (cycle-28 reviews, Claude S23 and GLM L1): the line leads with its base, in the words of OC-05's own text (it was "58.8% of the 170 surveyed new earners (completers who first earned during or after training) had started earning ...")
 const TIMING = 'Of the 222 surveyed completers who first earned during or after training, 55.9% had started earning by six months after finishing the course.';

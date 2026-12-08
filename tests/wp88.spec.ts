@@ -12,7 +12,7 @@ import { listPages, pageByRoute, pagesWithMarkup } from './support/pages';
  *   - 2: the Investors enrollment note ends with the de-duplicated total, 150,678 (112,926 + 40,152 - 2,400);
  *   - 3: the BCIU and HolonIQ 2023 posts say "worked in 16 countries and territories", not "trained … across 15 countries";
  *   - 4: the Career Carnival body says "its Dhaka office in Banani";
- *   - 5, 6: the 30,000+ contract-scope wording is "six government contracts" in sentence case on Impact and Governments;
+ *   - 5, 6: the 30,000+ contract-scope wording is "five government contracts" in sentence case on Impact and Governments;
  *   - 7: the UNDP YES heading says "Paid Work"; 8: the WSDFM meta description states the difference against the control group;
  *   - 9: About's enrollments tile reads "enrollments"; 11: the Somaliland caption reads "2015"; 12: alt text uses numerals (30, 13);
  *   - 13: the Treasure Hunt caption names the EMK Center, and the News Photographs meta promises an event only where the post names one;
@@ -113,16 +113,16 @@ test.describe('Items 3 and 4: archive posts', () => {
 });
 
 test.describe('Items 5 and 6: the 30,000+ contract-scope wording', () => {
-  test('Impact\'s 30,000+ tile reads "six government contracts" and not "programs"', async ({ page }) => {
+  test('Impact\'s 30,000+ tile reads "five government contracts" and not "programs"', async ({ page }) => {
     await open(page, 'impact/');
     const body = compact(await page.locator('body').textContent());
-    expect(body).toContain('people in the training and curriculum scopes of six government contracts');
-    expect(body).not.toContain('six government programs');
+    expect(body).toContain('people in the training and curriculum scopes of five government contracts');
+    expect(body).not.toContain('five government programs');
   });
 
   test('the Governments 30,000+ tile caption is in sentence case', async ({ page }) => {
     await open(page, 'partner-with-us/governments/');
-    await expect(page.locator('#glance li', { hasText: '30,000+' }).locator('.pg__desc')).toHaveText('people in the training and curriculum scopes of six government contracts');
+    await expect(page.locator('#glance li', { hasText: '30,000+' }).locator('.pg__desc')).toHaveText('people in the training and curriculum scopes of five government contracts');
   });
 });
 
@@ -189,7 +189,7 @@ test('every built page is free of the old WP88 wording', () => {
   const old = [
     /National Scale: A Different Measure/,
     /counted separately/,
-    /six government programs/,
+    /(?:six|five) government programs/,
     /Freelance Work, 2017/,
     /across 15 countries and territories/,
     /head office in Banani/,

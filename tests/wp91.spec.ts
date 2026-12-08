@@ -26,7 +26,7 @@ const compact = (t: string | null | undefined) => (t ?? '').replace(/\s+/g, ' ')
 const SC02_DETAIL =
   'Of 150,000+ enrollments, 112,926 were direct. Another 40,152 came through CodersTrust curriculum and courseware: 25,125 in Her Power’s national program, which used CodersTrust’s curriculum, and 15,027 enrollments in six CodersTrust-designed courses on UNDP’s FutureNation platform. Her Power’s 2,400 directly trained women are in both the 112,926 and the 25,125. Counted once, the total is 150,678 enrollments.';
 const HOME_SLIDE_2_LEAD =
-  'Six government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.';
+  'Five government contracts with training and curriculum work scoped for 30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly. As the official training partner of Bangladesh’s National University for digital career skills and credentials, CodersTrust is onboarding 1.5M+ of the university’s own learners, who are not learners trained by CodersTrust.';
 const TRIAL_CAPTION =
   'Employment effect, not income: +10 percentage points, more than four times the 2.3-point average across nine vocational-training trials.';
 const YOUTHWIDE_SENTENCE =
@@ -68,7 +68,7 @@ test.describe('WP91 A0: Investors sub-heading is "Scale and Partners"', () => {
 test.describe('WP91 A2: Home slide 2 names the country and the university’s own learners', () => {
   test('the lead reads the triage sentence, with the 1.5M+ read from GV-12', async ({ page }) => {
     await open(page, '');
-    await expect(page.locator('.hs__lead', { hasText: 'Six government contracts' })).toHaveText(HOME_SLIDE_2_LEAD);
+    await expect(page.locator('.hs__lead', { hasText: 'Five government contracts' })).toHaveText(HOME_SLIDE_2_LEAD);
   });
 });
 

@@ -263,13 +263,13 @@ test.describe('4 High run 22 Polish', () => {
   });
 
   test('the 30,000+ tile description is one wording on Impact, Governments, Investors and JobReady Platform', () => {
-    const W = 'people in the training and curriculum scopes of six government contracts';
+    const W = 'people in the training and curriculum scopes of five government contracts';
     for (const p of [IMPACT, GOVERNMENTS, INVESTORS, PLATFORM]) {
       const text = main(p);
       // WP166-B (marketing review R2): the JobReady Platform's record band no longer shows the Contracted Scope tile; the assertion is gone with it there.
       if (p !== PLATFORM) expect(text, p).toContain(W);
-      expect(text, p).not.toContain('people in the contracted scopes of six government contracts');
-      expect(text, p).not.toContain('people in the scopes of six government contracts');
+      expect(text, p).not.toContain('people in the contracted scopes of five government contracts');
+      expect(text, p).not.toContain('people in the scopes of five government contracts');
     }
   });
 });

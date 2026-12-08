@@ -85,11 +85,11 @@ test.describe('figures say what they measure', () => {
 
   // WP38 (cycle-15 review): the Home Track Record band no longer shows the 30,000+ and 1.5M+ tiles (the government slide of the carousel, slide 2 since WP42, states both); the slide says what kind of figure the 30,000+ is in words
   // WP45 (cycle-21 review): the slide said it in GV-12's own note (the Impact and Governments wording), with Her Power's 25,125 women trained; WP48 (cycle-23 review): the slide keeps the note's first clause only (tests/wp48.spec.ts)
-  test('the Home Track Record band has no tile for the six government contracts; slide 2 says the 30,000+ is contract scope, not a count of completers', async ({ page }) => {
+  test('the Home Track Record band has no tile for the five government contracts; slide 2 says the 30,000+ is contract scope, not a count of completers', async ({ page }) => {
     await open(page, '');
     await expect(page.locator('#guide .guide__tile, #guide [data-evidence="Contract Scope"]')).toHaveCount(0);
     // WP166-A (marketing review R1-11): the slides run evidence, survey outcomes, program results, government (old slide 2 is now 4, 3 is 2, 4 is 3)
-    expect(compact(await page.locator('[data-hs-slide]').nth(3).locator('.hs__lead').textContent())).toContain('30,000+ people, not a count of completers. Her Power, one of the six, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly.');
+    expect(compact(await page.locator('[data-hs-slide]').nth(3).locator('.hs__lead').textContent())).toContain('30,000+ people, not a count of completers. Her Power, one of the five, trained 25,125 women nationally, its full target; CodersTrust trained 2,400 directly.');
   });
 
   test('the National University relationship is worded one way: official training partner for digital career skills and credentials', async ({ page }) => {
@@ -102,14 +102,14 @@ test.describe('figures say what they measure', () => {
     expect(await mainText(page)).not.toContain('official skills partner');
   });
 
-  // WP177 (owner, 9 Dec 2026, facts register v1.36 GV-04): the 1,000+ scope is not yet signed, so the cell leads with the signed first batch
-  // and says the wider scope is unsigned; it no longer reads "Contract scope: 1,000+ trainees" (WP31's scope-first order assumed it was signed).
-  test('the NHRDF contract cell reads the signed first batch, then says the wider 1,000+ scope is not yet signed', async ({ page }) => {
+  // WP178 (owner, 9 Dec 2026, facts register v1.39 SC-06 and GV-12): NHRDF is signed for its first batch only, so it is not counted among the
+  // government contracts: five contracts, and the table has no NHRDF row (it replaces the WP177 NHRDF cell assertion).
+  test('the contracts table lists five government contracts and has no NHRDF row', async ({ page }) => {
     await open(page, 'partner-with-us/governments/');
-    const row = page.locator('#contracts tbody tr', { hasText: 'NHRDF' });
-    await expect(row).toContainText('Contract scope: 200 trainees in the first batch; a wider 1,000+ scope is not yet signed');
-    expect(compact(await row.textContent())).not.toContain('1,000+ trainees');
-    expect(await mainText(page)).not.toContain('200 trainees initially');
+    await expect(page.locator('#contracts tbody tr')).toHaveCount(5);
+    await expect(page.locator('#contracts tbody tr', { hasText: 'NHRDF' })).toHaveCount(0);
+    expect(compact(await page.locator('#contracts caption').textContent())).toMatch(/^Five government contracts:/);
+    expect(await mainText(page)).not.toContain('NHRDF');
   });
 
   test('the Impact hub’s trial group is the one employment tile for women offered a place (WP35: the +38% and +50% income results and the >4× comparison are on the Independent Evaluation page)', async ({ page }) => {
