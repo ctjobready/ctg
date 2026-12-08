@@ -74,8 +74,9 @@ const rows: Row[] = [
     contract: 'NHRDF (National Human Resource Development Fund, implemented by the National Skills Development Authority, NSDA)',
     facts: ['GV-04'],
     scope: 'Training service provider',
-    // WP31: the scope first, then the first batch inside it (GV-04: "initial 200 trainees, scope 1,000+"); the 31,200+ total counts the scope.
-    direct: `${SCOPE} ${factPart('GV-04', /scope ([\d,]+\+)/)} trainees, ${factPart('GV-04', /initial (\d+) trainees/)} in the first batch`,
+    // WP177 (owner, 9 Dec 2026; register v1.36): the signed first batch, then the wider scope, which is not yet signed (WP31 had put the
+    // scope first, as if signed). The 30,000+ contract total (SC-06, GV-12) holds without the unsigned 1,000+.
+    direct: `${SCOPE} ${factPart('GV-04', /initial (\d+) trainees/)} trainees in the first batch; a wider ${factPart('GV-04', /wider scope of ([\d,]+\+) is not yet signed/)} scope is not yet signed`,
   },
   {
     // WP69 (owner decision 2026-10-21): the contract was with the ICT Division, named as the other rows name their bodies.
