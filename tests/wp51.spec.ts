@@ -127,10 +127,10 @@ test.describe('Home: the survey slide names its subgroup (item 3; WP53: the spee
 
   test('the body line names the subgroup, keeps the cumulative "by ... after" wording, tied to OC-05; the former speed heading is on no slide', async ({ page }) => {
     expect(fact('OC-05').stat?.label).toContain('surveyed new earners');
-    expect(fact('OC-05').text).toContain('Among the 172 surveyed completers who first earned during or after training');
+    expect(fact('OC-05').text).toContain('Among the 222 surveyed completers who first earned during or after training');
     await open(page, '');
     const line = compact(await survey(page).locator('.hs__lead').textContent());
-    expect(line).toContain('the 172 surveyed completers who first earned during or after training');
+    expect(line).toContain('the 222 surveyed completers who first earned during or after training');
     expect(line).not.toContain('surveyed new earners');
     expect(line).toContain('had started earning by six months after finishing the course');
     expect(line).not.toMatch(/within|of finishing|of the course ending/i);
@@ -538,14 +538,13 @@ test.describe('"the gig-work marketplace" in prose; the product name Earn stays 
   });
 });
 
-test.describe('Outcomes 2026: "Median Change per Person" (item 19)', () => {
-  test('the +$82 tile’s heading is Title Case, its label is unchanged, and the old heading is gone', async ({ page }) => {
+// Impact Report 261206C (register v1.32, 2026-12-08): the +$82 "Median Change per Person" tile (OC-03c) is withdrawn, because the report does not print it.
+test.describe('Outcomes 2026: "Median Change per Person" is withdrawn (item 19)', () => {
+  test('the income section keeps only "Direction of Income Change"; the OC-03c tile and the old heading are gone', async ({ page }) => {
     await open(page, 'impact/outcomes-2026/');
-    expect(await texts(page, '#income h3')).toEqual(['Direction of Income Change', 'Median Change per Person']);
-    expect('Median Change per Person').toBe(titleCase('Median Change per Person'));
-    const tile = page.locator('#income [data-fact="OC-03c"]');
-    expect(compact(await tile.locator('.stat__label').textContent())).toBe('median change in each surveyed completer’s own monthly income');
-    expect(compact(await tile.locator('.stat__value').textContent())).toContain('+$82');
+    expect(await texts(page, '#income h3')).toEqual(['Direction of Income Change']);
+    expect('Direction of Income Change').toBe(titleCase('Direction of Income Change'));
+    await expect(page.locator('[data-fact="OC-03c"]')).toHaveCount(0);
     expect(sitePages().filter((p) => visible(p.html).includes('Median Individual Change')).map((p) => p.route)).toEqual([]);
   });
 });

@@ -51,7 +51,7 @@ export function statValue(id: string): string {
   return v;
 }
 
-/** Survey proof number for meta descriptions: "48.0% to 78.2%" (OC-01), always with its qualifier in the same sentence. */
+/** Survey proof number for meta descriptions: "49.2% to 78.3%" (OC-01), always with its qualifier in the same sentence. */
 export const surveyShort = () => {
   const s = fact('OC-01').stat!;
   return `${s.from} to ${s.value}`;

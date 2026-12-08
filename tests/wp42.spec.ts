@@ -147,13 +147,13 @@ test.describe('Investors: the delivered figures lead the track-record band (item
 test.describe('Local Partners: the evidence is a two-line strip (item 2)', () => {
   const URL = 'partner-with-us/local-partners/';
   const TRIAL = 'A randomized trial of CodersTrust’s WSDFM program found women offered a place were 10 percentage points more likely to be employed.';
-  const SURVEY = 'Among surveyed completers, employment was 78.2% at the October 2026 survey, up from 48.0% before training.';
+  const SURVEY = 'Among surveyed completers, employment was 78.3% at the December 2026 survey, up from 49.2% before training.';
 
   test('the strip keeps the band’s anchor, says the trial and the survey in one line each, and links the two evidence pages', async ({ page }) => {
     await open(page, URL);
     expect(fact('RC-02').stat?.value).toBe('+10 pp');
-    expect(fact('OC-01').stat?.value).toBe('78.2%');
-    expect(fact('OC-01').stat?.from).toBe('48.0%');
+    expect(fact('OC-01').stat?.value).toBe('78.3%');
+    expect(fact('OC-01').stat?.from).toBe('49.2%');
     const band = page.locator('section#proof');
     await expect(band).toHaveCount(1);
     await expect(band.locator('.eyebrow')).toHaveText('The Evidence');

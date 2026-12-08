@@ -92,7 +92,7 @@ const FIVE_AUDIENCE_PAGES = ['partner-with-us/development-partners/', 'partner-w
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 test.describe('S3: the Home FAQ says "Results for other programs ..."', () => {
   const ANSWER =
-    'The randomized trial evaluated CodersTrust’s 200-hour WSDFM program for women in Bangladesh, not today’s 100-hour tracks. Results for other programs come from the October 2026 survey of completers and from program records, which are descriptive.';
+    'The randomized trial evaluated CodersTrust’s 200-hour WSDFM program for women in Bangladesh, not today’s 100-hour tracks. Results for other programs come from the December 2026 survey of completers and from program records, which are descriptive.';
 
   test('the register holds the two-sentence answer with "other programs" (the Kosovo pilot of 2016–2017 predates the trial follow-up, so "later" was untrue of it)', () => {
     const q15 = faqs.find((f) => f.id === 'Q15');
@@ -116,28 +116,28 @@ test.describe('S3: the Home FAQ says "Results for other programs ..."', () => {
 });
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test.describe('S4: Outcomes 2026, "Results in Brief": the 70.8% tile names its base', () => {
-  const LABEL = '(34 of 48) of surveyed 2014–2023 completers with no prior income were earning at the October 2026 survey';
+test.describe('S4: Outcomes 2026, "Results in Brief": the 71.6% tile names its base', () => {
+  const LABEL = '(48 of 67) of surveyed 2014–2023 completers with no prior income were earning at the December 2026 survey';
 
-  test('the register: OC-02 states 70.8% (34 of 48); the tile label prints that base, which is the base the page data holds (NO_PRIOR)', () => {
+  test('the register: OC-02 states 71.6% (48 of 67); the tile label prints that base, which is the base the page data holds (NO_PRIOR)', () => {
     const oc02 = fact('OC-02');
-    expect(oc02.text).toBe('70.8% (34 of 48) of 2014–2023 completers who had no income before training were earning at the October 2026 survey');
-    expect(oc02.stat?.value).toBe('70.8%');
+    expect(oc02.text).toBe('71.6% (48 of 67) of 2014–2023 completers who had no income before training were earning at the December 2026 survey');
+    expect(oc02.stat?.value).toBe('71.6%');
     expect(oc02.stat?.label).toBe(LABEL);
     expect(oc02.stat?.label.startsWith(`(${NO_PRIOR.earning} of ${NO_PRIOR.base}) `)).toBe(true);
     expect(`${percent(NO_PRIOR.earning, NO_PRIOR.base).toFixed(1)}%`).toBe(oc02.stat?.value);
     // the glance wording (no page prints OC-02 as a glance tile today) is untouched
-    expect(oc02.stat?.glance?.label).toBe('of surveyed 2014–2023 completers with no income before training were earning at the October 2026 survey');
+    expect(oc02.stat?.glance?.label).toBe('of surveyed 2014–2023 completers with no income before training were earning at the December 2026 survey');
   });
 
-  test('the tile reads "70.8% (34 of 48) of surveyed 2014–2023 completers with no prior income were earning at the October 2026 survey", with no note under it', async ({ page }) => {
+  test('the tile reads "71.6% (48 of 67) of surveyed 2014–2023 completers with no prior income were earning at the December 2026 survey", with no note under it', async ({ page }) => {
     await open(page, OUTCOMES);
     const tile = page.locator('#summary [data-fact="OC-02"]');
     await expect(tile).toHaveCount(1);
-    await expect(tile.locator('.stat__value')).toHaveText('70.8%');
+    await expect(tile.locator('.stat__value')).toHaveText('71.6%');
     expect(compact(await tile.locator('.stat__label').textContent())).toBe(LABEL);
     await expect(tile.locator('.stat__note')).toHaveCount(0);
-    expect(compact(await tile.evaluate((el) => (el as HTMLElement).innerText))).toBe(`70.8% ${LABEL}`);
+    expect(compact(await tile.evaluate((el) => (el as HTMLElement).innerText))).toBe(`71.6% ${LABEL}`);
     // WP104 (item 7): the paragraph that repeated the register's text under "Median Change per Person" is gone; Results in Brief says it once
     await expect(page.locator('#income [data-fact="OC-02"]')).toHaveCount(0);
   });
@@ -158,14 +158,14 @@ test.describe('S4: Outcomes 2026, "Results in Brief": the 70.8% tile names its b
   });
 
   test('no built page prints the OC-02 label without its base', () => {
-    const bare = /of surveyed 2014–2023 completers with no prior income were earning at the October 2026 survey/g;
+    const bare = /of surveyed 2014–2023 completers with no prior income were earning at the December 2026 survey/g;
     const problems: string[] = [];
     let seen = 0;
     for (const p of sitePages()) {
       const text = visible(p.html);
       for (const m of text.matchAll(bare)) {
         seen += 1;
-        if (!text.slice(0, m.index!).endsWith('(34 of 48) ')) problems.push(`${p.route}: "${text.slice(Math.max(0, m.index! - 20), m.index! + 20)}"`);
+        if (!text.slice(0, m.index!).endsWith('(48 of 67) ')) problems.push(`${p.route}: "${text.slice(Math.max(0, m.index! - 20), m.index! + 20)}"`);
       }
     }
     expect(seen, 'the label is found in the build (the check is not silently empty)').toBeGreaterThan(0);

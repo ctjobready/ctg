@@ -69,8 +69,9 @@ const SUBSTACK_HOST = 'tergadesidero178981.substack.com';
 const BYLINE = 'By Aziz Ahmad, Co-Founder and Chairman of CodersTrust';
 const PROFILE = '/about/team/aziz-ahmad/';
 // WP172 (owner answer 2026-11-27): the re-posts' figures were aligned again, to the published study's trial figures, on 2026-11-27 (they were aligned on 2026-11-05)
-const UPDATED = '2026-11-27';
-const UPDATED_SHOWN = 'November 27, 2026';
+// Impact Report 261206C (register v1.32, 2026-12-08): the re-posts' figures were aligned again, to the December 2026 survey figures, on 2026-12-08 (it was 2026-11-27)
+const UPDATED = '2026-12-08';
+const UPDATED_SHOWN = 'December 8, 2026';
 
 interface Post {
   slug: string;
@@ -122,10 +123,10 @@ const CLOCK: Post = {
   iso: '2026-11-05',
   shown: 'November 5, 2026',
   first: 'For years, I have heard Bangladesh described as a country blessed by its young.',
-  last: 'The CodersTrust figures are from our learner records, our October 2026 completer survey and the BIGD randomized trial. The interpretation and the opinions are my own.',
+  last: 'The CodersTrust figures are from our learner records, our December 2026 completer survey and the BIGD randomized trial. The interpretation and the opinions are my own.',
   words: 1500,
   headings: 6,
-  updated: '2026-11-27', // WP172 (owner answer 2026-11-27): the trial figures were updated to the published study's
+  updated: '2026-12-08', // 261206C: 2026-12-08 (the December 2026 survey figures). WP172 (owner answer 2026-11-27): the trial figures were updated to the published study's
 };
 const ALL = [CLOCK, BEYOND, FATHER]; // newest first
 const page = (slug: string) => `blog/${slug}/index.html`;
@@ -211,17 +212,17 @@ test.describe('Always: the three post files (owner decisions of 5 November 2026)
       'Women who attended earned 50% more, were 24% more likely to be employed and 2.7 times as likely to freelance.', // RC-13, RC-03 (WP172)
       'Their households spent 39% more on food and fewer took out loans.', // RC-14, RC-05 (WP172: the study reports food spending, not total household spending)
       'randomized controlled trial of CodersTrust\'s WSDFM program, published in Economic Development and Cultural Change, 2026 (n = 574).', // RC-15, RC-07 (WP172)
-      'Employment rose from 48.0% before training to 78.2% at the October 2026 survey, and median monthly income rose from $98 to $245.', // OC-01, OC-03
-      'Of 2014–2023 completers who had no income before the course, 70.8% (34 of 48) were earning at the survey', // OC-02
-      'about one in eight surveyed completers named freelancing for foreign clients or a job abroad as their main income source.', // OC-07
-      'Responses came from 58 of Bangladesh\'s 64 districts', // OC-09
+      'Employment rose from 49.2% before training to 78.3% at the December 2026 survey, and median monthly income rose from $82 to $245.', // OC-01, OC-03
+      'Of 2014–2023 completers who had no income before the course, 71.6% (48 of 67) were earning at the survey', // OC-02
+      'about 11% of surveyed completers named freelancing for foreign clients or a job abroad as their main income source.', // OC-07 (261206C: about 11%; it was "about one in eight")
+      'Responses came from 60 of Bangladesh\'s 64 districts', // OC-09
       'onboarding more than 1.5 million National University learners as the university\'s official training partner', // SC-04
       'our YouthWIDE program aims to train 1 million educated youth for digital employment by 2030, in Bangladesh and similar countries in South Asia and the Middle East and North Africa, depending on government and donor commitments.', // IN-01
       '*Aziz Ahmad is Co-Founder and Chairman of CodersTrust, leads UTC Associates and is the recently appointed Global Ambassador', // ID-03, ID-13
       'At national scale, the cost falls from about $500 to $300 per trainee.', // kept: owner decision 1
     ])
       expect(s, want).toContain(want);
-    for (const gone of ['Global Chairman', 'CEO of UTC', '47.4%', '77.9%', 'tripled', '$82', '72.3%', '55 of', 'two million', 'skills partner', '53% more', '28% more', '3.6 times', '41% more', '39% less', 'about a third', '130,000 young people', '10.3 points', '54% more', '26% more', '2.8 times', '43% more', 'n = 599', 'May 2022'])
+    for (const gone of ['Global Chairman', 'CEO of UTC', '47.4%', '77.9%', 'tripled', '72.3%', '55 of', 'two million', 'skills partner', '53% more', '28% more', '3.6 times', '41% more', '39% less', 'about a third', '130,000 young people', '10.3 points', '54% more', '26% more', '2.8 times', '43% more', 'n = 599', 'May 2022'])
       expect(s, gone).not.toContain(gone);
   });
   test('the Beyond essay states the register’s figures and wording', () => {
@@ -233,12 +234,12 @@ test.describe('Always: the three post files (owner decisions of 5 November 2026)
       'The evaluation’s Table 3 reports treatment-on-treated estimates of approximately 24% higher employment and 50% higher monthly income', // RC-13 (WP172: the published study's Table 3)
       'the evaluation estimated approximately 50% higher monthly income and 24% higher employment relative to the control group.', // RC-13 (WP172)
       'Economic Development and Cultural Change 75(1): 367–399, Table 3 (treatment-on-treated estimates). https://doi.org/10.1086/741450', // RC-15 (WP172: the reference is the published study)
-      'reported employment increased from 48.0% before training to 78.2% at the October 2026 survey. Median monthly income rose from approximately $98 to $245.', // OC-01, OC-03
-      '70.8% (34 of 48) were earning at the October 2026 survey.', // OC-02
+      'reported employment increased from 49.2% before training to 78.3% at the December 2026 survey. Median monthly income rose from approximately $82 to $245.', // OC-01, OC-03
+      '71.6% (48 of 67) were earning at the December 2026 survey.', // OC-02
       'Aziz Ahmad is Co-Founder and Chairman of CodersTrust, leads UTC Associates and is the recently appointed Global Ambassador', // ID-03, ID-13
     ])
       expect(s, want).toContain(want);
-    for (const gone of ['Global Chairman', 'CEO of UTC', 'and Youth,”', '15 countries', 'programs in 16', '25.75%', '54.56%', '53% higher', '28% higher', '47.4%', '77.9%', '$82', '72.3%', '130,000 young people', '26% higher', '54% higher', 'Table 4', 'Impact Evaluation Report'])
+    for (const gone of ['Global Chairman', 'CEO of UTC', 'and Youth,”', '15 countries', 'programs in 16', '25.75%', '54.56%', '53% higher', '28% higher', '47.4%', '77.9%', '72.3%', '130,000 young people', '26% higher', '54% higher', 'Table 4', 'Impact Evaluation Report'])
       expect(s, gone).not.toContain(gone);
   });
 });
@@ -261,7 +262,7 @@ test.describe('Always: the new essay meets the site’s own gates (it is not a r
     for (const want of [
       'run by the BRAC Institute of Governance and Development (BIGD):', // BIGD spelled out at first mention (tests/wp54.spec.ts)
       'women offered a place were 10 percentage points more likely to be employed than the control group, and had an estimated 38 percent higher monthly income.', // RC-02 and RC-01 wording (tests/wp63.spec.ts; WP172: the published study's figures)
-      'Median monthly income was $245; the median before training was $98.', // OC-03 wording, never "up from $98" (tests/wp67.spec.ts)
+      'Median monthly income was $245; the median before training was $82.', // OC-03 wording, never "up from $98" (tests/wp67.spec.ts)
       'CodersTrust has trained more than 130,000 learners since 2014.', // SC-01
     ])
       expect(s, want).toContain(want);

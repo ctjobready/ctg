@@ -247,14 +247,14 @@ test.describe('WP104 item 6 (owner reframing, 2026-10-29): the slide 1 photograp
 });
 
 // --------------------------------------------------------------------------------------------------------------------------------
-test.describe('WP104 item 7: Outcomes 2026 states the 70.8% sentence once', () => {
-  test('"Median Change per Person" keeps its tile and no longer repeats the 70.8% (34 of 48) sentence; Results in Brief keeps it', async ({ page }) => {
+test.describe('WP104 item 7: Outcomes 2026 states the 71.6% sentence once', () => {
+  test('the income section does not repeat the 71.6% (48 of 67) sentence; Results in Brief keeps it ("Median Change per Person", OC-03c, is withdrawn with Impact Report 261206C)', async ({ page }) => {
     await open(page, 'impact/outcomes-2026/');
-    await expect(page.locator('#income [data-fact="OC-03c"] h3')).toHaveText('Median Change per Person');
+    await expect(page.locator('#income [data-fact="OC-03c"]')).toHaveCount(0);
     await expect(page.locator('#income [data-fact="OC-02"]')).toHaveCount(0);
-    expect(compact(await page.locator('#income').textContent())).not.toContain('34 of 48');
+    expect(compact(await page.locator('#income').textContent())).not.toContain('48 of 67');
     await expect(page.locator('#summary [data-fact="OC-02"]')).toHaveCount(1);
-    expect(compact(await page.locator('#summary [data-fact="OC-02"]').textContent())).toContain('70.8%');
+    expect(compact(await page.locator('#summary [data-fact="OC-02"]').textContent())).toContain('71.6%');
   });
 });
 
@@ -337,7 +337,7 @@ test.describe('WP104 item 10: "Last updated" stamps match each page’s latest c
     { route: 'programs/jobready-work/', selector: '.updated', text: 'Last updated November 28, 2026', iso: '2026-11-28' }, // WP175 (owner decision Q5 of 2026-11-28: the crafted C6 statement) moved it to 2026-11-28. Earlier: WP168-B (owner decisions of 24 November 2026). Earlier: WP166-B: the PX-05 tile, the closing band and the cut platform question. WP163: one exam fee per trainee; the delivery model; the platform question. WP157: re-dated 2026-11-02
     { route: 'programs/superkids/', selector: '.updated', text: 'Last updated November 28, 2026', iso: '2026-11-28' }, // WP175 (owner decision Q5 of 2026-11-28: the crafted C6 statement) moved it to 2026-11-28. Earlier: WP166-B: the parents' link, the glance rows, the agreements, the FAQ. WP143
 
-    { route: 'impact/outcomes-2026/', selector: '.lf-updated', text: 'Source snapshot: October 2026 · Last updated November 26, 2026', iso: '2026-11-26' }, // WP166-C (the marketing-effectiveness review). WP161-A: the rounding sentence under "Download the Data" (A-06). WP147: the method line and the Speed to Earning tile changed (was October 31 since WP135; October 29 before)
+    { route: 'impact/outcomes-2026/', selector: '.lf-updated', text: 'Source snapshot: December 2026 · Last updated December 8, 2026', iso: '2026-12-08' }, // Impact Report 261206C (2026-12-08). Earlier: WP166-C (the marketing-effectiveness review). WP161-A: the rounding sentence under "Download the Data" (A-06). WP147: the method line and the Speed to Earning tile changed (was October 31 since WP135; October 29 before)
     { route: 'impact/independent-evaluation/', selector: '.lf-updated', text: 'Last updated November 27, 2026', iso: '2026-11-27' }, // WP172 (owner decision 2026-11-27: the published study's trial figures) moved it to 2026-11-27. Earlier: WP168-B (R4-09: the journal heading). Earlier: WP166-C. Earlier: WP134: WP133 changed its text
   ];
   for (const s of STAMPED) {

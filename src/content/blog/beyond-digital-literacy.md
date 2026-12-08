@@ -7,7 +7,7 @@ author: "Aziz Ahmad"
 substackUrl: "https://tergadesidero178981.substack.com/p/beyond-digital-literacy-teaching"
 seoTitle: "Beyond Digital Literacy in the Age of AI"
 tags: ["affordance literacy", "AI literacy", "economic opportunity"]
-figuresUpdated: 2026-11-27
+figuresUpdated: 2026-12-08
 ---
 
 ## The Question That Stayed with Me
@@ -76,7 +76,7 @@ The evaluation’s Table 3 reports treatment-on-treated estimates of approximate
 
 Among women who attended training, the evaluation estimated approximately 50% higher monthly income and 24% higher employment relative to the control group. The study also identified improvements in household expenditure, savings, and other measures of well-being.
 
-Our October 2026 Impact Report offers additional evidence, while reminding us why rigorous measurement is essential. Among responding course completers, reported employment increased from 48.0% before training to 78.2% at the October 2026 survey. Median monthly income rose from approximately $98 to $245. Among respondents from the 2014–2023 completion cohorts who reported no income before training, 70.8% (34 of 48) were earning at the October 2026 survey.
+Our December 2026 Impact Report offers additional evidence, while reminding us why rigorous measurement is essential. Among responding course completers, reported employment increased from 49.2% before training to 78.3% at the December 2026 survey. Median monthly income rose from approximately $82 to $245. Among respondents from the 2014–2023 completion cohorts who reported no income before training, 71.6% (48 of 67) were earning at the December 2026 survey.
 
 For transparency, the 2026 CodersTrust impact report’s alumni figures describe respondents, not a randomized comparison group. Its response rate, cohort definitions, and questionnaire should accompany any public interpretation of those figures; absent that information here, they should not be treated as population-wide causal estimates.
 

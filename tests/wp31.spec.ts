@@ -26,13 +26,13 @@ test.describe('figures say what they measure', () => {
     expect(await mainText(page)).not.toContain('2.8×');
   });
 
-  test('the Impact survey tiles state shares, not growth multiples: 13.6% freelance (up from 6.0%), no "2.5×" beside the median', async ({ page }) => {
+  test('the Impact survey tiles state shares, not growth multiples: 14.2% freelance (up from 5.4%), no "2.5×" beside the median', async ({ page }) => {
     await open(page, 'impact/');
     const glance = compact(await page.locator('#glance').textContent());
-    expect(glance).toContain('13.6%');
-    expect(glance).toContain('of surveyed completers freelance, up from 6.0% before training');
+    expect(glance).toContain('14.2%');
+    expect(glance).toContain('of surveyed completers freelance, up from 5.4% before training');
     // WP46 (cycle-22 review): the note keeps the business-ownership sentence only; the foreign-client income share (OC-07) is stated on the survey page, not stacked on this tile
-    expect(glance).toContain('Business ownership rose from 3.0% to 10.3%.');
+    expect(glance).toContain('Business ownership rose from 3.0% to 9.6%.');
     expect(glance).not.toMatch(/Nearly one in eight|foreign clients or jobs abroad/);
     expect(glance).not.toMatch(/growth in freelancing|2\.3×|3\.4×|2\.5× the median/);
     await open(page, 'impact/outcomes-2026/');
@@ -133,12 +133,12 @@ test.describe('figures say what they measure', () => {
 
   // WP41 (cycle-18 review): the hub states the trial as ONE line (the employment result, CodersTrust’s WSDFM program named) and keeps the 78.2% tile; the plain-language paragraph (WP31 kept it), the +10.3 pp tile and the chart
   // (WP31 kept them too) are gone, with the income paragraph and the 5.9% line before them (tests/wp41.spec.ts covers the band in full)
-  test('the Programs hub states the trial as one line and keeps the 78.2% tile; the plain-language paragraph, the chart, the income paragraph and the 5.7% line are gone', async ({ page }) => {
+  test('the Programs hub states the trial as one line and keeps the 78.3% tile; the plain-language paragraph, the chart, the income paragraph and the 5.7% line are gone', async ({ page }) => {
     await open(page, 'programs/');
     const band = page.locator('#proof-band');
     const text = compact(await band.textContent());
     expect(text).toContain('Women offered a place in CodersTrust’s WSDFM program were 10 percentage points more likely to be employed than the control group.'); // WP172 (owner decision 2026-11-27): the published study's figures (it was 10.3)
-    expect(text).toContain('78.2%');
+    expect(text).toContain('78.3%');
     expect(text).not.toMatch(/For every 100 women|38% higher|50% higher|41% higher|54% higher|5\.7%|View Chart Data as a Table/);
     await expect(band.locator('svg[role="img"]')).toHaveCount(0);
     await expect(band.locator('.ba__data')).toHaveCount(0);
@@ -148,7 +148,7 @@ test.describe('figures say what they measure', () => {
     await open(page, 'our-model/');
     const evidence = compact(await page.locator('#evidence .om__text').textContent());
     expect(evidence).toMatch(/ 10 percentage points more likely to be employed\.$/); // WP172 (owner decision 2026-11-27): the published study's figure (it was 10.3)
-    expect(evidence).not.toMatch(/38%|50%|41%|54%|78\.2%|surveyed completers/i);
+    expect(evidence).not.toMatch(/38%|50%|41%|54%|78\.3%|surveyed completers/i);
     await expect(page.locator('#evidence a[href$="impact/independent-evaluation/"]')).toHaveCount(1);
   });
 
@@ -157,7 +157,7 @@ test.describe('figures say what they measure', () => {
     const bar = page.locator('[data-promo]');
     const text = compact(await bar.locator('.promo-bar__long').textContent());
     expect(text).toBe('women offered a place were 10 percentage points more likely to be employed.'); // WP172 (owner decision 2026-11-27): the published study's figures (it was 10.3)
-    expect(compact(await bar.textContent())).not.toMatch(/Surveyed completers|78\.2%|48\.0%/);
+    expect(compact(await bar.textContent())).not.toMatch(/Surveyed completers|78\.3%|49\.2%/);
     expect(await texts(page, '[data-promo] a')).toEqual(['Impact Survey 2026']); // WP167 (owner answer of 2026-11-23)
   });
 });
@@ -215,8 +215,8 @@ test.describe('corporate offer pages carry the C7 trial band in its scoped form,
       expect(text).not.toMatch(/10\.3|Not Corporate Training/);
       expect(text.split('This trial evaluated WSDFM').length - 1, 'one TRIAL-SCOPE line').toBe(1);
       // the survey figures are stated once, in the band, under the youth-programs label
-      expect(text.split('78.2%').length - 1).toBe(1);
-      expect(compact(await page.locator('#proof-band').textContent())).toContain('From CodersTrust’s youth programs: Among surveyed completers, employment was 78.2% at the October 2026 survey, against 48.0% before training.');
+      expect(text.split('78.3%').length - 1).toBe(1);
+      expect(compact(await page.locator('#proof-band').textContent())).toContain('From CodersTrust’s youth programs: Among surveyed completers, employment was 78.3% at the December 2026 survey, against 49.2% before training.');
       await expect(page.locator('nav[aria-label="Broader Evidence from Our Youth Programs"]')).toHaveCount(0);
       expect(await texts(page, '#proof-band .proofband__links a')).toEqual(['The Randomized Trial', 'Impact Survey 2026']);
       const hrefs = await page.locator('#proof-band .proofband__links a').evaluateAll((els) => els.map((a) => a.getAttribute('href') ?? ''));

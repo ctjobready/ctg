@@ -289,7 +289,7 @@ test.describe('Chrome: menus, panels, emails and CTA labels (R7)', () => {
     expect(item('impact', 'Impact Overview').description).toBe('Headline results, each with its kind of evidence.');
     // the reviewer's "... by BIGD." would put an unexplained acronym in every page's menu (Home names BIGD nowhere, tests/wp35.spec.ts)
     expect(item('impact', 'Randomized Trial Results').description).toBe('An independent evaluation of CodersTrust’s WSDFM program.');
-    expect(item('impact', 'Impact Survey 2026').description).toBe('Employment and income among surveyed completers at the October 2026 survey.');
+    expect(item('impact', 'Impact Survey 2026').description).toBe('Employment and income among surveyed completers at the December 2026 survey.');
     expect(item('impact', 'Case Studies').description).toBe('Five programs across Kosovo, Albania and Bangladesh.');
     expect(item('impact', 'Global Reach').description).toBe('16 countries and territories where CodersTrust has worked.');
     expect(item('partner', 'Development Partners and NGOs').description).toBe('Youth employment results you can report.');

@@ -75,13 +75,13 @@ const TODAY = '2026-11-02';
 // F1, F2 Outcomes
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-test.describe('F1 Outcomes "Who Responded": the 48.0% is a share of surveyed completers', () => {
+test.describe('F1 Outcomes "Who Responded": the 49.2% is a share of surveyed completers', () => {
   // WP166-C (R4-20, owner approval of 21 November 2026, item 5): the "Nearly half …" sentence this item fixed is cut (the page's fourth 48.0%); the band opens on the register's respondent profile (OC-09), which stays about respondents.
-  test('the band opens on the respondent profile, and no sentence calls the completers’ 48.0% a share of respondents', () => {
+  test('the band opens on the respondent profile, and no sentence calls the completers’ 49.2% a share of respondents', () => {
     const t = rsec(OUTCOMES, 'respondents');
     expect(t).not.toContain('Nearly half of surveyed completers were employed before training');
     expect(t).not.toContain('Nearly half of respondents were employed before training');
-    expect(t).toContain('Who Responded Respondent profile: 85.0% hold a bachelor’s degree or higher;');
+    expect(t).toContain('Who Responded Respondent profile: 85.7% hold a bachelor’s degree or higher;');
   });
 });
 
@@ -90,7 +90,7 @@ test.describe('F2 Outcomes "Employment by Type": the rounding note', () => {
     const t = main(OUTCOMES);
     expect(count(t, 'Shares are rounded.')).toBe(1);
     const band = rsec(OUTCOMES, 'employment');
-    expect(band).toContain('Employment by Type, Before Training and at the October 2026 Survey');
+    expect(band).toContain('Employment by Type, Before Training and at the December 2026 Survey');
     expect(band).toContain('Shares are rounded.');
     // It is a sentence beside the by-type chart (a note under it), not in the table.
     expect(mainRaw(OUTCOMES)).toMatch(/class="pb__note[^"]*"[^>]*>Shares are rounded\.<\/p>/);
@@ -104,12 +104,12 @@ test.describe('F2 Outcomes "Employment by Type": the rounding note', () => {
 test.describe('F3 The public CSV: "published; base not available"', () => {
   const csvs = () => [readFileSync('public/data/outcomes-2026-aggregates.csv', 'utf8'), ...(existsSync(join(DIST_DIR, 'data/outcomes-2026-aggregates.csv')) ? [html('data/outcomes-2026-aggregates.csv')] : [])];
 
-  test('no row says "base not stated in the report"; the 43 rows without a stated base say "published; base not available"', () => {
+  test('no row says "base not stated in the report"; the 42 rows without a stated base say "published; base not available"', () => {
     const files = csvs();
     expect(files.length).toBe(2); // the source file and its built copy
     for (const csv of files) {
       expect(csv).not.toMatch(/not stated in the report/);
-      expect(count(csv, ',published; base not available\n')).toBe(43);
+      expect(count(csv, ',published; base not available\n')).toBe(42); // 261206C: 42 (the December edition no longer lists Comilla among the districts; it was 43)
     }
   });
 

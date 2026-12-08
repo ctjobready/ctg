@@ -1,14 +1,16 @@
 /**
  * Published survey aggregates for /impact/outcomes-2026/ and the downloadable CSV.
  *
- * Source: CodersTrust Impact Survey, October 2026 (surveyed completers; chart percentages from the Impact Report, edition 261014B).
+ * Source: CodersTrust Impact Survey, December 2026 (surveyed completers; chart percentages from the Impact Report, edition 261206C;
+ * register v1.32 of 8 December 2026 moved the page from the October 2026 edition, 261014B).
  * Headline figures live in the facts dataset (OC-01 … OC-09); this module holds the distributions behind the charts
  * and the headline shares the register publishes, so that every published percentage or median has a CSV row.
  *
- * Percentages only. The Impact Report states a base for four measures (331 paired completers, 286 paired income
- * answers, 172 completers who first earned during or after training, and 48 completers with no prior income, of whom 34
- * were earning); it does not state counts for any category, and none is reconstructed here. Where the report gives no
- * base (respondent profile, main income source, recommendation score, districts) the shares are shown without one.
+ * Percentages only. The percentages are the Impact Report's; the report prints no base, so the bases are the survey's own
+ * counts as the register records them (429 paired completers, 375 paired income answers, 222 completers who first earned
+ * during or after training, and 67 completers with no prior income, of whom 48 were earning). No count for any category is
+ * stated or reconstructed here. Where the register records no base (respondent profile, main income source, recommendation
+ * score, districts) the shares are shown without one.
  * Every percentage reproduces a register headline (checked in `assertConsistent` and `assertAgainstRegister`).
  *
  * Grouping: education categories are shown as grouped in the source; every district under 3.0% is combined into
@@ -20,13 +22,13 @@
  */
 /**
  * The page's dates, in one place (review round 14, n3). The source snapshot (the survey results) and the page's last content change are
- * different things: the first stays "October 2026"; the second is the date of the page's last editorial change and moves with it. The
- * page header ("Source snapshot: October 2026 · Last updated …"; WP36 made "Last updated" the site's one dating phrase) and the JSON-LD `dateModified` both read PAGE_LAST_REVIEWED,
- * so they cannot disagree. `datePublished` is the date the survey results were first published (the 7 October snapshot).
+ * different things: the first is "December 2026" (the edition the page reports); the second is the date of the page's last editorial change and moves with it. The
+ * page header ("Source snapshot: December 2026 · Last updated …"; WP36 made "Last updated" the site's one dating phrase) and the JSON-LD `dateModified` both read PAGE_LAST_REVIEWED,
+ * so they cannot disagree. `datePublished` is the date the page first published survey results (7 October 2026, from the October snapshot); it does not move with a new edition.
  */
-export const SOURCE_SNAPSHOT = 'October 2026';
+export const SOURCE_SNAPSHOT = 'December 2026';
 export const DATE_PUBLISHED = '2026-10-07';
-export const PAGE_LAST_REVIEWED = '2026-11-26'; // 26 November 2026 (WP170: the speed-to-earning heading reads "Most Surveyed New Earners Started Earning in Six Months or Less"). 21 November 2026 (WP166-C, the marketing-effectiveness review: the lead, the respondents band moved above How to Read This Survey, the hero link and the closing heading). 3 November 2026 (WP161-A, adversarial review A-06: "Download the Data" says shares are rounded to one decimal; A-05 and A-06 also reword the Dataset description). 2 November 2026 (WP157: the 48.0% is a share of surveyed completers, not of all respondents; the employment-by-type chart says its shares are rounded; the CSV says "base not available"). 1 November 2026 (WP147: the method line uses the survey's public name and the 58.7% tile says who the surveyed new earners are in plain words). 31 October 2026 (WP135: the closing line asks for two suitable times; the "On This Page" list gains the closing heading). 29 October 2026 (WP104: the 70.8% sentence is stated once, in Results in Brief). 21 October 2026: the survey figures moved to Impact Report 261014B (before: 15 October, when the page heading changed, WP41)
+export const PAGE_LAST_REVIEWED = '2026-12-08'; // 8 December 2026 (register v1.32: the page reports the December 2026 survey, Impact Report 261206C; the median individual change, OC-03c, is withdrawn). 26 November 2026 (WP170: the speed-to-earning heading reads "Most Surveyed New Earners Started Earning in Six Months or Less"). 21 November 2026 (WP166-C, the marketing-effectiveness review: the lead, the respondents band moved above How to Read This Survey, the hero link and the closing heading). 3 November 2026 (WP161-A, adversarial review A-06: "Download the Data" says shares are rounded to one decimal; A-05 and A-06 also reword the Dataset description). 2 November 2026 (WP157: the 48.0% is a share of surveyed completers, not of all respondents; the employment-by-type chart says its shares are rounded; the CSV says "base not available"). 1 November 2026 (WP147: the method line uses the survey's public name and the 58.7% tile says who the surveyed new earners are in plain words). 31 October 2026 (WP135: the closing line asks for two suitable times; the "On This Page" list gains the closing heading). 29 October 2026 (WP104: the 70.8% sentence is stated once, in Results in Brief). 21 October 2026: the survey figures moved to Impact Report 261014B (before: 15 October, when the page heading changed, WP41)
 
 export interface ShareCell {
   label: string;
@@ -42,7 +44,7 @@ export interface Dist {
 }
 
 const pct = (n: number, base: number) => Math.round((n / base) * 1000) / 10;
-/** Share of a stated count in a stated base (only used for the one stated count, 34 of 48). */
+/** Share of a stated count in a stated base (only used for the one stated count, 48 of 67). */
 export const percent = pct;
 
 /**
@@ -56,10 +58,10 @@ export const AGE: Dist = {
   id: 'OC-09-age',
   measure: 'Respondents by Age Group',
   cells: [
-    { label: '15–24', pct: 14.8 },
-    { label: '25–35', pct: 53.4 },
-    { label: '36–45', pct: 23.7 },
-    { label: '46 and Over', pct: 8.0 },
+    { label: '15–24', pct: 14.0 },
+    { label: '25–35', pct: 52.5 },
+    { label: '36–45', pct: 25.2 },
+    { label: '46 and Over', pct: 8.3 },
   ],
 };
 
@@ -68,10 +70,10 @@ export const EDUCATION: Dist = {
   id: 'OC-09-education',
   measure: 'Respondents by Highest Education',
   cells: [
-    { label: 'Higher Secondary Certificate (HSC) or Below', pct: 10.7 },
+    { label: 'Higher Secondary Certificate (HSC) or Below', pct: 10.0 },
     { label: 'Diploma', pct: 4.3 },
-    { label: 'Bachelor’s Degree', pct: 34.2 },
-    { label: 'Master’s Degree or Higher', pct: 50.8 },
+    { label: 'Bachelor’s Degree', pct: 34.4 },
+    { label: 'Master’s Degree or Higher', pct: 51.3 },
   ],
 };
 
@@ -84,10 +86,9 @@ export const DISTRICT_FOLD_BELOW = 3.0;
 export const OTHER_DISTRICTS = 'Other Districts';
 /** Districts at or above DISTRICT_FOLD_BELOW; the smaller ones are not listed anywhere. */
 const DISTRICT_SHARES: ShareCell[] = [
-  { label: 'Dhaka', pct: 37.0 },
-  { label: 'Chattogram', pct: 8.4 },
-  { label: 'Barishal', pct: 5.6 },
-  { label: 'Comilla', pct: 3.1 },
+  { label: 'Dhaka', pct: 38.4 },
+  { label: 'Chattogram', pct: 9.2 },
+  { label: 'Barishal', pct: 4.6 },
 ];
 const tenths = (p: number) => Math.round(p * 10);
 export const DISTRICTS: { id: string; measure: string; cells: ShareCell[] } = {
@@ -99,69 +100,69 @@ export const DISTRICTS: { id: string; measure: string; cells: ShareCell[] } = {
   ],
 };
 
-// ---- Employment by type (OC-04, stated base 331) ---------------------------------------------
-export const EMPLOYMENT_BASE = 331;
+// ---- Employment by type (OC-04, base 429) ---------------------------------------------
+export const EMPLOYMENT_BASE = 429;
 export const EMPLOYMENT_TYPES = [
-  { label: 'Salaried Employment', before: 39.0, after: 54.4 },
-  { label: 'Freelancing', before: 6.0, after: 13.6 },
-  { label: 'Business Ownership', before: 3.0, after: 10.3 },
+  { label: 'Salaried Employment', before: 40.8, after: 54.5 },
+  { label: 'Freelancing', before: 5.4, after: 14.2 },
+  { label: 'Business Ownership', before: 3.0, after: 9.6 },
 ];
-export const EMPLOYED = { before: 48.0, after: 78.2 };
+export const EMPLOYED = { before: 49.2, after: 78.3 };
 /** Share of those employed before training who reported they were no longer employed (OC-01). The report states no count for it. */
 export const EXIT = { share: 5.7 };
 
-// ---- Speed to earnings (OC-05, stated base 172; cumulative) ---------------------------------
-export const SPEED_BASE = 172;
+// ---- Speed to earnings (OC-05, base 222; cumulative) ---------------------------------
+export const SPEED_BASE = 222;
 export const SPEED: ShareCell[] = [
-  { label: 'During the Course', pct: 23.3 },
-  { label: 'By 3 Months', pct: 38.4 },
-  { label: 'By 6 Months', pct: 58.7 },
-  { label: 'By 12 Months', pct: 77.3 },
-  { label: 'By 2 Years', pct: 90.7 },
+  { label: 'During the Course', pct: 22.5 },
+  { label: 'By 3 Months', pct: 36.0 },
+  { label: 'By 6 Months', pct: 55.9 },
+  { label: 'By 12 Months', pct: 74.8 },
+  { label: 'By 2 Years', pct: 91.0 },
 ];
 
-// ---- Income direction (OC-03b, stated base 286) ---------------------------------------------
-export const INCOME_BASE = 286;
+// ---- Income direction (OC-03b, base 375) ---------------------------------------------
+export const INCOME_BASE = 375;
 export const INCOME_DIRECTION: ShareCell[] = [
-  { label: 'Increased', pct: 72.0 },
-  { label: 'Unchanged', pct: 22.0 },
+  { label: 'Increased', pct: 71.5 },
+  { label: 'Unchanged', pct: 22.7 },
   { label: 'Decreased', pct: 5.9 },
 ];
 
-// ---- Career outcomes (OC-08, stated base 331) ------------------------------------------------
+// ---- Career outcomes (OC-08, base 429) ------------------------------------------------
 export const CAREER: Dist = {
   id: 'OC-08',
   measure: 'Career and Education Outcomes Reported',
-  statedBase: 331,
+  statedBase: 429,
   cells: [
-    { label: 'Freelancing or Remote Job', pct: 18.4 },
-    { label: 'New Job', pct: 11.5 },
-    { label: 'Started a Business', pct: 6.9 },
-    { label: 'Better Position', pct: 6.3 },
-    { label: 'Higher Education', pct: 8.2 },
-    { label: 'Promotion', pct: 4.2 },
-    { label: 'Salary Increase', pct: 3.3 },
-    { label: 'Other or No Change', pct: 41.1 },
+    { label: 'Freelancing or Remote Job', pct: 18.2 },
+    { label: 'New Job', pct: 11.2 },
+    { label: 'Started a Business', pct: 7.5 },
+    { label: 'Better Position', pct: 5.8 },
+    { label: 'Higher Education', pct: 7.7 },
+    { label: 'Promotion', pct: 3.5 },
+    { label: 'Salary Increase', pct: 2.8 },
+    { label: 'Other or No Change', pct: 43.4 },
   ],
 };
 
 // ---- Main income source (OC-07; base not stated) --------------------------------------------
 /**
- * The Impact Report's chart shows foreign-client freelancing (6.9%) and a job abroad (4.6%) as two bars, as the published report does. Each
- * share is rounded on its own, so the two add to 11.5% while the report's summary of them is 11.6%; the summary is held as its own CSV row
- * (OC-07-summary) and the page states the combined share as "about 12%". The shares add to 100.0% (one-decimal rounding).
+ * The Impact Report's chart shows foreign-client freelancing (7.6%) and a job abroad (3.8%) as two bars, as the published report does. The
+ * two add to 11.4%, the report's summary of them; the summary is held as its own CSV row (OC-07-summary) and the page states the combined
+ * share as "about 11%". The shares add to 100.1% (one-decimal rounding).
  */
 export const SOURCE: Dist = {
   id: 'OC-07',
   measure: 'Main income source',
   cells: [
-    { label: 'Job in Bangladesh', pct: 49.1 },
-    { label: 'Own Business', pct: 11.3 },
-    { label: 'Freelancing in Bangladesh', pct: 6.1 },
-    { label: 'Freelancing for Foreign Clients', pct: 6.9 },
-    { label: 'Job Abroad', pct: 4.6 },
-    { label: 'Other', pct: 16.8 },
-    { label: 'No Current Income', pct: 5.2 },
+    { label: 'Job in Bangladesh', pct: 48.2 },
+    { label: 'Own Business', pct: 10.3 },
+    { label: 'Freelancing in Bangladesh', pct: 6.3 },
+    { label: 'Freelancing for Foreign Clients', pct: 7.6 },
+    { label: 'Job Abroad', pct: 3.8 },
+    { label: 'Other', pct: 16.5 },
+    { label: 'No Current Income', pct: 7.4 },
   ],
 };
 
@@ -170,28 +171,28 @@ export const SOURCE: Dist = {
  * The Impact Report publishes the share for each of the 11 scores and does not state the base, so only those published
  * shares are held. The below-3% fold is a district rule and is not applied here (review round 9, N6): the scale is
  * ordered, so every score from 0 to 10 is shown, as a percentage only. The shares are rounded to one decimal and add to
- * 100.1; scores of 7 or more add to 71.1, the same as the 71.1 headline.
+ * 99.8; scores of 7 or more add to 70.6, within rounding of the report's 70.7 headline.
  */
 export const RECOMMEND: { id: string; measure: string; cells: ShareCell[] } = {
   id: 'OC-06-recommend',
   measure: 'Recommendation score (0–10)',
   cells: [
-    { label: '0', pct: 5.3 },
-    { label: '1', pct: 1.8 },
-    { label: '2', pct: 0.7 },
-    { label: '3', pct: 1.8 },
-    { label: '4', pct: 2.8 },
-    { label: '5', pct: 11.3 },
-    { label: '6', pct: 5.3 },
-    { label: '7', pct: 9.5 },
-    { label: '8', pct: 13.0 },
-    { label: '9', pct: 5.6 },
-    { label: '10', pct: 43.0 },
+    { label: '0', pct: 4.8 },
+    { label: '1', pct: 1.9 },
+    { label: '2', pct: 0.8 },
+    { label: '3', pct: 1.3 },
+    { label: '4', pct: 2.7 },
+    { label: '5', pct: 10.2 },
+    { label: '6', pct: 7.5 },
+    { label: '7', pct: 9.9 },
+    { label: '8', pct: 13.7 },
+    { label: '9', pct: 5.9 },
+    { label: '10', pct: 41.1 },
   ],
 };
 
-// ---- No prior income (OC-02, stated: 34 of 48) ----------------------------------------------
-export const NO_PRIOR = { base: 48, earning: 34 };
+// ---- No prior income (OC-02: 48 of 67) ----------------------------------------------
+export const NO_PRIOR = { base: 67, earning: 48 };
 
 // ---- Headline shares the register publishes (OC-01 … OC-09) ----------------------------------
 /**
@@ -206,26 +207,26 @@ interface Headline {
   type: 'percent' | 'percentage_points' | 'percent_change';
   value: number;
   fact: string;
-  /** Stated base, where the report gives one. */
+  /** Base, where the register records one. */
   base?: number;
-  /** The wording the register states for this figure, where it is not the bare one-decimal share (e.g. "About 12%"). */
+  /** The wording the register states for this figure, where it is not the bare one-decimal share (e.g. "About 11%"). */
   registerText?: string;
 }
 const HEADLINES: Headline[] = [
-  { id: 'OC-01', measure: 'Net gain in employment, among surveyed completers', category: 'October 2026 survey vs. before training', type: 'percentage_points', value: 30.2, fact: 'OC-01', base: EMPLOYMENT_BASE },
-  { id: 'OC-03', measure: 'Change in median monthly income', category: 'October 2026 survey vs. before training', type: 'percent_change', value: 150, fact: 'OC-03' },
-  { id: 'OC-06-summary', measure: 'Learner experience, among responding completers', category: 'Rate instructors good or better', type: 'percent', value: 92.6, fact: 'OC-06' },
-  { id: 'OC-06-summary', measure: 'Learner experience, among responding completers', category: 'Rate their overall experience good or better', type: 'percent', value: 87.0, fact: 'OC-06' },
-  { id: 'OC-06-summary', measure: 'Learner experience, among responding completers', category: 'Recommendation score of 7 or more out of 10', type: 'percent', value: 71.1, fact: 'OC-06' },
-  { id: 'OC-07-summary', measure: 'Main income source, summary shares', category: 'Freelancing for foreign clients or a job abroad', type: 'percent', value: 11.6, fact: 'OC-07', registerText: 'About 12%' },
-  { id: 'OC-07-summary', measure: 'Main income source, summary shares', category: 'Work as the main income source', type: 'percent', value: 78.0, fact: 'OC-07' },
-  { id: 'OC-08-summary', measure: 'Career and education outcomes, summary shares', category: 'Report a specific career or education outcome', type: 'percent', value: 58.9, fact: 'OC-08', base: CAREER.statedBase },
-  { id: 'OC-08-summary', measure: 'Career and education outcomes, summary shares', category: 'Gained a new income source', type: 'percent', value: 36.9, fact: 'OC-08', base: CAREER.statedBase },
-  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Hold a bachelor’s degree or higher', type: 'percent', value: 85.0, fact: 'OC-09' },
-  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Aged 15–35', type: 'percent', value: 68.2, fact: 'OC-09' },
-  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Women', type: 'percent', value: 19.6, fact: 'OC-09' },
-  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Live outside Dhaka', type: 'percent', value: 63.0, fact: 'OC-09' },
-  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Rural', type: 'percent', value: 15.6, fact: 'OC-09' },
+  { id: 'OC-01', measure: 'Net gain in employment, among surveyed completers', category: 'December 2026 survey vs. before training', type: 'percentage_points', value: 29.1, fact: 'OC-01', base: EMPLOYMENT_BASE },
+  { id: 'OC-03', measure: 'Change in median monthly income', category: 'December 2026 survey vs. before training', type: 'percent_change', value: 200, fact: 'OC-03' },
+  { id: 'OC-06-summary', measure: 'Learner experience, among responding completers', category: 'Rate instructors good or better', type: 'percent', value: 91.7, fact: 'OC-06' },
+  { id: 'OC-06-summary', measure: 'Learner experience, among responding completers', category: 'Rate their overall experience good or better', type: 'percent', value: 87.1, fact: 'OC-06' },
+  { id: 'OC-06-summary', measure: 'Learner experience, among responding completers', category: 'Recommendation score of 7 or more out of 10', type: 'percent', value: 70.7, fact: 'OC-06' },
+  { id: 'OC-07-summary', measure: 'Main income source, summary shares', category: 'Freelancing for foreign clients or a job abroad', type: 'percent', value: 11.4, fact: 'OC-07', registerText: 'About 11%' },
+  { id: 'OC-07-summary', measure: 'Main income source, summary shares', category: 'Work as the main income source', type: 'percent', value: 76.1, fact: 'OC-07' },
+  { id: 'OC-08-summary', measure: 'Career and education outcomes, summary shares', category: 'Report a specific career or education outcome', type: 'percent', value: 56.6, fact: 'OC-08', base: CAREER.statedBase },
+  { id: 'OC-08-summary', measure: 'Career and education outcomes, summary shares', category: 'Gained a new income source', type: 'percent', value: 36.8, fact: 'OC-08', base: CAREER.statedBase },
+  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Hold a bachelor’s degree or higher', type: 'percent', value: 85.7, fact: 'OC-09' },
+  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Aged 15–35', type: 'percent', value: 66.5, fact: 'OC-09' },
+  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Women', type: 'percent', value: 19.3, fact: 'OC-09' },
+  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Live outside Dhaka', type: 'percent', value: 61.6, fact: 'OC-09' },
+  { id: 'OC-09-profile', measure: 'Respondent profile', category: 'Rural', type: 'percent', value: 14.0, fact: 'OC-09' },
 ];
 
 // ---- Consistency with the register ----------------------------------------------------------
@@ -241,29 +242,29 @@ export function assertConsistent(): void {
     must(near(sumTenths(d.cells), 1000, Math.ceil(d.cells.length / 2)), `${d.id} shares should add up to 100% within rounding (got ${sumTenths(d.cells) / 10})`);
   }
   must(near(sumTenths(INCOME_DIRECTION), 1000, 2), 'income direction shares should add up to 100% within rounding');
-  must(near(tenths(AGE.cells[0].pct) + tenths(AGE.cells[1].pct), 682), 'aged 15–35 should be 68.2%');
-  must(near(tenths(EDUCATION.cells[2].pct) + tenths(EDUCATION.cells[3].pct), 850), 'bachelor’s or higher should be 85.0%');
-  must(tenths(100) - tenths(DISTRICTS.cells[0].pct) === 630, 'outside Dhaka should be 63.0%');
-  must(EMPLOYED.before === 48 && EMPLOYED.after === 78.2, 'employment should be 48.0 → 78.2');
-  must(tenths(EMPLOYED.after) - tenths(EMPLOYED.before) === 302, 'net employment gain should be 30.2 percentage points');
-  must(EMPLOYMENT_TYPES[0].before === 39 && EMPLOYMENT_TYPES[0].after === 54.4, 'salaried should be 39.0 → 54.4');
-  must(EMPLOYMENT_TYPES[1].before === 6 && EMPLOYMENT_TYPES[1].after === 13.6, 'freelancing should be 6.0 → 13.6');
-  must(EMPLOYMENT_TYPES[2].before === 3 && EMPLOYMENT_TYPES[2].after === 10.3, 'business should be 3.0 → 10.3');
+  must(near(tenths(AGE.cells[0].pct) + tenths(AGE.cells[1].pct), 665), 'aged 15–35 should be 66.5%');
+  must(near(tenths(EDUCATION.cells[2].pct) + tenths(EDUCATION.cells[3].pct), 857), 'bachelor’s or higher should be 85.7%');
+  must(tenths(100) - tenths(DISTRICTS.cells[0].pct) === 616, 'outside Dhaka should be 61.6%');
+  must(EMPLOYED.before === 49.2 && EMPLOYED.after === 78.3, 'employment should be 49.2 → 78.3');
+  must(tenths(EMPLOYED.after) - tenths(EMPLOYED.before) === 291, 'net employment gain should be 29.1 percentage points');
+  must(EMPLOYMENT_TYPES[0].before === 40.8 && EMPLOYMENT_TYPES[0].after === 54.5, 'salaried should be 40.8 → 54.5');
+  must(EMPLOYMENT_TYPES[1].before === 5.4 && EMPLOYMENT_TYPES[1].after === 14.2, 'freelancing should be 5.4 → 14.2');
+  must(EMPLOYMENT_TYPES[2].before === 3 && EMPLOYMENT_TYPES[2].after === 9.6, 'business should be 3.0 → 9.6');
   must(EXIT.share === 5.7, 'exit share should be 5.7% of those employed before training');
-  must(SPEED[2].pct === 58.7 && SPEED[3].pct === 77.3 && SPEED[4].pct === 90.7 && SPEED[0].pct === 23.3, 'speed to earnings should match OC-05');
-  must(INCOME_DIRECTION[0].pct === 72 && INCOME_DIRECTION[1].pct === 22 && INCOME_DIRECTION[2].pct === 5.9, 'income direction should match OC-03b');
+  must(SPEED[2].pct === 55.9 && SPEED[3].pct === 74.8 && SPEED[4].pct === 91 && SPEED[0].pct === 22.5 && SPEED[1].pct === 36, 'speed to earnings should match OC-05');
+  must(INCOME_DIRECTION[0].pct === 71.5 && INCOME_DIRECTION[1].pct === 22.7 && INCOME_DIRECTION[2].pct === 5.9, 'income direction should match OC-03b');
   // Recommendation score: all eleven scores, in order, as published shares.
   const scores = RECOMMEND.cells;
   must(scores.length === 11 && scores.every((c, i) => c.label === String(i)), 'the recommendation-score distribution must show every score from 0 to 10, in order (no fold, no merged buckets)');
-  must(near(sumTenths(scores.slice(7)), 711, Math.ceil(scores.slice(7).length / 2)), 'scores of 7+ should be 71.1% within rounding');
-  must(pct(NO_PRIOR.earning, NO_PRIOR.base) === 70.8, 'no-prior-income earners should be 70.8%');
-  // Work as the main income source is the first five cells (78.0% summed from the one-decimal shares).
-  must(near(sumTenths(SOURCE.cells.slice(0, 5)), 780), 'work as main income source should be 78.0% within rounding');
-  must(SOURCE.cells[3].pct === 6.9 && SOURCE.cells[4].pct === 4.6, 'foreign-client freelancing (6.9) and job abroad (4.6) should be separate cells');
-  must(near(tenths(SOURCE.cells[3].pct) + tenths(SOURCE.cells[4].pct), 120, 5), 'foreign-client freelancing plus job abroad should round to about 12%');
+  must(near(sumTenths(scores.slice(7)), 707, Math.ceil(scores.slice(7).length / 2)), 'scores of 7+ should be 70.7% within rounding');
+  must(pct(NO_PRIOR.earning, NO_PRIOR.base) === 71.6, 'no-prior-income earners should be 71.6%');
+  // Work as the main income source is the first five cells (76.1% in the report; 76.2% summed from the one-decimal shares).
+  must(near(sumTenths(SOURCE.cells.slice(0, 5)), 761), 'work as main income source should be 76.1% within rounding');
+  must(SOURCE.cells[3].pct === 7.6 && SOURCE.cells[4].pct === 3.8, 'foreign-client freelancing (7.6) and job abroad (3.8) should be separate cells');
+  must(near(tenths(SOURCE.cells[3].pct) + tenths(SOURCE.cells[4].pct), 110, 5), 'foreign-client freelancing plus job abroad should round to about 11%');
   must(near(sumTenths(SOURCE.cells), 1000, 2), 'main income source shares should add to 99.9–100.1% within one-decimal rounding');
-  must(near(1000 - tenths(CAREER.cells[7].pct), 589), 'specific career or education outcome should be 58.9%');
-  must(near(tenths(CAREER.cells[0].pct) + tenths(CAREER.cells[1].pct) + tenths(CAREER.cells[2].pct), 369), 'new income source should be 36.9%');
+  must(near(1000 - tenths(CAREER.cells[7].pct), 566), 'specific career or education outcome should be 56.6%');
+  must(near(tenths(CAREER.cells[0].pct) + tenths(CAREER.cells[1].pct) + tenths(CAREER.cells[2].pct), 368), 'new income source should be 36.8%');
   must(DISTRICTS.cells.every((c) => c.label === OTHER_DISTRICTS || c.pct >= DISTRICT_FOLD_BELOW), `every district under ${DISTRICT_FOLD_BELOW}% must be combined into "${OTHER_DISTRICTS}"`);
   must(DISTRICTS.cells[DISTRICTS.cells.length - 1].label === OTHER_DISTRICTS, '"Other Districts" should come last');
 }
@@ -271,13 +272,13 @@ export function assertConsistent(): void {
 /** Checks the data against the register text it publishes: every headline share must appear in its fact, and so must each chart's key figures. */
 export function assertAgainstRegister(factText: (id: string) => string): void {
   const has = (id: string, figure: string) => must(factText(id).includes(figure), `register entry ${id} does not contain "${figure}"`);
-  for (const h of HEADLINES) has(h.fact, h.registerText ?? (h.type === 'percentage_points' ? `${h.value.toFixed(1)} percentage-point` : h.type === 'percent_change' ? `${(100 + h.value) / 100}×` : `${h.value.toFixed(1)}%`));
+  for (const h of HEADLINES) has(h.fact, h.registerText ?? (h.type === 'percentage_points' ? `${h.value.toFixed(1)} percentage-point` : h.type === 'percent_change' ? `${((100 + h.value) / 100).toFixed(1)}×` : `${h.value.toFixed(1)}%`));
   for (const v of [EMPLOYED.before, EMPLOYED.after]) has('OC-01', `${v.toFixed(1)}%`);
   for (const t of EMPLOYMENT_TYPES) for (const v of [t.before, t.after]) has('OC-04', `${v.toFixed(1)}%`);
   for (const c of INCOME_DIRECTION) has('OC-03b', `${c.pct.toFixed(1)}%`);
   for (const i of [0, 2, 3, 4]) has('OC-05', `${SPEED[i].pct.toFixed(1)}%`);
   has('OC-02', `${pct(NO_PRIOR.earning, NO_PRIOR.base).toFixed(1)}%`);
-  has('OC-07', 'About 12%');
+  has('OC-07', 'About 11%');
   has('OC-01', `${EXIT.share.toFixed(1)}%`);
 }
 
@@ -312,19 +313,18 @@ function recs(): Rec[] {
   };
   const emp = 'Employed, among surveyed completers';
   out.push(pctRec('OC-01', emp, 'Before Training', EMPLOYED.before, EMPLOYMENT_BASE));
-  out.push(pctRec('OC-01', emp, 'At the October 2026 survey', EMPLOYED.after, EMPLOYMENT_BASE));
+  out.push(pctRec('OC-01', emp, 'At the December 2026 survey', EMPLOYED.after, EMPLOYMENT_BASE));
   out.push(pctRec('OC-01', 'Employed before training who reported no longer being employed', 'Share of those employed before training', EXIT.share));
-  const none = 'Completers (2014–2023) with no income before training who were earning at the October 2026 survey';
+  const none = 'Completers (2014–2023) with no income before training who were earning at the December 2026 survey';
   out.push(pctRec('OC-02', none, 'Earning', pct(NO_PRIOR.earning, NO_PRIOR.base), NO_PRIOR.base));
   out.push(pctRec('OC-02', none, 'Not Earning', pct(NO_PRIOR.base - NO_PRIOR.earning, NO_PRIOR.base), NO_PRIOR.base));
-  out.push({ id: 'OC-03', measure: 'Median monthly income (USD)', category: 'Before Training', type: 'median_usd', value: '98', base: INCOME_BASE });
-  out.push({ id: 'OC-03', measure: 'Median monthly income (USD)', category: 'At the October 2026 survey', type: 'median_usd', value: '245', base: INCOME_BASE });
+  out.push({ id: 'OC-03', measure: 'Median monthly income (USD)', category: 'Before Training', type: 'median_usd', value: '82', base: INCOME_BASE });
+  out.push({ id: 'OC-03', measure: 'Median monthly income (USD)', category: 'At the December 2026 survey', type: 'median_usd', value: '245', base: INCOME_BASE });
   for (const c of INCOME_DIRECTION) out.push(pctRec('OC-03b', 'Direction of monthly income change', c.label, c.pct, INCOME_BASE));
-  out.push({ id: 'OC-03c', measure: 'Median individual change in monthly income (USD)', category: 'Median change', type: 'median_usd', value: '82', base: INCOME_BASE });
   for (const t of EMPLOYMENT_TYPES) {
     const m = 'Employment by type, among surveyed completers';
     out.push(pctRec('OC-04', m, `${t.label}, before training`, t.before, EMPLOYMENT_BASE));
-    out.push(pctRec('OC-04', m, `${t.label}, at the October 2026 survey`, t.after, EMPLOYMENT_BASE));
+    out.push(pctRec('OC-04', m, `${t.label}, at the December 2026 survey`, t.after, EMPLOYMENT_BASE));
   }
   // WP46 (cycle-22 review, owner answer 2026-10-15): the months are counted from the end of the course. WP48 (cycle-23 review): the shares are cumulative and include the completers who first earned during the course (OC-05: "had started earning by six months after finishing it").
   for (const c of SPEED) out.push(pctRec('OC-05', 'Cumulative share of completers who first earned during or after training and had started earning by each point, with months counted from the end of the course and including earnings during the course (timing only)', c.label, c.pct, SPEED_BASE));

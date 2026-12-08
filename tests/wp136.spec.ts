@@ -48,14 +48,14 @@ test('Polish 4: Outcomes 2026 "How Fast Earnings Started" uses the defined term 
   const raw = html(rel);
   const t = main(rel);
   expect(t).toContain(
-    'Surveyed new earners are the completers who first earned during or after training. Among the 172 surveyed new earners: 23.3% first earned during the course; 58.7% had started earning by six months after finishing it; 77.3% by a year; 90.7% by two years (cumulative).',
+    'Surveyed new earners are the completers who first earned during or after training. Among the 222 surveyed new earners: 22.5% first earned during the course; 36.0% by three months after finishing it; 55.9% had started earning by six months after finishing it; 74.8% by a year; 91.0% by two years (cumulative).',
   );
-  expect(t).not.toContain('Among the 172 surveyed completers who first earned during or after training');
+  expect(t).not.toContain('Among the 222 surveyed completers who first earned during or after training');
   expect(/<p[^>]*data-fact="OC-05"[^>]*>\s*<span[^>]*data-fact="OC-05"/.test(raw), 'the sentence keeps its OC-05 markers').toBe(true);
 });
 
 test('Polish 4 (guard): the register’s OC-05 text, and Home’s survey slide built from it, are unchanged', () => {
-  expect(main('index.html')).toContain('Of the 172 surveyed completers who first earned during or after training, 58.7% had started earning by six months after finishing the course.');
+  expect(main('index.html')).toContain('Of the 222 surveyed completers who first earned during or after training, 55.9% had started earning by six months after finishing the course.');
 });
 
 test('Polish 5: Universities "The National University Partnership" has two cards and a lead that reads for two', () => {

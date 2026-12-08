@@ -172,8 +172,8 @@ test.describe('2 The NYNJMSDC award stays in Aziz Ahmad’s bio', () => {
 test.describe('3 XHigh Polish', () => {
   test('Outcomes: the method line uses the public survey name', () => {
     const text = main(OUTCOMES);
-    expect(text).toContain('Survey. Impact Survey 2026: an online alumni survey, fielded in October 2026.');
-    expect(text).not.toContain('CodersTrust Impact Survey, October 2026');
+    expect(text).toContain('Survey. Impact Survey 2026: an online alumni survey; the figures are from its December 2026 data (Impact Report 261206C).');
+    expect(text).not.toContain('CodersTrust Impact Survey, December 2026');
   });
 
   test('Outcomes: "surveyed new earners" is defined before it is used (Results in Brief says it in plain words)', () => {
@@ -185,7 +185,7 @@ test.describe('3 XHigh Polish', () => {
     expect(first).toBeLessThan(definition);
     expect(text.slice(first, definition)).toMatch(/^Surveyed New Earners Started Earning in Six Months or Less/i);
     expect(text.toLowerCase().indexOf('surveyed new earners', first + 1)).toBeGreaterThan(0);
-    expect(text).toContain('of the 172 surveyed completers who first earned during or after training had started earning by six months after finishing the course (October 2026 survey)');
+    expect(text).toContain('of the 222 surveyed completers who first earned during or after training had started earning by six months after finishing the course (December 2026 survey)');
   });
 
   test('Employers: the FAQ answer states the needs assessment and stops repeating the Hire Talent band', () => {

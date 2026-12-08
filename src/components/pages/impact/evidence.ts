@@ -3,7 +3,7 @@ import { fact } from '../../../data/facts';
 /**
  * Evidence types for the Impact pages (WP24b). A proof figure is one of four kinds, and the kind follows from the register entry's id:
  *  - RC-*  the BIGD randomized trial of CodersTrust’s WSDFM program  → Randomized Trial
- *  - OC-*  the CodersTrust Impact Survey, October 2026                  → Surveyed Completers
+ *  - OC-*  the CodersTrust Impact Survey, December 2026                  → Surveyed Completers
  *  - PR-*  a program's own records (WSDFM, Kosovo, UNDP YES, Her Power) → Program Record
  *  - ST-*  one learner's own account                                    → Individual Story
  * Reach and scale facts (SC-*, GV-*) are not proof of outcomes and carry no evidence type; they take a StatusTag (Delivered, Target) instead. The one exception is the contract-scope figure

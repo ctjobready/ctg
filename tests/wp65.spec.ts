@@ -274,7 +274,7 @@ test.describe('Item 6 (Gemini, Kimi, Sonnet): polish', () => {
     await open(page, IMPACT);
     const cells = await texts(page, '#evidence-ladder tbody td[data-label="What It Does Not Show"]');
     expect(cells).toHaveLength(4);
-    expect(cells.filter((c) => /^[A-Z][a-z]+:/.test(c))).toEqual(['Cause: respondents are not a random sample and may over-represent successful learners. 19.6% are women.']);
+    expect(cells.filter((c) => /^[A-Z][a-z]+:/.test(c))).toEqual(['Cause: respondents are not a random sample and may over-represent successful learners. 19.3% are women.']);
     expect(cells.filter((c) => /^Cause:/.test(c))).toHaveLength(1);
   });
 

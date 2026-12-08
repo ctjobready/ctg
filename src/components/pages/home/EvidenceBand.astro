@@ -22,7 +22,7 @@ interface Props {
   lead?: string;
   /** Trial tiles, under their own heading ("From the Randomized Trial"); may be empty (the Programs hub states the trial as one line, `trialLine`). */
   statIds: string[];
-  /** Survey tiles, under their own heading ("From the October 2026 Survey"), apart from the trial (WP17, item 4). */
+  /** Survey tiles, under their own heading ("From the December 2026 Survey"), apart from the trial (WP17, item 4). */
   surveyStatIds?: string[];
   /**
    * Which chart the band carries. `survey` (default): the before/after employment of surveyed completers, from `chartId` (OC-01).
@@ -152,7 +152,7 @@ const chartHeading = chartTitle ?? (trial ? 'Employment at Follow-Up (Novemberâ€
               <BeforeAfter
                 title={chartHeading}
                 before={{ label: 'Before', value: before, caption: 'Before Training' }}
-                after={{ label: 'October 2026 Survey', value: after, caption: 'Surveyed Completers' }}
+                after={{ label: 'December 2026 Survey', value: after, caption: 'Surveyed Completers' }}
                 delta={delta}
                 unit={unit}
                 tone="dark"
@@ -167,7 +167,7 @@ const chartHeading = chartTitle ?? (trial ? 'Employment at Follow-Up (Novemberâ€
   {
     surveyStats.length > 0 && (
       <div class="eb__survey" data-reveal>
-        <h3 class="eb__sub t-heading-l">From the October 2026 Survey</h3>
+        <h3 class="eb__sub t-heading-l">From the December 2026 Survey</h3>
         <div class="eb__stats eb__stats--survey">
           {surveyStats.map((s, i) => (
             <div class="eb__stat" data-fact={s.id}>

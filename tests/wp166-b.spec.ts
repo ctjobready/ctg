@@ -126,7 +126,7 @@ test.describe('WP166-B programs: YouthWIDE', () => {
     expect(band).toContain('+38%'); // WP172 (owner decision 2026-11-27): the published study's figures (it was the 2022 report's +41%)
     expect(band).not.toContain('+41%');
     expect(band).toContain(fact('RC-01').stat!.label);
-    expect(band).toContain('median monthly income among surveyed completers at the October 2026 survey');
+    expect(band).toContain('median monthly income among surveyed completers at the December 2026 survey');
   });
   test('the glance keeps its settled order and the full aim (R2-10 not applied: WP30d, WP105); no delivery-model sentence in the glance', () => {
     const glance = byId(P, 'program-glance');
@@ -197,7 +197,7 @@ test.describe('WP166-B programs: JobReady@Campus', () => {
     const f = bandText(P, 'faq');
     expect(f).toContain('How Do You Prove Outcomes? We plan a baseline at enrollment, follow-up surveys at 3, 6 and 12 months and monthly reports for every cohort');
     expect(f).not.toContain('Offer letters document job offers');
-    expect(f).toContain('Has CodersTrust Worked with Degree Holders Before? Yes. Among alumni of CodersTrust’s programs who answered the October 2026 survey, 85.0% hold a bachelor’s degree or higher.');
+    expect(f).toContain('Has CodersTrust Worked with Degree Holders Before? Yes. Among alumni of CodersTrust’s programs who answered the December 2026 survey, 85.7% hold a bachelor’s degree or higher.');
     expect(f).not.toContain('Who Is JobReady@Campus For?');
     expect(f).toContain('What Does Our Institution Need to Provide? Campus labs to serve as blended-learning centers and faculty members to act as coordinators. The labs run with CodersTrust-trained facilitators.');
   });

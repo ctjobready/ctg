@@ -82,8 +82,8 @@ test.describe('paid-work pathways comparison (OC-04): the Impact Survey 2026 pag
     });
   }
 
-  test('the survey page keeps the three pathways, before training and at the October 2026 survey (OC-04)', async ({ page }) => {
-    const m = /salaried employment rose from ([\d.]+%) before training to ([\d.]+%) at the October 2026 survey, freelancing from ([\d.]+%) to ([\d.]+%)(?: \([\d.]+×\))? and business ownership from ([\d.]+%) to ([\d.]+%)/.exec(fact('OC-04').text)!;
+  test('the survey page keeps the three pathways, before training and at the December 2026 survey (OC-04)', async ({ page }) => {
+    const m = /salaried employment rose from ([\d.]+%) before training to ([\d.]+%) at the December 2026 survey, freelancing from ([\d.]+%) to ([\d.]+%)(?: \([\d.]+×\))? and business ownership from ([\d.]+%) to ([\d.]+%)/.exec(fact('OC-04').text)!;
     await open(page, 'impact/outcomes-2026/');
     const text = compact(await page.locator('main').textContent());
     for (const share of [m[1], m[2], m[3], m[4], m[5], m[6]]) expect(text, share).toContain(share);

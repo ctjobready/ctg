@@ -369,23 +369,23 @@ test.describe('Item 5: CodersTrust’s WSDFM program, not "predecessor program"'
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Item 6: the survey profile describes all responding alumni
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test.describe('Item 6: 85.0%, 68.2% and 19.6% describe all responding alumni, not completers', () => {
-  test('FAQ Q13 and the JobReady@Campus FAQ label the profile as the alumni who answered; the 48.0% keeps "completers"', async ({ page }) => {
+test.describe('Item 6: 85.7%, 66.5% and 19.3% describe all responding alumni, not completers', () => {
+  test('FAQ Q13 and the JobReady@Campus FAQ label the profile as the alumni who answered; the 49.2% keeps "completers"', async ({ page }) => {
     expect(faqs.find((f) => f.id === 'Q13')?.a).toBe(
-      'Mostly university graduates from across Bangladesh, some of them already working before training. Among alumni who answered the October 2026 survey, 85.0% hold a bachelor’s degree or higher, 68.2% were aged 15–35 and 63.0% live outside Dhaka, across 58 of the country’s 64 districts. Among surveyed completers, 48.0% were working before training.',
+      'Mostly university graduates from across Bangladesh, some of them already working before training. Among alumni who answered the December 2026 survey, 85.7% hold a bachelor’s degree or higher, 66.5% were aged 15–35 and 61.6% live outside Dhaka, across 60 of the country’s 64 districts. Among surveyed completers, 49.2% were working before training.',
     );
     await open(page, 'programs/jobready-campus/');
     // WP166-B (marketing review R2): the question is "Has CodersTrust Worked with Degree Holders Before?" and the answer opens "Yes." (it was "Who Is JobReady@Campus For?", opening "Students and degree holders at universities and colleges.")
     const answer = page.locator('#faq details', { hasText: 'Has CodersTrust Worked with Degree Holders Before?' }).locator('p');
-    expect(compact(await answer.textContent())).toBe('Yes. Among alumni of CodersTrust’s programs who answered the October 2026 survey, 85.0% hold a bachelor’s degree or higher.');
+    expect(compact(await answer.textContent())).toBe('Yes. Among alumni of CodersTrust’s programs who answered the December 2026 survey, 85.7% hold a bachelor’s degree or higher.');
   });
 
   test('the two FitBrief lines say the outcomes are the completers’ and the districts are the responding alumni’s', () => {
-    expect(source('src/components/pages/impact/FitBrief.astro')).toContain('<dd>Descriptive outcomes among surveyed completers; the alumni who responded live across 58 of 64 districts.</dd>');
+    expect(source('src/components/pages/impact/FitBrief.astro')).toContain('<dd>Descriptive outcomes among surveyed completers; the alumni who responded live across 60 of 64 districts.</dd>');
     expect(source('src/components/pages/partners/FitBrief.astro')).toContain('<dd>Descriptive outcomes among surveyed completers; the alumni who responded live across {districts}.</dd>');
   });
 
-  test('no sentence on a built page that gives 85.0%, 68.2% or 19.6% calls the people "surveyed completers" or "completers"', () => {
+  test('no sentence on a built page that gives 85.7%, 66.5% or 19.3% calls the people "surveyed completers" or "completers"', () => {
     const offenders: string[] = [];
     // WP166-C: the text is read block by block (a heading, paragraph, list item or cell ends a sentence), so a chart caption without a closing period ("… Among Surveyed Completers … Scores of 7 or higher: 82.5%")
     // is not read as one sentence with the next band's opening ("Who Responded" now follows the recommendation chart on /impact/outcomes-2026/)

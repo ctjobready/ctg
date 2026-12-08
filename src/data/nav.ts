@@ -152,7 +152,7 @@ export const navGroups: NavGroup[] = [
       // The reviewer's trial line ended "... by BIGD."; the menu is on every page, and the settled rule is that an acronym is spelled out where a page first names it and Home names BIGD nowhere (WP35, tests/wp35.spec.ts), so it stops at the program.
       { label: 'Impact Overview', href: '/impact/', description: 'Headline results, each with its kind of evidence.' },
       { label: 'Randomized Trial Results', href: '/impact/independent-evaluation/', description: 'An independent evaluation of CodersTrust’s WSDFM program.' },
-      { label: 'Impact Survey 2026', href: '/impact/outcomes-2026/', description: 'Employment and income among surveyed completers at the October 2026 survey.' },
+      { label: 'Impact Survey 2026', href: '/impact/outcomes-2026/', description: 'Employment and income among surveyed completers at the December 2026 survey.' },
       { label: 'Case Studies', href: '/impact/case-studies/', description: 'Five programs across Kosovo, Albania and Bangladesh.' },
       { label: 'Success Stories', href: '/impact/stories/', description: 'Individual learner stories and outcomes.' },
       { label: 'Global Reach', href: '/impact/global-reach/', description: `${stat('SC-03').value} ${stat('SC-03').label}.`, factIds: ['SC-03'] },

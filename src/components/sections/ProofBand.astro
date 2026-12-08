@@ -64,7 +64,7 @@ const rank = (id: string) => (id === 'RC-02' ? 0 : id.startsWith('RC-') ? 1 : 2)
 const leading = statIds.filter((s) => !s.startsWith('OC-')).sort((a, b) => rank(a) - rank(b));
 const survey = statIds.filter((s) => s.startsWith('OC-'));
 // One-line lead-in for the survey chart, built from the chart fact (figures are not typed here).
-const chartLead = `Among surveyed completers, employment was ${cf.stat?.value} at the October 2026 survey, against ${cf.stat?.from} before training.`;
+const chartLead = `Among surveyed completers, employment was ${cf.stat?.value} at the December 2026 survey, against ${cf.stat?.from} before training.`;
 ---
 
 <Section id={id} tone="klein" aria-labelledby={`${id}-h`}>
@@ -100,7 +100,7 @@ const chartLead = `Among surveyed completers, employment was ${cf.stat?.value} a
       <BeforeAfter
         title={chartTitle}
         before={{ label: 'Before', value: before, caption: 'Before Training' }}
-        after={{ label: 'October 2026 Survey', value: after, caption: 'Surveyed Completers' }}
+        after={{ label: 'December 2026 Survey', value: after, caption: 'Surveyed Completers' }}
         unit={unit}
         tone="dark"
       />

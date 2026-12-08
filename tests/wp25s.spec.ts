@@ -99,8 +99,8 @@ test.describe('Impact', () => {
   test('the survey reads as two readings, not as a rise', async ({ page }) => {
     await open(page, 'impact/');
     const text = await main(page);
-    expect(text).toContain('employment was 48.0% before training and 78.2% at the October 2026 survey');
-    expect(text).not.toMatch(/employment rose from 48\.0%/);
+    expect(text).toContain('employment was 49.2% before training and 78.3% at the December 2026 survey');
+    expect(text).not.toMatch(/employment rose from 49\.2%/);
   });
 });
 
@@ -168,8 +168,8 @@ test.describe('Programs', () => {
   test('Work states the youth programs’ survey figure once, labelled as theirs, under the trial and its relevance line; the two evidence links follow', async ({ page }) => {
     await open(page, 'programs/jobready-work/');
     const text = compact(await main(page));
-    expect(text.split('78.2%').length - 1).toBe(1);
-    expect(text).toContain('From CodersTrust’s youth programs: Among surveyed completers, employment was 78.2%');
+    expect(text.split('78.3%').length - 1).toBe(1);
+    expect(text).toContain('From CodersTrust’s youth programs: Among surveyed completers, employment was 78.3%');
     await expect(page.locator('#proof-band [data-trial-scope]')).toHaveText('This trial evaluated WSDFM training for women in Bangladesh, not JobReady@Work.');
     await expect(page.locator('#offer-evidence')).toHaveCount(0);
     await expect(page.locator('#proof-band .proofband__links a')).toHaveText(['The Randomized Trial', 'Impact Survey 2026']);

@@ -54,8 +54,8 @@
 //   - WP165 (owner request of 5 November 2026): the essay element (<div data-repost-body>) of a /blog/<post>/ page is Aziz Ahmad's text as published on
 //     Substack, so that element alone is left out of the number guard, the archive-only wording and the copy conventions, as the archived /news/<post>/
 //     posts are; the rest of the page and every other check are unchanged ("withoutRepostBody" below). Negative self-tests below.
-//   - survey edition pin: the survey figures are those of ONE Impact Report edition (SURVEY_EDITION, Impact Report 261014B). The OC-* facts (text, stat value, numeric, before-training figure, label, detail and glance
-//     lines) and every row of the published survey CSV (outcomes-data.ts: chart cells, headline rows, bases) must state that edition's figures and none of the previous edition's (261007A); a fact field,
+//   - survey edition pin: the survey figures are those of ONE Impact Report edition (SURVEY_EDITION, Impact Report 261206C). The OC-* facts (text, stat value, numeric, before-training figure, label, detail and glance
+//     lines) and every row of the published survey CSV (outcomes-data.ts: chart cells, headline rows, bases) must state that edition's figures and none of the previous edition's (261014B); a fact field,
 //     a stat.numeric or a CSV row that disagrees fails as a "dataset:" problem naming it and the value it should have, and a survey fact or CSV row the pin does not list fails too. Negative self-tests below.
 //   - report CTA: while REPORT_EDITION_READY (src/lib/site.ts) is false, no "Request the Impact Report" button, link or mailto
 //     subject may appear on any page
@@ -801,49 +801,48 @@ function numberGuardPage(path, html, allow = []) {
  * and surveyEditionProblems() holds the dataset to them, so a figure left behind from the previous edition fails the build, naming the fact (or CSV row) and the value it should have.
  * A new edition changes this block, src/data/facts.ts and outcomes-data.ts together. The self-tests below run the same function on fixtures built from these tables.
  */
-const SURVEY_EDITION = 'Impact Report 261014B';
-const SURVEY_PREVIOUS_EDITION = 'Impact Report 261007A';
+const SURVEY_EDITION = 'Impact Report 261206C';
+const SURVEY_PREVIOUS_EDITION = 'Impact Report 261014B';
 // What each OC fact states in that edition. `want`: the figures each field of the fact must carry (a field is a path into the fact: text, stat.value, stat.from, stat.label, stat.detail,
 // stat.glance.label, stat.glance.note); `numeric`: stat.numeric; `stale`: the previous edition's figures, which no field of the fact may still carry (a figure that did not change is not listed).
 const SURVEY_FACTS = {
-  'OC-01': { want: { text: ['48.0%', '78.2%', '+30.2 percentage-point'], 'stat.value': ['78.2%'], 'stat.from': ['48.0%'], 'stat.label': ['48.0%'], 'stat.detail': ['5.7%'], 'stat.glance.note': ['48.0%'] }, numeric: 78.2, stale: ['47.4%', '77.9%', '30.5', '5.9%'] },
-  'OC-02': { want: { text: ['70.8%', '34 of 48'], 'stat.value': ['70.8%'], 'stat.label': ['34 of 48'] }, numeric: 70.8, stale: ['72.3%', '34 of 47'] },
-  'OC-03': { want: { text: ['$98', '$245', '(2.5×)'], 'stat.value': ['$245'], 'stat.from': ['$98'], 'stat.label': ['$98'], 'stat.glance.note': ['$98'] }, numeric: 245, stale: ['$82', 'about 3×'] },
-  'OC-03b': { want: { text: ['72.0%', '22.0%', '5.9%'], 'stat.value': ['72.0%'] }, numeric: 72, stale: ['72.2%', '5.8%'] },
-  'OC-03c': { want: { text: ['+$82'], 'stat.value': ['+$82'] }, numeric: 82, stale: [] },
-  'OC-04': { want: { text: ['39.0%', '54.4%', '6.0%', '13.6%', '(2.3×)', '3.0%', '10.3%', '(3.4×)'], 'stat.value': ['13.6%'], 'stat.from': ['6.0%'], 'stat.label': ['6.0%'], 'stat.glance.label': ['6.0%'], 'stat.glance.note': ['3.0%', '10.3%'] }, numeric: 13.6, stale: ['38.3%', '53.3%', '6.2%', '14.0%', '2.8%', '10.6%', '3.8×'] },
-  // WP168-B (marketing review R4-18, owner approval of 24 November 2026): OC-05's glance tile splits its label and note, so the 23.3% is held in the note.
-  'OC-05': { want: { text: ['172', '23.3%', '58.7%', '77.3%', '90.7%'], 'stat.value': ['58.7%'], 'stat.label': ['172'], 'stat.glance.label': ['172'], 'stat.glance.note': ['23.3%'] }, numeric: 58.7, stale: ['170', '23.5%', '58.8%', '77.1%', '90.6%'] },
-  'OC-06': { want: { text: ['92.6%', '87.0%', '71.1%'], 'stat.value': ['92.6%'] }, numeric: 92.6, stale: ['92.7%', '86.9%', '71.6%'] },
-  'OC-07': { want: { text: ['About 12%', '78.0%'], 'stat.value': ['About 12%'] }, numeric: 12, stale: [] },
-  'OC-08': { want: { text: ['58.9%', '36.9%'], 'stat.value': ['58.9%'] }, numeric: 58.9, stale: ['59.5%', '37.4%'] },
-  'OC-09': { want: { text: ['85.0%', '68.2%', '19.6%', '63.0%', '58 of 64 districts', '15.6%'], 'stat.value': ['85.0%'] }, numeric: 85, stale: ['84.6%', '68.7%', '19.9%', '62.9%', '16.0%'] },
+  'OC-01': { want: { text: ['49.2%', '78.3%', '+29.1 percentage-point'], 'stat.value': ['78.3%'], 'stat.from': ['49.2%'], 'stat.label': ['49.2%'], 'stat.detail': ['5.7%'], 'stat.glance.note': ['49.2%'] }, numeric: 78.3, stale: ['48.0%', '78.2%', '30.2'] },
+  'OC-02': { want: { text: ['71.6%', '48 of 67'], 'stat.value': ['71.6%'], 'stat.label': ['48 of 67'] }, numeric: 71.6, stale: ['70.8%', '34 of 48'] },
+  'OC-03': { want: { text: ['$82', '$245', '(3.0×)'], 'stat.value': ['$245'], 'stat.from': ['$82'], 'stat.label': ['$82'], 'stat.glance.note': ['$82'] }, numeric: 245, stale: ['$98', '2.5×'] },
+  'OC-03b': { want: { text: ['71.5%', '22.7%', '5.9%'], 'stat.value': ['71.5%'] }, numeric: 71.5, stale: ['72.0%', '22.0%'] },
+  'OC-04': { want: { text: ['40.8%', '54.5%', '5.4%', '14.2%', '(2.7×)', '3.0%', '9.6%', '(3.2×)'], 'stat.value': ['14.2%'], 'stat.from': ['5.4%'], 'stat.label': ['5.4%'], 'stat.glance.label': ['5.4%'], 'stat.glance.note': ['3.0%', '9.6%'] }, numeric: 14.2, stale: ['39.0%', '54.4%', '6.0%', '13.6%', '2.3×', '10.3%', '3.4×'] },
+  // WP168-B (marketing review R4-18, owner approval of 24 November 2026): OC-05's glance tile splits its label and note, so the 22.5% is held in the note.
+  'OC-05': { want: { text: ['222', '22.5%', '36.0%', '55.9%', '74.8%', '91.0%'], 'stat.value': ['55.9%'], 'stat.label': ['222'], 'stat.glance.label': ['222'], 'stat.glance.note': ['22.5%'] }, numeric: 55.9, stale: ['172', '23.3%', '58.7%', '77.3%', '90.7%'] },
+  'OC-06': { want: { text: ['91.7%', '87.1%', '70.7%'], 'stat.value': ['91.7%'] }, numeric: 91.7, stale: ['92.6%', '87.0%', '71.1%'] },
+  'OC-07': { want: { text: ['About 11%', '76.1%'], 'stat.value': ['About 11%'] }, numeric: 11, stale: ['About 12%', '78.0%'] },
+  'OC-08': { want: { text: ['56.6%', '36.8%'], 'stat.value': ['56.6%'] }, numeric: 56.6, stale: ['58.9%', '36.9%'] },
+  'OC-09': { want: { text: ['85.7%', '66.5%', '19.3%', '61.6%', '60 of 64 districts', '14.0%'], 'stat.value': ['85.7%'] }, numeric: 85.7, stale: ['85.0%', '68.2%', '19.6%', '63.0%', '58 of 64', '15.6%'] },
 };
-// What the published CSV (csvRows() of outcomes-data.ts) holds in that edition: [measure_id, category, value_type, value, base_n], every row, in the order of the file. The bases are the report's
-// own: 331 paired completers (employment, career outcomes), 286 paired income answers, 172 completers who first earned during or after training, 48 completers with no prior income, of whom 34 were earning.
-// Districts under 3.0% are combined into Other Districts (Narayanganj, 2.9%, is no longer listed).
+// What the published CSV (csvRows() of outcomes-data.ts) holds in that edition: [measure_id, category, value_type, value, base_n], every row, in the order of the file. The bases are
+// stated nowhere in the report, so they are taken from its survey data of 6 Dec 2026 (facts register v1.32): 429 paired completers (employment, career outcomes), 375 paired income answers,
+// 222 completers who first earned during or after training, 67 completers with no prior income, of whom 48 were earning. Districts under 3.0% are combined into Other Districts
+// (Comilla, 2.9%, is no longer listed). OC-03c (median individual change) is withdrawn: the December edition does not print it.
 const surveyCsv = (id, type, base, cells) => cells.map(([category, value]) => [id, category, type, value, base]);
 const SURVEY_CSV_ROWS = [
-  ...surveyCsv('OC-01', 'percent', '331', [['Before Training', '48.0'], ['At the October 2026 survey', '78.2']]),
+  ...surveyCsv('OC-01', 'percent', '429', [['Before Training', '49.2'], ['At the December 2026 survey', '78.3']]),
   ...surveyCsv('OC-01', 'percent', '', [['Share of those employed before training', '5.7']]),
-  ...surveyCsv('OC-02', 'percent', '48', [['Earning', '70.8'], ['Not Earning', '29.2']]),
-  ...surveyCsv('OC-03', 'median_usd', '286', [['Before Training', '98'], ['At the October 2026 survey', '245']]),
-  ...surveyCsv('OC-03b', 'percent', '286', [['Increased', '72.0'], ['Unchanged', '22.0'], ['Decreased', '5.9']]),
-  ...surveyCsv('OC-03c', 'median_usd', '286', [['Median change', '82']]),
-  ...surveyCsv('OC-04', 'percent', '331', [['Salaried Employment, before training', '39.0'], ['Salaried Employment, at the October 2026 survey', '54.4'], ['Freelancing, before training', '6.0'], ['Freelancing, at the October 2026 survey', '13.6'], ['Business Ownership, before training', '3.0'], ['Business Ownership, at the October 2026 survey', '10.3']]),
-  ...surveyCsv('OC-05', 'percent', '172', [['During the Course', '23.3'], ['By 3 Months', '38.4'], ['By 6 Months', '58.7'], ['By 12 Months', '77.3'], ['By 2 Years', '90.7']]),
-  ...surveyCsv('OC-06-recommend', 'percent', '', [['0', '5.3'], ['1', '1.8'], ['2', '0.7'], ['3', '1.8'], ['4', '2.8'], ['5', '11.3'], ['6', '5.3'], ['7', '9.5'], ['8', '13.0'], ['9', '5.6'], ['10', '43.0']]),
-  ...surveyCsv('OC-08', 'percent', '331', [['Freelancing or Remote Job', '18.4'], ['New Job', '11.5'], ['Started a Business', '6.9'], ['Better Position', '6.3'], ['Higher Education', '8.2'], ['Promotion', '4.2'], ['Salary Increase', '3.3'], ['Other or No Change', '41.1']]),
-  ...surveyCsv('OC-07', 'percent', '', [['Job in Bangladesh', '49.1'], ['Own Business', '11.3'], ['Freelancing in Bangladesh', '6.1'], ['Freelancing for Foreign Clients', '6.9'], ['Job Abroad', '4.6'], ['Other', '16.8'], ['No Current Income', '5.2']]),
-  ...surveyCsv('OC-09-age', 'percent', '', [['15–24', '14.8'], ['25–35', '53.4'], ['36–45', '23.7'], ['46 and Over', '8.0']]),
-  ...surveyCsv('OC-09-education', 'percent', '', [['Higher Secondary Certificate (HSC) or Below', '10.7'], ['Diploma', '4.3'], ['Bachelor’s Degree', '34.2'], ['Master’s Degree or Higher', '50.8']]),
-  ...surveyCsv('OC-09-district', 'percent', '', [['Dhaka', '37.0'], ['Chattogram', '8.4'], ['Barishal', '5.6'], ['Comilla', '3.1'], ['Other Districts', '45.9']]),
-  ...surveyCsv('OC-01', 'percentage_points', '331', [['October 2026 survey vs. before training', '30.2']]),
-  ...surveyCsv('OC-03', 'percent_change', '', [['October 2026 survey vs. before training', '150']]),
-  ...surveyCsv('OC-06-summary', 'percent', '', [['Rate instructors good or better', '92.6'], ['Rate their overall experience good or better', '87.0'], ['Recommendation score of 7 or more out of 10', '71.1']]),
-  ...surveyCsv('OC-07-summary', 'percent', '', [['Freelancing for foreign clients or a job abroad', '11.6'], ['Work as the main income source', '78.0']]),
-  ...surveyCsv('OC-08-summary', 'percent', '331', [['Report a specific career or education outcome', '58.9'], ['Gained a new income source', '36.9']]),
-  ...surveyCsv('OC-09-profile', 'percent', '', [['Hold a bachelor’s degree or higher', '85.0'], ['Aged 15–35', '68.2'], ['Women', '19.6'], ['Live outside Dhaka', '63.0'], ['Rural', '15.6']]),
+  ...surveyCsv('OC-02', 'percent', '67', [['Earning', '71.6'], ['Not Earning', '28.4']]),
+  ...surveyCsv('OC-03', 'median_usd', '375', [['Before Training', '82'], ['At the December 2026 survey', '245']]),
+  ...surveyCsv('OC-03b', 'percent', '375', [['Increased', '71.5'], ['Unchanged', '22.7'], ['Decreased', '5.9']]),
+  ...surveyCsv('OC-04', 'percent', '429', [['Salaried Employment, before training', '40.8'], ['Salaried Employment, at the December 2026 survey', '54.5'], ['Freelancing, before training', '5.4'], ['Freelancing, at the December 2026 survey', '14.2'], ['Business Ownership, before training', '3.0'], ['Business Ownership, at the December 2026 survey', '9.6']]),
+  ...surveyCsv('OC-05', 'percent', '222', [['During the Course', '22.5'], ['By 3 Months', '36.0'], ['By 6 Months', '55.9'], ['By 12 Months', '74.8'], ['By 2 Years', '91.0']]),
+  ...surveyCsv('OC-06-recommend', 'percent', '', [['0', '4.8'], ['1', '1.9'], ['2', '0.8'], ['3', '1.3'], ['4', '2.7'], ['5', '10.2'], ['6', '7.5'], ['7', '9.9'], ['8', '13.7'], ['9', '5.9'], ['10', '41.1']]),
+  ...surveyCsv('OC-08', 'percent', '429', [['Freelancing or Remote Job', '18.2'], ['New Job', '11.2'], ['Started a Business', '7.5'], ['Better Position', '5.8'], ['Higher Education', '7.7'], ['Promotion', '3.5'], ['Salary Increase', '2.8'], ['Other or No Change', '43.4']]),
+  ...surveyCsv('OC-07', 'percent', '', [['Job in Bangladesh', '48.2'], ['Own Business', '10.3'], ['Freelancing in Bangladesh', '6.3'], ['Freelancing for Foreign Clients', '7.6'], ['Job Abroad', '3.8'], ['Other', '16.5'], ['No Current Income', '7.4']]),
+  ...surveyCsv('OC-09-age', 'percent', '', [['15–24', '14.0'], ['25–35', '52.5'], ['36–45', '25.2'], ['46 and Over', '8.3']]),
+  ...surveyCsv('OC-09-education', 'percent', '', [['Higher Secondary Certificate (HSC) or Below', '10.0'], ['Diploma', '4.3'], ['Bachelor’s Degree', '34.4'], ['Master’s Degree or Higher', '51.3']]),
+  ...surveyCsv('OC-09-district', 'percent', '', [['Dhaka', '38.4'], ['Chattogram', '9.2'], ['Barishal', '4.6'], ['Other Districts', '47.8']]),
+  ...surveyCsv('OC-01', 'percentage_points', '429', [['December 2026 survey vs. before training', '29.1']]),
+  ...surveyCsv('OC-03', 'percent_change', '', [['December 2026 survey vs. before training', '200']]),
+  ...surveyCsv('OC-06-summary', 'percent', '', [['Rate instructors good or better', '91.7'], ['Rate their overall experience good or better', '87.1'], ['Recommendation score of 7 or more out of 10', '70.7']]),
+  ...surveyCsv('OC-07-summary', 'percent', '', [['Freelancing for foreign clients or a job abroad', '11.4'], ['Work as the main income source', '76.1']]),
+  ...surveyCsv('OC-08-summary', 'percent', '429', [['Report a specific career or education outcome', '56.6'], ['Gained a new income source', '36.8']]),
+  ...surveyCsv('OC-09-profile', 'percent', '', [['Hold a bachelor’s degree or higher', '85.7'], ['Aged 15–35', '66.5'], ['Women', '19.3'], ['Live outside Dhaka', '61.6'], ['Rural', '14.0']]),
 ];
 const SURVEY_FIELDS = ['text', 'headline', 'stat.value', 'stat.from', 'stat.label', 'stat.detail', 'stat.glance.label', 'stat.glance.note'];
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1297,16 +1296,16 @@ function surveyEditionProblems(factsById, rows, pins = { facts: SURVEY_FACTS, ro
   // a registered figure in another format passes (value-level matching): RC-02 is "+10 pp" (WP172: the published study's figure; it was the 2022 report's "+10.3 pp")
   for (const fig of ['+10 pp', '10 percentage points', '10 percentage-point', '+10 percentage points', '10pp', '+10 pp']) guardPasses(`RC-02 written as "${fig}"`, '/our-model/', `<p>Employment rose ${fig} for women offered a place.</p>`);
   guardFails('"10.4 percentage points" (RC-02 is 10)', '/our-model/', '<p>Employment rose 10.4 percentage points.</p>');
-  for (const fig of ['62 million', '62M', '3M+', '3 million', '1.5M+', '1.5 million', '61–78 million', '~15,000', '+$25', '$25', '2.50×', '2.5×', '2.70×', '2.30×', '3.40×', '68–71%', '71–68%', '68% to 71%', '130,000+']) guardPasses(`the registered "${fig}"`, '/our-model/', `<p>Figure: ${fig}.</p>`);
+  for (const fig of ['62 million', '62M', '3M+', '3 million', '1.5M+', '1.5 million', '61–78 million', '~15,000', '+$25', '$25', '3.00×', '3.0×', '2.70×', '3.20×', '68–71%', '71–68%', '68% to 71%', '130,000+']) guardPasses(`the registered "${fig}"`, '/our-model/', `<p>Figure: ${fig}.</p>`);
   // $5M+ impact investment (SC-13) was removed on the owner's decision (2026-10-12): the figure is no longer a registered value and must not render anywhere
   // D1 (owner decision, 2026-10-13): the online gig-work range (154M–435M, PX-09), the 257M youth figure (PX-10) and the 10M+ labor-market figure (PX-15) are withdrawn from the public dataset and must not render
   for (const fig of ['68–73%', '$5M+', '$5 million', '$5.5M', '3.5×', 'BDT 2,355', '1.6M+', '61–79 million', '~16,000', '435M', '257M', '10M+']) guardFails(`"${fig}" (a range or figure with one unregistered value)`, '/our-model/', `<p>Figure: ${fig}.</p>`);
   // chart data: the published survey aggregates (outcomes-data.ts) are part of the public dataset
-  guardPasses('a published survey share ("37.0%" Dhaka)', '/impact/outcomes-2026/', '<p>Dhaka 37.0%, Chattogram 8.4%</p>');
+  guardPasses('a published survey share ("38.4%" Dhaka)', '/impact/outcomes-2026/', '<p>Dhaka 38.4%, Chattogram 9.2%</p>');
   guardFails('"37.2%" (not a published share)', '/impact/outcomes-2026/', '<p>Dhaka 37.2%</p>');
-  // the previous edition's figures (Impact Report 261007A) are no longer published values: Dhaka was 37.1%, the ratio of medians "3.00×" ("about 3×")
-  guardFails('"37.1%" (the previous edition’s Dhaka share)', '/impact/outcomes-2026/', '<p>Dhaka 37.1%</p>');
-  for (const fig of ['3.00×', 'about 3×']) guardFails(`"${fig}" (the previous edition’s ratio of medians; OC-03 is 2.5×)`, '/our-model/', `<p>Median income rose ${fig}.</p>`);
+  // the previous edition's figures (Impact Report 261014B) are no longer published values: Dhaka was 37.0%, the ratio of medians "2.5×"
+  guardFails('"37.0%" (the previous edition’s Dhaka share)', '/impact/outcomes-2026/', '<p>Dhaka 37.0%</p>');
+  for (const fig of ['2.5×', '2.50×']) guardFails(`"${fig}" (the previous edition’s ratio of medians; OC-03 is 3.0×)`, '/our-model/', `<p>Median income rose ${fig}.</p>`);
   // numbers derived from a fact in code: only the listed derivation passes ("about 10 more" is RC-02 rounded)
   guardPasses('"about 10 more" (RC-02 rounded)', '/our-model/', '<p>About 10 more were in work.</p>');
   guardFails('"about 11 more" (RC-02 rounds to 10)', '/our-model/', '<p>about 11 more were in work.</p>');
@@ -1334,7 +1333,7 @@ function surveyEditionProblems(factsById, rows, pins = { facts: SURVEY_FACTS, ro
   if (!allowlistProblems([allowEntry, { ...allowEntry }]).length) problems.push('self-test: the whitelist validator accepted a duplicate entry');
   if (!allowlistProblems({}).length) problems.push('self-test: the whitelist validator accepted a non-array');
 
-  // survey edition pin: the edition's own figures pass; a figure of the previous edition (261007A) is reported where it sits, with the value it should have. These run the real
+  // survey edition pin: the edition's own figures pass; a figure of the previous edition (261014B) is reported where it sits, with the value it should have. These run the real
   // surveyEditionProblems() on fixtures built from the pin tables (and on the real wording of OC-01), so they hold whatever state the live dataset is in.
   const setPath = (obj, path, value) => {
     const keys = path.split('.');
@@ -1353,23 +1352,23 @@ function surveyEditionProblems(factsById, rows, pins = { facts: SURVEY_FACTS, ro
   const reports = (why, got, expected) => {
     if (got.length !== expected.length || got.some((p, i) => !p.includes(expected[i]))) problems.push(`self-test: the survey edition pin should report ${why} as [${expected.join(' | ')}], reported [${got.join(' | ')}]`);
   };
-  const oc01 = { id: 'OC-01', text: 'Among surveyed completers, employment rose from 48.0% before training to 78.2% at the October 2026 survey (a +30.2 percentage-point change)', stat: { value: '78.2%', numeric: 78.2, from: '48.0%', label: 'employed, up from 48.0% before training, among surveyed completers at the October 2026 survey', detail: '5.7% of those employed before training reported they were no longer employed.', glance: { label: 'employed among surveyed completers at the October 2026 survey', note: 'Up from 48.0% before training.' } } };
+  const oc01 = { id: 'OC-01', text: 'Among surveyed completers, employment rose from 49.2% before training to 78.3% at the December 2026 survey (a +29.1 percentage-point change)', stat: { value: '78.3%', numeric: 78.3, from: '49.2%', label: 'employed, up from 49.2% before training, among surveyed completers at the December 2026 survey', detail: '5.7% of those employed before training reported they were no longer employed.', glance: { label: 'employed among surveyed completers at the December 2026 survey', note: 'Up from 49.2% before training.' } } };
   const withOc01 = (f) => ({ ...fixtureFacts(), 'OC-01': f });
   const withRow = (match, change) => fixtureRows().map((r) => (match(r) ? change(r) : r));
   reports('the edition’s own figures as correct', surveyEditionProblems(fixtureFacts(), fixtureRows()), []);
   reports('the real wording of OC-01 as correct', surveyEditionProblems(withOc01(oc01), fixtureRows()), []);
-  reports('OC-01 stating 77.9% in its text (the 78.2% is missing and the 77.9% is the previous edition’s)', surveyEditionProblems(withOc01({ ...oc01, text: oc01.text.replace('78.2%', '77.9%') }), fixtureRows()), ['OC-01 text should state "78.2%"', 'OC-01 still carries "77.9%" in text']);
-  reports('OC-01’s stat value at 77.9%', surveyEditionProblems(withOc01({ ...oc01, stat: { ...oc01.stat, value: '77.9%' } }), fixtureRows()), ['OC-01 stat.value should state "78.2%"', 'OC-01 still carries "77.9%" in stat.value']);
-  reports('OC-01’s stat.numeric at 77.9', surveyEditionProblems(withOc01({ ...oc01, stat: { ...oc01.stat, numeric: 77.9 } }), fixtureRows()), ['OC-01 stat.numeric should be 78.2']);
-  reports('the previous edition’s exit share (5.9%) left in OC-01’s detail', surveyEditionProblems(withOc01({ ...oc01, stat: { ...oc01.stat, detail: oc01.stat.detail.replace('5.7%', '5.9%') } }), fixtureRows()), ['OC-01 stat.detail should state "5.7%"', 'OC-01 still carries "5.9%" in stat.detail']);
-  reports('a previous-edition figure in a field the pin does not list (OC-03 headline)', surveyEditionProblems({ ...fixtureFacts(), 'OC-03': { ...fixtureFacts()['OC-03'], headline: 'Up about 3×' } }, fixtureRows()), ['OC-03 still carries "about 3×" in headline']);
-  reports('"15.9%" is not the previous edition’s "5.9%" (a figure is matched whole)', surveyEditionProblems(withOc01({ ...oc01, text: `${oc01.text}; 15.9% of the others` }), fixtureRows()), []);
+  reports('OC-01 stating 78.2% in its text (the 78.3% is missing and the 78.2% is the previous edition’s)', surveyEditionProblems(withOc01({ ...oc01, text: oc01.text.replace('78.3%', '78.2%') }), fixtureRows()), ['OC-01 text should state "78.3%"', 'OC-01 still carries "78.2%" in text']);
+  reports('OC-01’s stat value at 78.2%', surveyEditionProblems(withOc01({ ...oc01, stat: { ...oc01.stat, value: '78.2%' } }), fixtureRows()), ['OC-01 stat.value should state "78.3%"', 'OC-01 still carries "78.2%" in stat.value']);
+  reports('OC-01’s stat.numeric at 78.2', surveyEditionProblems(withOc01({ ...oc01, stat: { ...oc01.stat, numeric: 78.2 } }), fixtureRows()), ['OC-01 stat.numeric should be 78.3']);
+  reports('the previous edition’s before-training share (48.0%) left in OC-01’s glance note', surveyEditionProblems(withOc01({ ...oc01, stat: { ...oc01.stat, glance: { ...oc01.stat.glance, note: oc01.stat.glance.note.replace('49.2%', '48.0%') } } }), fixtureRows()), ['OC-01 stat.glance.note should state "49.2%"', 'OC-01 still carries "48.0%" in stat.glance.note']);
+  reports('a previous-edition figure in a field the pin does not list (OC-03 headline)', surveyEditionProblems({ ...fixtureFacts(), 'OC-03': { ...fixtureFacts()['OC-03'], headline: 'Up 2.5×' } }, fixtureRows()), ['OC-03 still carries "2.5×" in headline']);
+  reports('"130.2" is not the previous edition’s "30.2" (a figure is matched whole)', surveyEditionProblems(withOc01({ ...oc01, text: `${oc01.text}; 130.2 in other units` }), fixtureRows()), []);
   reports('a survey fact the pin does not list', surveyEditionProblems({ ...fixtureFacts(), 'OC-99': { id: 'OC-99', text: '1.0% of something' } }, fixtureRows()), [`survey fact OC-99 is not in the ${SURVEY_EDITION} pin`]);
   reports('a pinned survey fact that is missing from the register', surveyEditionProblems((({ 'OC-09': gone, ...rest }) => rest)(fixtureFacts()), fixtureRows()), ['OC-09 is missing from the register']);
-  reports('a chart cell at the previous edition’s share (Comilla 3.2, now 3.1)', surveyEditionProblems(fixtureFacts(), withRow((r) => r[0] === 'OC-09-district' && r[2] === 'Comilla', (r) => [...r.slice(0, 4), '3.2', ...r.slice(5)])), ['survey CSV row OC-09-district / Comilla should be percent 3.1 (no base)']);
-  reports('a base from the previous edition (OC-05 at n = 170, now 172)', surveyEditionProblems(fixtureFacts(), withRow((r) => r[0] === 'OC-05' && r[2] === 'By 6 Months', (r) => [...r.slice(0, 5), '170', r[6]])), ['survey CSV row OC-05 / By 6 Months should be percent 58.7 (n = 172)']);
-  reports('the headline row of the previous edition (OC-01 net gain 30.5, now 30.2)', surveyEditionProblems(fixtureFacts(), withRow((r) => r[3] === 'percentage_points', (r) => [...r.slice(0, 4), '30.5', ...r.slice(5)])), ['survey CSV row OC-01 / October 2026 survey vs. before training should be percentage_points 30.2 (n = 331)']);
-  reports('Narayanganj (2.9%) still listed although it is under the 3.0% fold', surveyEditionProblems(fixtureFacts(), [...fixtureRows(), ['OC-09-district', 'Respondents by District of Residence', 'Narayanganj', 'percent', '2.9', '', 'published']]), [`the survey CSV carries a row OC-09-district / Narayanganj (percent 2.9) that ${SURVEY_EDITION} does not print; a district under 3.0% is combined into Other Districts`]);
+  reports('a chart cell at the previous edition’s share (Barishal 5.6, now 4.6)', surveyEditionProblems(fixtureFacts(), withRow((r) => r[0] === 'OC-09-district' && r[2] === 'Barishal', (r) => [...r.slice(0, 4), '5.6', ...r.slice(5)])), ['survey CSV row OC-09-district / Barishal should be percent 4.6 (no base)']);
+  reports('a base from the previous edition (OC-05 at n = 172, now 222)', surveyEditionProblems(fixtureFacts(), withRow((r) => r[0] === 'OC-05' && r[2] === 'By 6 Months', (r) => [...r.slice(0, 5), '172', r[6]])), ['survey CSV row OC-05 / By 6 Months should be percent 55.9 (n = 222)']);
+  reports('the headline row of the previous edition (OC-01 net gain 30.2, now 29.1)', surveyEditionProblems(fixtureFacts(), withRow((r) => r[3] === 'percentage_points', (r) => [...r.slice(0, 4), '30.2', ...r.slice(5)])), ['survey CSV row OC-01 / December 2026 survey vs. before training should be percentage_points 29.1 (n = 429)']);
+  reports('Comilla (2.9%) still listed although it is under the 3.0% fold', surveyEditionProblems(fixtureFacts(), [...fixtureRows(), ['OC-09-district', 'Respondents by District of Residence', 'Comilla', 'percent', '2.9', '', 'published']]), [`the survey CSV carries a row OC-09-district / Comilla (percent 2.9) that ${SURVEY_EDITION} does not print; a district under 3.0% is combined into Other Districts`]);
   reports('a row of the edition that the CSV dropped (Other Districts)', surveyEditionProblems(fixtureFacts(), fixtureRows().filter((r) => r[2] !== 'Other Districts')), ['the survey CSV has no row OC-09-district / Other Districts']);
   reports('a CSV row listed twice', surveyEditionProblems(fixtureFacts(), [...fixtureRows(), fixtureRows()[0]]), ['the survey CSV has two rows for OC-01 / Before Training']);
   reports('a pin that lists a CSV row twice', surveyEditionProblems(fixtureFacts(), fixtureRows(), { facts: SURVEY_FACTS, rows: [...SURVEY_CSV_ROWS, SURVEY_CSV_ROWS[0]] }), ['pin lists the CSV row OC-01 / Before Training twice']);
