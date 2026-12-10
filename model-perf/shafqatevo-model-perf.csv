@@ -1,0 +1,3 @@
+schema_version,sequence,timestamp,event_type,user_id,platform,role,tier,run_id,epoch,data
+2,1,2026-11-29T12:59:15.385502+00:00,metadata,shafqatevo,,,,,,"{""policy_version"":""optimal-ultra-ladder-v4"",""root"":""/home/claude/ctg"",""user_id"":""shafqatevo""}"
+2,2,2026-11-29T12:59:15.385550+00:00,session,shafqatevo,,,,,,"{""enabled"":true,""generation"":""e1c870e02d194231bba3a1bdcbfb91e7"",""session"":""session_01FDCvNQC4dQpJMAts7RviTb""}"
